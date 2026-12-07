@@ -16,7 +16,7 @@ RUN chown hpc:hpc /app
 COPY --chown=hpc:hpc . .
 
 RUN make entradas && \
-    make gerar_texto hib-letters
+    make gerar_texto hib-letters letters onde
 
 USER hpc
 
