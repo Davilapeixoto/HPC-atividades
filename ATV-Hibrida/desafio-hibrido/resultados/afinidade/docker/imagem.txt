@@ -1,0 +1,5 @@
+$ docker image inspect --format '{{.Id}}' desafio-hibrido:latest
+
+sha256:84e24849fde5acb36bad30ecf5feefa0ed9646e1d958ed11cdc18ea5bf33d258
+
+Código de saída: 0

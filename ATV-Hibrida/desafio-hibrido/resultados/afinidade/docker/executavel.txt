@@ -1,0 +1,4 @@
+$ docker run --rm -w /app desafio-hibrido:latest test -x ./onde
+
+
+Código de saída: 0
