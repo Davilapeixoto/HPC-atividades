@@ -1,0 +1,7 @@
+entrada,versao,processos,threads,trabalhadores,binding,repeticoes,distribuir_mediana_s,contar_mediana_s,combinar_mediana_s,total_mediana_s,total_desvio_padrao_s,speedup,eficiencia_pct
+grande,serial,1,1,1,serial,5,,0.764445,,0.764445,0.106964397,1.0,100.0
+grande,hibrido,1,8,8,correto,5,0.074747,0.145903,1.1e-05,0.223047,0.022650793,3.427282,42.841
+grande,hibrido,2,4,8,correto,5,0.051612,0.143876,2.5e-05,0.19954,0.007612596,3.831036,47.888
+grande,hibrido,4,2,8,correto,5,0.06666,0.143175,0.043323,0.207144,0.007972749,3.690404,46.13
+grande,hibrido,8,1,8,correto,5,0.08482,0.149915,0.06718,0.223364,0.003634764,3.422418,42.7802
+grande,hibrido,2,4,8,padrao,5,0.041953,0.299585,0.001545,0.341561,0.026866785,2.238092,27.9762

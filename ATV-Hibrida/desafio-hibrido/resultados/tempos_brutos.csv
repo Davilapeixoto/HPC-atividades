@@ -1,0 +1,31 @@
+entrada,bytes,versao,processos,threads,trabalhadores,binding,repeticao,distribuir_s,contar_s,combinar_s,total_s,omp_num_threads,omp_places,omp_proc_bind,mpi_args
+grande,268435456,serial,1,1,1,serial,1,,0.994402,,0.994402,1,,,
+grande,268435456,serial,1,1,1,serial,2,,0.738246,,0.738246,1,,,
+grande,268435456,serial,1,1,1,serial,3,,0.758599,,0.758599,1,,,
+grande,268435456,serial,1,1,1,serial,4,,0.764463,,0.764463,1,,,
+grande,268435456,serial,1,1,1,serial,5,,0.764445,,0.764445,1,,,
+grande,268435456,hibrido,1,8,8,correto,1,0.074747,0.103559,1.1e-05,0.178317,8,cores,close,-np 1 --report-bindings --stdin none --map-by slot:PE=8
+grande,268435456,hibrido,1,8,8,correto,2,0.088979,0.134056,1.1e-05,0.223047,8,cores,close,-np 1 --report-bindings --stdin none --map-by slot:PE=8
+grande,268435456,hibrido,1,8,8,correto,3,0.07888,0.146721,1.3e-05,0.225614,8,cores,close,-np 1 --report-bindings --stdin none --map-by slot:PE=8
+grande,268435456,hibrido,1,8,8,correto,4,0.071769,0.160049,1.6e-05,0.231834,8,cores,close,-np 1 --report-bindings --stdin none --map-by slot:PE=8
+grande,268435456,hibrido,1,8,8,correto,5,0.051248,0.145903,1.1e-05,0.197162,8,cores,close,-np 1 --report-bindings --stdin none --map-by slot:PE=8
+grande,268435456,hibrido,2,4,8,correto,1,0.054468,0.146209,2.5e-05,0.200702,4,cores,close,-np 2 --report-bindings --stdin none --map-by slot:PE=4
+grande,268435456,hibrido,2,4,8,correto,2,0.06802,0.143194,2.6e-05,0.211239,4,cores,close,-np 2 --report-bindings --stdin none --map-by slot:PE=4
+grande,268435456,hibrido,2,4,8,correto,3,0.051427,0.141716,2.5e-05,0.193168,4,cores,close,-np 2 --report-bindings --stdin none --map-by slot:PE=4
+grande,268435456,hibrido,2,4,8,correto,4,0.051612,0.147904,2.4e-05,0.19954,4,cores,close,-np 2 --report-bindings --stdin none --map-by slot:PE=4
+grande,268435456,hibrido,2,4,8,correto,5,0.048356,0.143876,2e-05,0.192252,4,cores,close,-np 2 --report-bindings --stdin none --map-by slot:PE=4
+grande,268435456,hibrido,4,2,8,correto,1,0.069841,0.147659,0.046935,0.210443,2,cores,close,-np 4 --report-bindings --stdin none --map-by slot:PE=2
+grande,268435456,hibrido,4,2,8,correto,2,0.06666,0.142387,0.043323,0.207144,2,cores,close,-np 4 --report-bindings --stdin none --map-by slot:PE=2
+grande,268435456,hibrido,4,2,8,correto,3,0.074607,0.145113,0.057608,0.219759,2,cores,close,-np 4 --report-bindings --stdin none --map-by slot:PE=2
+grande,268435456,hibrido,4,2,8,correto,4,0.057851,0.143175,0.035936,0.201063,2,cores,close,-np 4 --report-bindings --stdin none --map-by slot:PE=2
+grande,268435456,hibrido,4,2,8,correto,5,0.057703,0.142422,0.035283,0.200153,2,cores,close,-np 4 --report-bindings --stdin none --map-by slot:PE=2
+grande,268435456,hibrido,8,1,8,correto,1,0.085182,0.151652,0.073579,0.224746,1,cores,close,-np 8 --report-bindings --stdin none --map-by slot:PE=1
+grande,268435456,hibrido,8,1,8,correto,2,0.08482,0.149915,0.065679,0.223364,1,cores,close,-np 8 --report-bindings --stdin none --map-by slot:PE=1
+grande,268435456,hibrido,8,1,8,correto,3,0.088666,0.152217,0.076946,0.227677,1,cores,close,-np 8 --report-bindings --stdin none --map-by slot:PE=1
+grande,268435456,hibrido,8,1,8,correto,4,0.0796,0.145906,0.06718,0.218491,1,cores,close,-np 8 --report-bindings --stdin none --map-by slot:PE=1
+grande,268435456,hibrido,8,1,8,correto,5,0.076627,0.146623,0.062307,0.220261,1,cores,close,-np 8 --report-bindings --stdin none --map-by slot:PE=1
+grande,268435456,hibrido,2,4,8,padrao,1,0.04183,0.241421,5.8e-05,0.283272,4,,,-np 2 --report-bindings --stdin none
+grande,268435456,hibrido,2,4,8,padrao,2,0.042814,0.300577,0.000575,0.343416,4,,,-np 2 --report-bindings --stdin none
+grande,268435456,hibrido,2,4,8,padrao,3,0.04173,0.29451,0.001545,0.336263,4,,,-np 2 --report-bindings --stdin none
+grande,268435456,hibrido,2,4,8,padrao,4,0.041953,0.299585,0.004991,0.341561,4,,,-np 2 --report-bindings --stdin none
+grande,268435456,hibrido,2,4,8,padrao,5,0.043826,0.304943,0.001581,0.348791,4,,,-np 2 --report-bindings --stdin none

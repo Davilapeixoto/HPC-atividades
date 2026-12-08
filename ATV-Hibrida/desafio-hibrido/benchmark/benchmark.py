@@ -38,13 +38,27 @@ def csv_write(path, rows):
         w.writerows(rows)
 
 
+def comando_entrada(cmd, arquivo):
+    # Evita o encaminhamento de stdin pelo mpirun. Cada rank abre o arquivo
+    # localmente; apenas o rank 0 efetivamente lê a entrada em hib-letters.c.
+    if cmd[0] == 'mpirun':
+        return [*cmd[:-1], 'bash', '-c', 'exec "$1" < "$2"',
+                '_', cmd[-1], str(arquivo)]
+    return cmd
+
+
 def executar(cmd, arquivo, env, timeout):
-    with arquivo.open('rb') as f:
-        r = subprocess.run(cmd, stdin=f, stdout=subprocess.DEVNULL,
+    real = comando_entrada(cmd, arquivo)
+    if cmd[0] == 'mpirun':
+        r = subprocess.run(real, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                            stderr=subprocess.PIPE, env=env, timeout=timeout)
+    else:
+        with arquivo.open('rb') as f:
+            r = subprocess.run(real, stdin=f, stdout=subprocess.DEVNULL,
+                               stderr=subprocess.PIPE, env=env, timeout=timeout)
     stderr = r.stderr.decode(errors='replace')
     if r.returncode:
-        raise RuntimeError(f'Falha ({r.returncode}): {shlex.join(cmd)}\n{stderr}')
+        raise RuntimeError(f'Falha ({r.returncode}): {shlex.join(real)}\n{stderr}')
     return stderr
 
 
@@ -59,7 +73,7 @@ def configuracao(v, p, t, binding, env, serial, hibrido):
     e = dict(env, OMP_NUM_THREADS=str(t))
     if v == 'serial':
         return [str(serial)], e
-    cmd = ['mpirun', '-np', str(p), '--report-bindings']
+    cmd = ['mpirun', '-np', str(p), '--report-bindings', '--stdin', 'none']
     if binding == 'correto':
         e.update(OMP_PLACES='cores', OMP_PROC_BIND='close')
         cmd += ['--map-by', f'slot:PE={t}']
@@ -121,7 +135,11 @@ def main():
         for v,p,t,binding in configs:
             cmd,e = configuracao(v,p,t,binding,env,serial,hibrido)
             variaveis = ' '.join(f'{k}={e.get(k,"(não definido)")}' for k in ('OMP_NUM_THREADS','OMP_PLACES','OMP_PROC_BIND','OMP_DYNAMIC'))
-            f.write(f'\n{v} {p}x{t} {binding}: {variaveis}\n$ {shlex.join(cmd)}\n')
+            f.write(f'\n{v} {p}x{t} {binding}: {variaveis}\n')
+            for arquivo in arquivos.values():
+                real = comando_entrada(cmd, arquivo)
+                redir = ' < ' + shlex.quote(str(arquivo)) if v == 'serial' else ' < /dev/null'
+                f.write(f'$ {shlex.join(real)}{redir}\n')
         for cmd in [['lscpu'],['gcc','--version'],['mpicc','--showme'],['mpirun','--version']]:
             f.write('\n$ '+shlex.join(cmd)+'\n'); f.flush()
             try:

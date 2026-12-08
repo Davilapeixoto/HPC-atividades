@@ -1,0 +1,145 @@
+Comparação nativo x Docker — máscaras efetivas do onde
+CPUs indicam IDs lógicos; a CPU instantânea e a ordem das linhas não são comparadas.
+Os relatórios completos do MPI estão nas saídas individuais.
+nativo: 8 físicos, 16 lógicos; CPUs [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+docker: 8 físicos, 16 lógicos; CPUs [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+
+=== padrao ===
+Nativo:
+  Rank 0: 4 thread(s)
+    Threads 0,1,2,3: CPUs {0,1}
+  Rank 1: 4 thread(s)
+    Threads 0,1,2,3: CPUs {2,3}
+Docker:
+  Rank 0: 4 thread(s)
+    Threads 0,1,2,3: CPUs {0,1}
+  Rank 1: 4 thread(s)
+    Threads 0,1,2,3: CPUs {2,3}
+Máscaras por rank/thread iguais
+
+=== correto ===
+Nativo:
+  Rank 0: 4 thread(s)
+    Threads 0,1,2,3: CPUs {0,1,2,3,4,5,6,7}
+  Rank 1: 4 thread(s)
+    Threads 0,1,2,3: CPUs {8,9,10,11,12,13,14,15}
+Docker:
+  Rank 0: 4 thread(s)
+    Threads 0,1,2,3: CPUs {0,1,2,3,4,5,6,7}
+  Rank 1: 4 thread(s)
+    Threads 0,1,2,3: CPUs {8,9,10,11,12,13,14,15}
+Máscaras por rank/thread iguais
+
+=== sem_binding ===
+Nativo:
+  Rank 0: 4 thread(s)
+    Threads 0,1,2,3: CPUs {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}
+  Rank 1: 4 thread(s)
+    Threads 0,1,2,3: CPUs {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}
+Docker:
+  Rank 0: 4 thread(s)
+    Threads 0,1,2,3: CPUs {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}
+  Rank 1: 4 thread(s)
+    Threads 0,1,2,3: CPUs {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}
+Máscaras por rank/thread iguais
+
+=== close ===
+Nativo:
+  Rank 0: 4 thread(s)
+    Threads 0: CPUs {0,1}
+    Threads 1: CPUs {2,3}
+    Threads 2: CPUs {4,5}
+    Threads 3: CPUs {6,7}
+Docker:
+  Rank 0: 4 thread(s)
+    Threads 0: CPUs {0,1}
+    Threads 1: CPUs {2,3}
+    Threads 2: CPUs {4,5}
+    Threads 3: CPUs {6,7}
+Máscaras por rank/thread iguais
+
+=== spread ===
+Nativo:
+  Rank 0: 4 thread(s)
+    Threads 0: CPUs {0,1}
+    Threads 1: CPUs {4,5}
+    Threads 2: CPUs {8,9}
+    Threads 3: CPUs {12,13}
+Docker:
+  Rank 0: 4 thread(s)
+    Threads 0: CPUs {0,1}
+    Threads 1: CPUs {4,5}
+    Threads 2: CPUs {8,9}
+    Threads 3: CPUs {12,13}
+Máscaras por rank/thread iguais
+
+=== sem_omp_num_threads ===
+Nativo:
+  Rank 0: 2 thread(s)
+    Threads 0,1: CPUs {0,1}
+  Rank 1: 2 thread(s)
+    Threads 0,1: CPUs {2,3}
+Docker:
+  Rank 0: 2 thread(s)
+    Threads 0,1: CPUs {0,1}
+  Rank 1: 2 thread(s)
+    Threads 0,1: CPUs {2,3}
+Máscaras por rank/thread iguais
+
+=== sem_omp_num_threads_direto ===
+Nativo:
+  Rank 0: 16 thread(s)
+    Threads 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15: CPUs {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}
+Docker:
+  Rank 0: 16 thread(s)
+    Threads 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15: CPUs {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}
+Máscaras por rank/thread iguais
+
+=== quatro_processos ===
+Nativo:
+  Rank 0: 1 thread(s)
+    Threads 0: CPUs {0,1}
+  Rank 1: 1 thread(s)
+    Threads 0: CPUs {2,3}
+  Rank 2: 1 thread(s)
+    Threads 0: CPUs {4,5}
+  Rank 3: 1 thread(s)
+    Threads 0: CPUs {6,7}
+Docker:
+  Rank 0: 1 thread(s)
+    Threads 0: CPUs {0,1}
+  Rank 1: 1 thread(s)
+    Threads 0: CPUs {0,1}
+  Rank 2: 1 thread(s)
+    Threads 0: CPUs {0,1}
+  Rank 3: 1 thread(s)
+    Threads 0: CPUs {0,1}
+Máscaras por rank/thread diferentes
+
+=== binding_benchmark ===
+Nativo:
+  Rank 0: 4 thread(s)
+    Threads 0: CPUs {0,1}
+    Threads 1: CPUs {2,3}
+    Threads 2: CPUs {4,5}
+    Threads 3: CPUs {6,7}
+  Rank 1: 4 thread(s)
+    Threads 0: CPUs {8,9}
+    Threads 1: CPUs {10,11}
+    Threads 2: CPUs {12,13}
+    Threads 3: CPUs {14,15}
+Docker:
+  Rank 0: 4 thread(s)
+    Threads 0: CPUs {0,1}
+    Threads 1: CPUs {2,3}
+    Threads 2: CPUs {4,5}
+    Threads 3: CPUs {6,7}
+  Rank 1: 4 thread(s)
+    Threads 0: CPUs {8,9}
+    Threads 1: CPUs {10,11}
+    Threads 2: CPUs {12,13}
+    Threads 3: CPUs {14,15}
+Máscaras por rank/thread iguais
+
+Falhas/limitações:
+Nenhuma falha de execução detectada.
