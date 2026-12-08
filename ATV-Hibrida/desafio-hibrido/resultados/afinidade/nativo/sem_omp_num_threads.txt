@@ -1,0 +1,10 @@
+$ env -u OMP_NUM_THREADS -u OMP_PLACES -u OMP_PROC_BIND -u GOMP_CPU_AFFINITY -u OMP_DYNAMIC -u OMP_THREAD_LIMIT LC_ALL=C HWLOC_COMPONENTS=-gl mpirun -np 2 --report-bindings ./onde
+
+[cachyos-x8664:10174] Rank 0 bound to package[0][core:L0]
+[cachyos-x8664:10174] Rank 1 bound to package[0][core:L1]
+cachyos-x8664 rank 0 thread 0/2  cpu  0  pode {0,1}
+cachyos-x8664 rank 0 thread 1/2  cpu  1  pode {0,1}
+cachyos-x8664 rank 1 thread 0/2  cpu  2  pode {2,3}
+cachyos-x8664 rank 1 thread 1/2  cpu  3  pode {2,3}
+
+Código de saída: 0

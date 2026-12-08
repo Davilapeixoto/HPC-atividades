@@ -1,0 +1,5 @@
+$ make -B onde
+
+mpicc -fopenmp -O2 -Wall onde.c -o onde
+
+Código de saída: 0

@@ -1,0 +1,20 @@
+$ docker run --rm -w /app desafio-hibrido:latest env -u OMP_NUM_THREADS -u OMP_PLACES -u OMP_PROC_BIND -u GOMP_CPU_AFFINITY -u OMP_DYNAMIC -u OMP_THREAD_LIMIT LC_ALL=C HWLOC_COMPONENTS=-gl OMP_NUM_THREADS=4 OMP_PLACES=cores OMP_PROC_BIND=spread mpirun -np 1 --map-by slot:PE=8 --report-bindings ./onde
+
+--------------------------------------------------------------------------
+WARNING: Open MPI tried to bind a process but failed.  This is a
+warning only; your job will continue, though performance may
+be degraded.
+
+  Local host:        19607f533d3b
+  Application name:  ./onde
+  Error message:     failed to bind memory
+  Location:          ../../../../../../orte/mca/rtc/hwloc/rtc_hwloc.c:447
+
+--------------------------------------------------------------------------
+[19607f533d3b:00001] MCW rank 0 is not bound (or bound to all available processors)
+19607f533d3b rank 0 thread 3/4  cpu 12  pode {12,13}
+19607f533d3b rank 0 thread 1/4  cpu  5  pode {4,5}
+19607f533d3b rank 0 thread 0/4  cpu  0  pode {0,1}
+19607f533d3b rank 0 thread 2/4  cpu  8  pode {8,9}
+
+Código de saída: 0

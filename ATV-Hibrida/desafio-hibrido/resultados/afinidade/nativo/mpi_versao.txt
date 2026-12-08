@@ -1,0 +1,8 @@
+$ mpirun --version
+
+mpirun (Open MPI) 5.0.11
+
+Report bugs to https://www.open-mpi.org/community/help/
+
+
+Código de saída: 0
