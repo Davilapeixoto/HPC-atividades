@@ -1,7 +1,0 @@
-$ docker run --rm -w /app desafio-hibrido:latest mpirun --version
-
-mpirun (Open MPI) 4.1.6
-
-Report bugs to http://www.open-mpi.org/community/help/
-
-Código de saída: 0

@@ -3,7 +3,7 @@ Núcleos físicos usados: 8
 CPUs lógicas acessíveis: 16
 Repetições: 5
 Aquecimentos: 0
-Executáveis pré-compilados; flags de compilação não verificadas.
+Executáveis recompilados pelo coordenador; comandos em compilacao.txt.
 
 serial 1x1 serial: OMP_NUM_THREADS=1 OMP_PLACES=(não definido) OMP_PROC_BIND=(não definido) OMP_DYNAMIC=FALSE
 $ /home/facul/programacao/HPC-atividades/ATV-Hibrida/desafio-hibrido/letters < /home/facul/programacao/HPC-atividades/ATV-Hibrida/desafio-hibrido/entradas/grande.txt
@@ -40,10 +40,10 @@ Socket(s):                               1
 Stepping:                                1
 Microcode version:                       0xa40410a
 Frequency boost:                         enabled
-CPU(s) scaling MHz:                      34%
+CPU(s) scaling MHz:                      28%
 CPU max MHz:                             4830.6001
 CPU min MHz:                             407.4000
-BogoMIPS:                                6388.03
+BogoMIPS:                                6387.93
 Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap
 Virtualization:                          AMD-V
 L1d cache:                               256 KiB (8 instances)
@@ -91,43 +91,43 @@ Report bugs to https://www.open-mpi.org/community/help/
 /sys/fs/cgroup/cpuset.cpus.effective: 0-15
 
 Binding observado: grande 1x8 correto
-[cachyos-x8664:17170] Rank 0 bound to package[0][core:L0-7]
-Execution time 0.178317 s
-Phases 0.074747 0.103559 0.000011 s
+[cachyos-x8664:08191] Rank 0 bound to package[0][core:L0-7]
+Execution time 0.129211 s
+Phases 0.031766 0.097432 0.000012 s
 
 
 Binding observado: grande 2x4 correto
-[cachyos-x8664:17256] Rank 0 bound to package[0][core:L0-3]
-[cachyos-x8664:17256] Rank 1 bound to package[0][core:L4-7]
-Execution time 0.200702 s
-Phases 0.054468 0.146209 0.000025 s
+[cachyos-x8664:08276] Rank 0 bound to package[0][core:L0-3]
+[cachyos-x8664:08276] Rank 1 bound to package[0][core:L4-7]
+Execution time 0.180856 s
+Phases 0.041209 0.139621 0.000026 s
 
 
 Binding observado: grande 4x2 correto
-[cachyos-x8664:17356] Rank 0 bound to package[0][core:L0-1]
-[cachyos-x8664:17356] Rank 1 bound to package[0][core:L2-3]
-[cachyos-x8664:17356] Rank 2 bound to package[0][core:L4-5]
-[cachyos-x8664:17356] Rank 3 bound to package[0][core:L6-7]
-Execution time 0.210443 s
-Phases 0.069841 0.147659 0.046935 s
+[cachyos-x8664:08393] Rank 0 bound to package[0][core:L0-1]
+[cachyos-x8664:08393] Rank 1 bound to package[0][core:L2-3]
+[cachyos-x8664:08393] Rank 2 bound to package[0][core:L4-5]
+[cachyos-x8664:08393] Rank 3 bound to package[0][core:L6-7]
+Execution time 0.185975 s
+Phases 0.046309 0.139700 0.024828 s
 
 
 Binding observado: grande 8x1 correto
-[cachyos-x8664:17497] Rank 0 bound to package[0][core:L0]
-[cachyos-x8664:17497] Rank 1 bound to package[0][core:L1]
-[cachyos-x8664:17497] Rank 2 bound to package[0][core:L2]
-[cachyos-x8664:17497] Rank 3 bound to package[0][core:L3]
-[cachyos-x8664:17497] Rank 4 bound to package[0][core:L4]
-[cachyos-x8664:17497] Rank 5 bound to package[0][core:L5]
-[cachyos-x8664:17497] Rank 6 bound to package[0][core:L6]
-[cachyos-x8664:17497] Rank 7 bound to package[0][core:L7]
-Execution time 0.224746 s
-Phases 0.085182 0.151652 0.073579 s
+[cachyos-x8664:08525] Rank 0 bound to package[0][core:L0]
+[cachyos-x8664:08525] Rank 1 bound to package[0][core:L1]
+[cachyos-x8664:08525] Rank 2 bound to package[0][core:L2]
+[cachyos-x8664:08525] Rank 3 bound to package[0][core:L3]
+[cachyos-x8664:08525] Rank 4 bound to package[0][core:L4]
+[cachyos-x8664:08525] Rank 5 bound to package[0][core:L5]
+[cachyos-x8664:08525] Rank 6 bound to package[0][core:L6]
+[cachyos-x8664:08525] Rank 7 bound to package[0][core:L7]
+Execution time 0.188114 s
+Phases 0.049262 0.139271 0.038479 s
 
 
 Binding observado: grande 2x4 padrao
-[cachyos-x8664:17687] Rank 0 bound to package[0][core:L0]
-[cachyos-x8664:17687] Rank 1 bound to package[0][core:L1]
-Execution time 0.283272 s
-Phases 0.041830 0.241421 0.000058 s
+[cachyos-x8664:08715] Rank 0 bound to package[0][core:L0]
+[cachyos-x8664:08715] Rank 1 bound to package[0][core:L1]
+Execution time 0.369676 s
+Phases 0.041573 0.328083 0.004669 s
 

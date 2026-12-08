@@ -1,0 +1,4 @@
+$ sha256sum -c entradas.sha256
+entradas/pequena.txt: SUCESSO
+entradas/media.txt: SUCESSO
+entradas/grande.txt: SUCESSO

@@ -1,0 +1,183 @@
+Ambiente: container
+Núcleos físicos usados: 8
+CPUs lógicas acessíveis: 16
+Repetições: 5
+Aquecimentos: 0
+Executáveis recompilados pelo coordenador; comandos em compilacao.txt.
+
+serial 1x1 serial: OMP_NUM_THREADS=1 OMP_PLACES=(não definido) OMP_PROC_BIND=(não definido) OMP_DYNAMIC=FALSE
+$ /tmp/hpc-benchmark/letters < /tmp/hpc-benchmark/entradas/grande.txt
+
+hibrido 1x8 correto: OMP_NUM_THREADS=8 OMP_PLACES=cores OMP_PROC_BIND=close OMP_DYNAMIC=FALSE
+$ mpirun -np 1 --report-bindings --stdin none --map-by slot:PE=8 bash -c 'exec "$1" < "$2"' _ /tmp/hpc-benchmark/hib-letters /tmp/hpc-benchmark/entradas/grande.txt < /dev/null
+
+hibrido 2x4 correto: OMP_NUM_THREADS=4 OMP_PLACES=cores OMP_PROC_BIND=close OMP_DYNAMIC=FALSE
+$ mpirun -np 2 --report-bindings --stdin none --map-by slot:PE=4 bash -c 'exec "$1" < "$2"' _ /tmp/hpc-benchmark/hib-letters /tmp/hpc-benchmark/entradas/grande.txt < /dev/null
+
+hibrido 4x2 correto: OMP_NUM_THREADS=2 OMP_PLACES=cores OMP_PROC_BIND=close OMP_DYNAMIC=FALSE
+$ mpirun -np 4 --report-bindings --stdin none --map-by slot:PE=2 bash -c 'exec "$1" < "$2"' _ /tmp/hpc-benchmark/hib-letters /tmp/hpc-benchmark/entradas/grande.txt < /dev/null
+
+hibrido 8x1 correto: OMP_NUM_THREADS=1 OMP_PLACES=cores OMP_PROC_BIND=close OMP_DYNAMIC=FALSE
+$ mpirun -np 8 --report-bindings --stdin none --map-by slot:PE=1 bash -c 'exec "$1" < "$2"' _ /tmp/hpc-benchmark/hib-letters /tmp/hpc-benchmark/entradas/grande.txt < /dev/null
+
+hibrido 2x4 padrao: OMP_NUM_THREADS=4 OMP_PLACES=(não definido) OMP_PROC_BIND=(não definido) OMP_DYNAMIC=FALSE
+$ mpirun -np 2 --report-bindings --stdin none bash -c 'exec "$1" < "$2"' _ /tmp/hpc-benchmark/hib-letters /tmp/hpc-benchmark/entradas/grande.txt < /dev/null
+
+$ lscpu
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  16
+On-line CPU(s) list:                     0-15
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD Ryzen 7 7735HS with Radeon Graphics
+CPU family:                              25
+Model:                                   68
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+Stepping:                                1
+Frequency boost:                         enabled
+CPU(s) scaling MHz:                      39%
+CPU max MHz:                             4830.6001
+CPU min MHz:                             407.4000
+BogoMIPS:                                6387.93
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap
+Virtualization:                          AMD-V
+L1d cache:                               256 KiB (8 instances)
+L1i cache:                               256 KiB (8 instances)
+L2 cache:                                4 MiB (8 instances)
+L3 cache:                                16 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-15
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Mitigation; Safe RET
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP always-on; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Mitigation; Clear CPU buffers
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+
+$ gcc --version
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+$ mpicc --showme
+gcc -I/usr/lib/x86_64-linux-gnu/openmpi/include -I/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -L/usr/lib/x86_64-linux-gnu/openmpi/lib -lmpi
+
+$ mpirun --version
+mpirun (Open MPI) 4.1.6
+
+Report bugs to http://www.open-mpi.org/community/help/
+
+/sys/fs/cgroup/cpu.max: max 100000
+
+/sys/fs/cgroup/cpuset.cpus.effective: 0-15
+
+Binding observado: grande 1x8 correto
+--------------------------------------------------------------------------
+WARNING: Open MPI tried to bind a process but failed.  This is a
+warning only; your job will continue, though performance may
+be degraded.
+
+  Local host:        18769605a1f6
+  Application name:  /usr/bin/bash
+  Error message:     failed to bind memory
+  Location:          ../../../../../../orte/mca/rtc/hwloc/rtc_hwloc.c:447
+
+--------------------------------------------------------------------------
+[18769605a1f6:00032] MCW rank 0 is not bound (or bound to all available processors)
+Execution time 0.134151 s
+Phases 0.035705 0.098441 0.000006 s
+
+
+Binding observado: grande 2x4 correto
+--------------------------------------------------------------------------
+WARNING: Open MPI tried to bind a process but failed.  This is a
+warning only; your job will continue, though performance may
+be degraded.
+
+  Local host:        18769605a1f6
+  Application name:  /usr/bin/bash
+  Error message:     failed to bind memory
+  Location:          ../../../../../../orte/mca/rtc/hwloc/rtc_hwloc.c:447
+
+--------------------------------------------------------------------------
+[18769605a1f6:00097] MCW rank 0 bound to socket 0[core 0[hwt 0-1]], socket 0[core 1[hwt 0-1]], socket 0[core 2[hwt 0-1]], socket 0[core 3[hwt 0-1]]: [BB/BB/BB/BB/../../../..]
+[18769605a1f6:00097] MCW rank 1 bound to socket 0[core 4[hwt 0-1]], socket 0[core 5[hwt 0-1]], socket 0[core 6[hwt 0-1]], socket 0[core 7[hwt 0-1]]: [../../../../BB/BB/BB/BB]
+Execution time 0.144055 s
+Phases 0.044108 0.099934 0.000016 s
+[18769605a1f6:00097] 1 more process has sent help message help-orte-odls-default.txt / memory not bound
+[18769605a1f6:00097] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+
+
+Binding observado: grande 4x2 correto
+--------------------------------------------------------------------------
+WARNING: Open MPI tried to bind a process but failed.  This is a
+warning only; your job will continue, though performance may
+be degraded.
+
+  Local host:        18769605a1f6
+  Application name:  /usr/bin/bash
+  Error message:     failed to bind memory
+  Location:          ../../../../../../orte/mca/rtc/hwloc/rtc_hwloc.c:447
+
+--------------------------------------------------------------------------
+[18769605a1f6:00172] MCW rank 1 bound to socket 0[core 2[hwt 0-1]], socket 0[core 3[hwt 0-1]]: [../../BB/BB/../../../..]
+[18769605a1f6:00172] MCW rank 2 bound to socket 0[core 4[hwt 0-1]], socket 0[core 5[hwt 0-1]]: [../../../../BB/BB/../..]
+[18769605a1f6:00172] MCW rank 3 bound to socket 0[core 6[hwt 0-1]], socket 0[core 7[hwt 0-1]]: [../../../../../../BB/BB]
+[18769605a1f6:00172] MCW rank 0 bound to socket 0[core 0[hwt 0-1]], socket 0[core 1[hwt 0-1]]: [BB/BB/../../../../../..]
+Execution time 0.141393 s
+Phases 0.043852 0.098343 0.022692 s
+[18769605a1f6:00172] 3 more processes have sent help message help-orte-odls-default.txt / memory not bound
+[18769605a1f6:00172] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+
+
+Binding observado: grande 8x1 correto
+--------------------------------------------------------------------------
+WARNING: Open MPI tried to bind a process but failed.  This is a
+warning only; your job will continue, though performance may
+be degraded.
+
+  Local host:        18769605a1f6
+  Application name:  /usr/bin/bash
+  Error message:     failed to bind memory
+  Location:          ../../../../../../orte/mca/rtc/hwloc/rtc_hwloc.c:447
+
+--------------------------------------------------------------------------
+[18769605a1f6:00267] MCW rank 0 bound to socket 0[core 0[hwt 0-1]]: [BB/../../../../../../..]
+[18769605a1f6:00267] MCW rank 1 bound to socket 0[core 1[hwt 0-1]]: [../BB/../../../../../..]
+[18769605a1f6:00267] MCW rank 2 bound to socket 0[core 2[hwt 0-1]]: [../../BB/../../../../..]
+[18769605a1f6:00267] MCW rank 3 bound to socket 0[core 3[hwt 0-1]]: [../../../BB/../../../..]
+[18769605a1f6:00267] MCW rank 4 bound to socket 0[core 4[hwt 0-1]]: [../../../../BB/../../..]
+[18769605a1f6:00267] MCW rank 5 bound to socket 0[core 5[hwt 0-1]]: [../../../../../BB/../..]
+[18769605a1f6:00267] MCW rank 6 bound to socket 0[core 6[hwt 0-1]]: [../../../../../../BB/..]
+[18769605a1f6:00267] MCW rank 7 bound to socket 0[core 7[hwt 0-1]]: [../../../../../../../BB]
+Execution time 0.144320 s
+Phases 0.046244 0.098198 0.035616 s
+[18769605a1f6:00267] 7 more processes have sent help message help-orte-odls-default.txt / memory not bound
+[18769605a1f6:00267] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+
+
+Binding observado: grande 2x4 padrao
+[18769605a1f6:00402] MCW rank 0 bound to socket 0[core 0[hwt 0-1]]: [BB/../../../../../../..]
+[18769605a1f6:00402] MCW rank 1 bound to socket 0[core 1[hwt 0-1]]: [../BB/../../../../../..]
+Execution time 0.279850 s
+Phases 0.041209 0.238617 0.000027 s
+

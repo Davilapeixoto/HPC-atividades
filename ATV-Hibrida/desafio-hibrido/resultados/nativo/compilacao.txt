@@ -1,0 +1,6 @@
+$ make -B letters hib-letters
+gcc -std=c99 -Wall -Wextra -Wpedantic -O2 letters.c -o letters
+mpicc -fopenmp -std=c99 -Wall -Wextra -Wpedantic -O2 hib-letters.c -o hib-letters
+hib-letters.c:172:15: warning: ‘agora’ defined but not used [-Wunused-function]
+  172 | static double agora( void )
+      |               ^~~~~

@@ -1,0 +1,7 @@
+entrada,versao,processos,threads,binding,nativo_s,docker_s,docker_div_nativo,variacao_docker_pct,speedup_nativo,speedup_docker,eficiencia_nativo_pct,eficiencia_docker_pct
+grande,serial,1,1,serial,0.741366,0.729303,0.983729,-1.6271,1.0,1.0,100.0,100.0
+grande,hibrido,1,8,correto,0.176416,0.134963,0.765027,-23.4973,4.202374,5.403725,52.5297,67.5466
+grande,hibrido,2,4,correto,0.180996,0.140393,0.775669,-22.4331,4.096035,5.194725,51.2004,64.9341
+grande,hibrido,4,2,correto,0.186147,0.141588,0.760625,-23.9375,3.982691,5.150881,49.7836,64.386
+grande,hibrido,8,1,correto,0.188151,0.14442,0.767575,-23.2425,3.940271,5.049875,49.2534,63.1234
+grande,hibrido,2,4,padrao,0.357919,0.279302,0.78035,-21.965,2.071323,2.611163,25.8915,32.6395
