@@ -1,0 +1,781 @@
+arquitetura,stack,compilador,mpi,runtime,otimizacao,flags,entrada,modo,processos,threads,trabalhadores,repeticao,total_s,distribuir_s,contar_s,combinar_s,histograma_igual,diferenca_max_pp,saida_igual
+x86_64,gcc,gcc,,,O2,-std=c99 -O2,grande,serial,0,1,1,1,0.837344,,0.837344,,True,0.0,True
+x86_64,gcc,gcc,,,O2,-std=c99 -O2,grande,serial,0,1,1,2,0.848378,,0.848378,,True,0.0,True
+x86_64,gcc,gcc,,,O2,-std=c99 -O2,grande,serial,0,1,1,3,0.845112,,0.845112,,True,0.0,True
+x86_64,gcc,gcc,,,O2,-std=c99 -O2,grande,serial,0,1,1,4,0.842429,,0.842429,,True,0.0,True
+x86_64,gcc,gcc,,,O2,-std=c99 -O2,grande,serial,0,1,1,5,0.845026,,0.845026,,True,0.0,True
+x86_64,gcc,gcc,,,O2,-std=c99 -O2,grande,serial,0,1,1,6,0.845199,,0.845199,,True,0.0,True
+x86_64,gcc,gcc,,,O2,-std=c99 -O2,grande,serial,0,1,1,7,0.854695,,0.854695,,True,0.0,True
+x86_64,gcc,gcc,,,O2,-std=c99 -O2,grande,serial,0,1,1,8,0.848759,,0.848759,,True,0.0,True
+x86_64,gcc,gcc,,,O2,-std=c99 -O2,grande,serial,0,1,1,9,0.944369,,0.944369,,True,0.0,True
+x86_64,gcc,gcc,,,O2,-std=c99 -O2,grande,serial,0,1,1,10,0.838816,,0.838816,,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,1,1,1,0.983228,0.116983,0.866235,9e-06,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,1,1,2,0.983607,0.117032,0.866566,1e-05,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,1,1,3,0.983805,0.117506,0.86629,9e-06,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,1,1,4,0.990136,0.115869,0.874257,1e-05,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,1,1,5,0.989495,0.116731,0.872756,9e-06,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,1,1,6,0.978164,0.115313,0.862843,8e-06,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,1,1,7,0.990102,0.118509,0.871585,8e-06,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,1,1,8,0.997364,0.118499,0.878855,1e-05,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,1,1,9,1.014871,0.120281,0.89458,1e-05,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,1,1,10,0.993631,0.118014,0.875609,9e-06,True,0.0,True
+x86_64,gcc,gcc,,,O3,-std=c99 -O3,grande,serial,0,1,1,1,0.811546,,0.811546,,True,0.0,True
+x86_64,gcc,gcc,,,O3,-std=c99 -O3,grande,serial,0,1,1,2,0.811508,,0.811508,,True,0.0,True
+x86_64,gcc,gcc,,,O3,-std=c99 -O3,grande,serial,0,1,1,3,0.823153,,0.823153,,True,0.0,True
+x86_64,gcc,gcc,,,O3,-std=c99 -O3,grande,serial,0,1,1,4,0.81527,,0.81527,,True,0.0,True
+x86_64,gcc,gcc,,,O3,-std=c99 -O3,grande,serial,0,1,1,5,0.815261,,0.815261,,True,0.0,True
+x86_64,gcc,gcc,,,O3,-std=c99 -O3,grande,serial,0,1,1,6,0.814309,,0.814309,,True,0.0,True
+x86_64,gcc,gcc,,,O3,-std=c99 -O3,grande,serial,0,1,1,7,0.934695,,0.934695,,True,0.0,True
+x86_64,gcc,gcc,,,O3,-std=c99 -O3,grande,serial,0,1,1,8,0.815503,,0.815503,,True,0.0,True
+x86_64,gcc,gcc,,,O3,-std=c99 -O3,grande,serial,0,1,1,9,0.819848,,0.819848,,True,0.0,True
+x86_64,gcc,gcc,,,O3,-std=c99 -O3,grande,serial,0,1,1,10,0.808804,,0.808804,,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,1,1,1,0.991673,0.117128,0.874535,1e-05,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,1,1,2,0.983173,0.114937,0.868228,9e-06,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,1,1,3,0.985338,0.115816,0.869513,1e-05,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,1,1,4,0.988972,0.116363,0.8726,1e-05,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,1,1,5,0.980724,0.11599,0.864721,1.3e-05,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,1,1,6,0.990741,0.115607,0.875124,9e-06,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,1,1,7,0.984814,0.115147,0.869657,1e-05,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,1,1,8,0.986349,0.116669,0.86967,1e-05,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,1,1,9,0.982111,0.118149,0.863953,8e-06,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,1,1,10,0.982425,0.116097,0.866319,1e-05,True,0.0,True
+x86_64,gcc,gcc,,,native,-std=c99 -O3 -march=native,grande,serial,0,1,1,1,0.812819,,0.812819,,True,0.0,True
+x86_64,gcc,gcc,,,native,-std=c99 -O3 -march=native,grande,serial,0,1,1,2,0.818139,,0.818139,,True,0.0,True
+x86_64,gcc,gcc,,,native,-std=c99 -O3 -march=native,grande,serial,0,1,1,3,0.812994,,0.812994,,True,0.0,True
+x86_64,gcc,gcc,,,native,-std=c99 -O3 -march=native,grande,serial,0,1,1,4,0.815185,,0.815185,,True,0.0,True
+x86_64,gcc,gcc,,,native,-std=c99 -O3 -march=native,grande,serial,0,1,1,5,0.814195,,0.814195,,True,0.0,True
+x86_64,gcc,gcc,,,native,-std=c99 -O3 -march=native,grande,serial,0,1,1,6,0.81093,,0.81093,,True,0.0,True
+x86_64,gcc,gcc,,,native,-std=c99 -O3 -march=native,grande,serial,0,1,1,7,0.815018,,0.815018,,True,0.0,True
+x86_64,gcc,gcc,,,native,-std=c99 -O3 -march=native,grande,serial,0,1,1,8,0.820173,,0.820173,,True,0.0,True
+x86_64,gcc,gcc,,,native,-std=c99 -O3 -march=native,grande,serial,0,1,1,9,0.816489,,0.816489,,True,0.0,True
+x86_64,gcc,gcc,,,native,-std=c99 -O3 -march=native,grande,serial,0,1,1,10,0.815739,,0.815739,,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -march=native,grande,openmp,1,1,1,1,0.930029,0.117142,0.812878,9e-06,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -march=native,grande,openmp,1,1,1,2,0.932972,0.117328,0.815636,8e-06,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -march=native,grande,openmp,1,1,1,3,0.936649,0.118413,0.818226,1e-05,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -march=native,grande,openmp,1,1,1,4,0.927334,0.115848,0.811477,9e-06,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -march=native,grande,openmp,1,1,1,5,0.931548,0.117186,0.814355,8e-06,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -march=native,grande,openmp,1,1,1,6,0.934189,0.116979,0.817199,1.1e-05,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -march=native,grande,openmp,1,1,1,7,0.940244,0.116647,0.823588,9e-06,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -march=native,grande,openmp,1,1,1,8,0.933494,0.11761,0.815875,1e-05,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -march=native,grande,openmp,1,1,1,9,0.935141,0.116442,0.81869,9e-06,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -march=native,grande,openmp,1,1,1,10,0.929962,0.116368,0.813584,9e-06,True,0.0,True
+x86_64,gcc,gcc,,,fast,-std=c99 -O3 -march=native -ffast-math,grande,serial,0,1,1,1,0.876239,,0.876239,,True,0.0,True
+x86_64,gcc,gcc,,,fast,-std=c99 -O3 -march=native -ffast-math,grande,serial,0,1,1,2,0.871267,,0.871267,,True,0.0,True
+x86_64,gcc,gcc,,,fast,-std=c99 -O3 -march=native -ffast-math,grande,serial,0,1,1,3,0.868437,,0.868437,,True,0.0,True
+x86_64,gcc,gcc,,,fast,-std=c99 -O3 -march=native -ffast-math,grande,serial,0,1,1,4,0.866019,,0.866019,,True,0.0,True
+x86_64,gcc,gcc,,,fast,-std=c99 -O3 -march=native -ffast-math,grande,serial,0,1,1,5,0.879083,,0.879083,,True,0.0,True
+x86_64,gcc,gcc,,,fast,-std=c99 -O3 -march=native -ffast-math,grande,serial,0,1,1,6,0.877331,,0.877331,,True,0.0,True
+x86_64,gcc,gcc,,,fast,-std=c99 -O3 -march=native -ffast-math,grande,serial,0,1,1,7,0.876161,,0.876161,,True,0.0,True
+x86_64,gcc,gcc,,,fast,-std=c99 -O3 -march=native -ffast-math,grande,serial,0,1,1,8,0.872234,,0.872234,,True,0.0,True
+x86_64,gcc,gcc,,,fast,-std=c99 -O3 -march=native -ffast-math,grande,serial,0,1,1,9,0.868639,,0.868639,,True,0.0,True
+x86_64,gcc,gcc,,,fast,-std=c99 -O3 -march=native -ffast-math,grande,serial,0,1,1,10,0.872343,,0.872343,,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -march=native -ffast-math,grande,openmp,1,1,1,1,0.978143,0.116378,0.861755,1e-05,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -march=native -ffast-math,grande,openmp,1,1,1,2,0.97747,0.116443,0.861016,1.1e-05,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -march=native -ffast-math,grande,openmp,1,1,1,3,0.970868,0.116813,0.854046,9e-06,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -march=native -ffast-math,grande,openmp,1,1,1,4,0.985313,0.117447,0.867855,1e-05,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -march=native -ffast-math,grande,openmp,1,1,1,5,0.982384,0.116698,0.865675,1.2e-05,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -march=native -ffast-math,grande,openmp,1,1,1,6,0.978367,0.115371,0.862987,9e-06,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -march=native -ffast-math,grande,openmp,1,1,1,7,0.977935,0.116825,0.861097,1.3e-05,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -march=native -ffast-math,grande,openmp,1,1,1,8,0.97788,0.117014,0.860856,1e-05,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -march=native -ffast-math,grande,openmp,1,1,1,9,0.971607,0.117343,0.854253,1.1e-05,True,0.0,True
+x86_64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -march=native -ffast-math,grande,openmp,1,1,1,10,0.98031,0.116219,0.864081,1e-05,True,0.0,True
+x86_64,llvm,clang,,,O2,-std=c99 -O2,grande,serial,0,1,1,1,0.847347,,0.847347,,True,0.0,True
+x86_64,llvm,clang,,,O2,-std=c99 -O2,grande,serial,0,1,1,2,0.84268,,0.84268,,True,0.0,True
+x86_64,llvm,clang,,,O2,-std=c99 -O2,grande,serial,0,1,1,3,0.841966,,0.841966,,True,0.0,True
+x86_64,llvm,clang,,,O2,-std=c99 -O2,grande,serial,0,1,1,4,0.84424,,0.84424,,True,0.0,True
+x86_64,llvm,clang,,,O2,-std=c99 -O2,grande,serial,0,1,1,5,0.842864,,0.842864,,True,0.0,True
+x86_64,llvm,clang,,,O2,-std=c99 -O2,grande,serial,0,1,1,6,0.842035,,0.842035,,True,0.0,True
+x86_64,llvm,clang,,,O2,-std=c99 -O2,grande,serial,0,1,1,7,0.842614,,0.842614,,True,0.0,True
+x86_64,llvm,clang,,,O2,-std=c99 -O2,grande,serial,0,1,1,8,0.84415,,0.84415,,True,0.0,True
+x86_64,llvm,clang,,,O2,-std=c99 -O2,grande,serial,0,1,1,9,0.845693,,0.845693,,True,0.0,True
+x86_64,llvm,clang,,,O2,-std=c99 -O2,grande,serial,0,1,1,10,0.84892,,0.84892,,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,1,1,1,0.984894,0.130941,0.852515,0.001438,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,1,1,2,0.989099,0.134119,0.853628,0.001351,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,1,1,3,0.99978,0.13475,0.863072,0.001958,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,1,1,4,0.99892,0.136265,0.861244,0.00141,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,1,1,5,0.994968,0.132763,0.860752,0.001453,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,1,1,6,0.990667,0.132668,0.856547,0.001452,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,1,1,7,0.991797,0.133317,0.857001,0.001479,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,1,1,8,0.981831,0.133236,0.847124,0.001471,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,1,1,9,0.996236,0.133251,0.861619,0.001365,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,1,1,10,0.992007,0.134141,0.856382,0.001484,True,0.0,True
+x86_64,llvm,clang,,,O3,-std=c99 -O3,grande,serial,0,1,1,1,0.850877,,0.850877,,True,0.0,True
+x86_64,llvm,clang,,,O3,-std=c99 -O3,grande,serial,0,1,1,2,0.847356,,0.847356,,True,0.0,True
+x86_64,llvm,clang,,,O3,-std=c99 -O3,grande,serial,0,1,1,3,0.848327,,0.848327,,True,0.0,True
+x86_64,llvm,clang,,,O3,-std=c99 -O3,grande,serial,0,1,1,4,0.851194,,0.851194,,True,0.0,True
+x86_64,llvm,clang,,,O3,-std=c99 -O3,grande,serial,0,1,1,5,0.843038,,0.843038,,True,0.0,True
+x86_64,llvm,clang,,,O3,-std=c99 -O3,grande,serial,0,1,1,6,0.843906,,0.843906,,True,0.0,True
+x86_64,llvm,clang,,,O3,-std=c99 -O3,grande,serial,0,1,1,7,0.848413,,0.848413,,True,0.0,True
+x86_64,llvm,clang,,,O3,-std=c99 -O3,grande,serial,0,1,1,8,0.840522,,0.840522,,True,0.0,True
+x86_64,llvm,clang,,,O3,-std=c99 -O3,grande,serial,0,1,1,9,0.857008,,0.857008,,True,0.0,True
+x86_64,llvm,clang,,,O3,-std=c99 -O3,grande,serial,0,1,1,10,0.851822,,0.851822,,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,1,1,1,0.981079,0.129902,0.849801,0.001377,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,1,1,2,0.988901,0.133569,0.85394,0.001392,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,1,1,3,0.989537,0.133896,0.854283,0.001357,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,1,1,4,0.989413,0.131637,0.856379,0.001396,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,1,1,5,0.987804,0.131549,0.854861,0.001394,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,1,1,6,0.997351,0.133829,0.862119,0.001404,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,1,1,7,0.983957,0.131567,0.851014,0.001375,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,1,1,8,0.983233,0.13401,0.847794,0.001429,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,1,1,9,0.991846,0.133843,0.856602,0.001401,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,1,1,10,1.003329,0.132097,0.869771,0.001462,True,0.0,True
+x86_64,llvm,clang,,,native,-std=c99 -O3 -march=native,grande,serial,0,1,1,1,0.803184,,0.803184,,True,0.0,True
+x86_64,llvm,clang,,,native,-std=c99 -O3 -march=native,grande,serial,0,1,1,2,0.798494,,0.798494,,True,0.0,True
+x86_64,llvm,clang,,,native,-std=c99 -O3 -march=native,grande,serial,0,1,1,3,0.802473,,0.802473,,True,0.0,True
+x86_64,llvm,clang,,,native,-std=c99 -O3 -march=native,grande,serial,0,1,1,4,0.801858,,0.801858,,True,0.0,True
+x86_64,llvm,clang,,,native,-std=c99 -O3 -march=native,grande,serial,0,1,1,5,0.80191,,0.80191,,True,0.0,True
+x86_64,llvm,clang,,,native,-std=c99 -O3 -march=native,grande,serial,0,1,1,6,0.799354,,0.799354,,True,0.0,True
+x86_64,llvm,clang,,,native,-std=c99 -O3 -march=native,grande,serial,0,1,1,7,0.806469,,0.806469,,True,0.0,True
+x86_64,llvm,clang,,,native,-std=c99 -O3 -march=native,grande,serial,0,1,1,8,0.797061,,0.797061,,True,0.0,True
+x86_64,llvm,clang,,,native,-std=c99 -O3 -march=native,grande,serial,0,1,1,9,0.797151,,0.797151,,True,0.0,True
+x86_64,llvm,clang,,,native,-std=c99 -O3 -march=native,grande,serial,0,1,1,10,0.805118,,0.805118,,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -march=native,grande,openmp,1,1,1,1,0.948151,0.133095,0.813656,0.0014,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -march=native,grande,openmp,1,1,1,2,0.950875,0.132579,0.816882,0.001414,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -march=native,grande,openmp,1,1,1,3,0.954563,0.133611,0.819501,0.001451,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -march=native,grande,openmp,1,1,1,4,0.973391,0.131657,0.84036,0.001375,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -march=native,grande,openmp,1,1,1,5,0.949462,0.132352,0.815706,0.001404,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -march=native,grande,openmp,1,1,1,6,0.949402,0.134619,0.81337,0.001413,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -march=native,grande,openmp,1,1,1,7,0.947754,0.134589,0.811584,0.001581,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -march=native,grande,openmp,1,1,1,8,0.942591,0.13187,0.809249,0.001472,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -march=native,grande,openmp,1,1,1,9,0.93877,0.132698,0.804716,0.001355,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -march=native,grande,openmp,1,1,1,10,0.941487,0.132694,0.807393,0.001401,True,0.0,True
+x86_64,llvm,clang,,,fast,-std=c99 -O3 -march=native -ffast-math,grande,serial,0,1,1,1,0.848579,,0.848579,,True,0.0,True
+x86_64,llvm,clang,,,fast,-std=c99 -O3 -march=native -ffast-math,grande,serial,0,1,1,2,0.852535,,0.852535,,True,0.0,True
+x86_64,llvm,clang,,,fast,-std=c99 -O3 -march=native -ffast-math,grande,serial,0,1,1,3,0.84291,,0.84291,,True,0.0,True
+x86_64,llvm,clang,,,fast,-std=c99 -O3 -march=native -ffast-math,grande,serial,0,1,1,4,0.839771,,0.839771,,True,0.0,True
+x86_64,llvm,clang,,,fast,-std=c99 -O3 -march=native -ffast-math,grande,serial,0,1,1,5,0.84747,,0.84747,,True,0.0,True
+x86_64,llvm,clang,,,fast,-std=c99 -O3 -march=native -ffast-math,grande,serial,0,1,1,6,0.844826,,0.844826,,True,0.0,True
+x86_64,llvm,clang,,,fast,-std=c99 -O3 -march=native -ffast-math,grande,serial,0,1,1,7,0.847808,,0.847808,,True,0.0,True
+x86_64,llvm,clang,,,fast,-std=c99 -O3 -march=native -ffast-math,grande,serial,0,1,1,8,0.837744,,0.837744,,True,0.0,True
+x86_64,llvm,clang,,,fast,-std=c99 -O3 -march=native -ffast-math,grande,serial,0,1,1,9,0.843742,,0.843742,,True,0.0,True
+x86_64,llvm,clang,,,fast,-std=c99 -O3 -march=native -ffast-math,grande,serial,0,1,1,10,0.852784,,0.852784,,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -march=native -ffast-math,grande,openmp,1,1,1,1,0.984696,0.133877,0.849292,0.001527,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -march=native -ffast-math,grande,openmp,1,1,1,2,0.98074,0.132988,0.846329,0.001423,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -march=native -ffast-math,grande,openmp,1,1,1,3,0.995788,0.133971,0.860421,0.001396,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -march=native -ffast-math,grande,openmp,1,1,1,4,0.987909,0.133699,0.852794,0.001416,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -march=native -ffast-math,grande,openmp,1,1,1,5,0.987649,0.133129,0.853065,0.001455,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -march=native -ffast-math,grande,openmp,1,1,1,6,0.990982,0.133987,0.855555,0.00144,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -march=native -ffast-math,grande,openmp,1,1,1,7,0.985897,0.133664,0.850834,0.001398,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -march=native -ffast-math,grande,openmp,1,1,1,8,0.991138,0.133904,0.855773,0.001462,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -march=native -ffast-math,grande,openmp,1,1,1,9,0.990268,0.133383,0.85548,0.001404,True,0.0,True
+x86_64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -march=native -ffast-math,grande,openmp,1,1,1,10,0.988791,0.132097,0.855252,0.001441,True,0.0,True
+x86_64,intel,icx,,,O2,-std=c99 -O2 -fp-model=precise,grande,serial,0,1,1,1,0.821169,,0.821169,,True,0.0,True
+x86_64,intel,icx,,,O2,-std=c99 -O2 -fp-model=precise,grande,serial,0,1,1,2,0.819433,,0.819433,,True,0.0,True
+x86_64,intel,icx,,,O2,-std=c99 -O2 -fp-model=precise,grande,serial,0,1,1,3,0.827695,,0.827695,,True,0.0,True
+x86_64,intel,icx,,,O2,-std=c99 -O2 -fp-model=precise,grande,serial,0,1,1,4,0.835038,,0.835038,,True,0.0,True
+x86_64,intel,icx,,,O2,-std=c99 -O2 -fp-model=precise,grande,serial,0,1,1,5,0.825754,,0.825754,,True,0.0,True
+x86_64,intel,icx,,,O2,-std=c99 -O2 -fp-model=precise,grande,serial,0,1,1,6,0.823328,,0.823328,,True,0.0,True
+x86_64,intel,icx,,,O2,-std=c99 -O2 -fp-model=precise,grande,serial,0,1,1,7,0.825671,,0.825671,,True,0.0,True
+x86_64,intel,icx,,,O2,-std=c99 -O2 -fp-model=precise,grande,serial,0,1,1,8,0.836876,,0.836876,,True,0.0,True
+x86_64,intel,icx,,,O2,-std=c99 -O2 -fp-model=precise,grande,serial,0,1,1,9,0.833105,,0.833105,,True,0.0,True
+x86_64,intel,icx,,,O2,-std=c99 -O2 -fp-model=precise,grande,serial,0,1,1,10,0.834985,,0.834985,,True,0.0,True
+x86_64,intel,icx,Intel MPI,libiomp5,O2,-std=c99 -O2 -fp-model=precise,grande,openmp,1,1,1,1,0.981267,0.121509,0.859672,8.5e-05,True,0.0,True
+x86_64,intel,icx,Intel MPI,libiomp5,O2,-std=c99 -O2 -fp-model=precise,grande,openmp,1,1,1,2,0.987649,0.121544,0.866039,6.5e-05,True,0.0,True
+x86_64,intel,icx,Intel MPI,libiomp5,O2,-std=c99 -O2 -fp-model=precise,grande,openmp,1,1,1,3,0.984741,0.118864,0.865813,6.5e-05,True,0.0,True
+x86_64,intel,icx,Intel MPI,libiomp5,O2,-std=c99 -O2 -fp-model=precise,grande,openmp,1,1,1,4,0.984554,0.119154,0.865334,6.6e-05,True,0.0,True
+x86_64,intel,icx,Intel MPI,libiomp5,O2,-std=c99 -O2 -fp-model=precise,grande,openmp,1,1,1,5,0.988774,0.121236,0.86746,7.8e-05,True,0.0,True
+x86_64,intel,icx,Intel MPI,libiomp5,O2,-std=c99 -O2 -fp-model=precise,grande,openmp,1,1,1,6,0.987693,0.121895,0.86573,6.8e-05,True,0.0,True
+x86_64,intel,icx,Intel MPI,libiomp5,O2,-std=c99 -O2 -fp-model=precise,grande,openmp,1,1,1,7,0.988114,0.120494,0.867535,8.5e-05,True,0.0,True
+x86_64,intel,icx,Intel MPI,libiomp5,O2,-std=c99 -O2 -fp-model=precise,grande,openmp,1,1,1,8,0.977947,0.118699,0.859181,6.7e-05,True,0.0,True
+x86_64,intel,icx,Intel MPI,libiomp5,O2,-std=c99 -O2 -fp-model=precise,grande,openmp,1,1,1,9,0.977901,0.120368,0.857465,6.7e-05,True,0.0,True
+x86_64,intel,icx,Intel MPI,libiomp5,O2,-std=c99 -O2 -fp-model=precise,grande,openmp,1,1,1,10,0.987001,0.121044,0.865779,0.000178,True,0.0,True
+x86_64,intel,icx,,,O3,-std=c99 -O3 -fp-model=precise,grande,serial,0,1,1,1,0.846091,,0.846091,,True,0.0,True
+x86_64,intel,icx,,,O3,-std=c99 -O3 -fp-model=precise,grande,serial,0,1,1,2,0.851209,,0.851209,,True,0.0,True
+x86_64,intel,icx,,,O3,-std=c99 -O3 -fp-model=precise,grande,serial,0,1,1,3,0.845645,,0.845645,,True,0.0,True
+x86_64,intel,icx,,,O3,-std=c99 -O3 -fp-model=precise,grande,serial,0,1,1,4,0.836652,,0.836652,,True,0.0,True
+x86_64,intel,icx,,,O3,-std=c99 -O3 -fp-model=precise,grande,serial,0,1,1,5,0.834959,,0.834959,,True,0.0,True
+x86_64,intel,icx,,,O3,-std=c99 -O3 -fp-model=precise,grande,serial,0,1,1,6,0.841886,,0.841886,,True,0.0,True
+x86_64,intel,icx,,,O3,-std=c99 -O3 -fp-model=precise,grande,serial,0,1,1,7,0.847651,,0.847651,,True,0.0,True
+x86_64,intel,icx,,,O3,-std=c99 -O3 -fp-model=precise,grande,serial,0,1,1,8,0.840735,,0.840735,,True,0.0,True
+x86_64,intel,icx,,,O3,-std=c99 -O3 -fp-model=precise,grande,serial,0,1,1,9,0.842546,,0.842546,,True,0.0,True
+x86_64,intel,icx,,,O3,-std=c99 -O3 -fp-model=precise,grande,serial,0,1,1,10,0.846809,,0.846809,,True,0.0,True
+x86_64,intel,icx,Intel MPI,libiomp5,O3,-std=c99 -O3 -fp-model=precise,grande,openmp,1,1,1,1,1.009818,0.121673,0.888077,6.8e-05,True,0.0,True
+x86_64,intel,icx,Intel MPI,libiomp5,O3,-std=c99 -O3 -fp-model=precise,grande,openmp,1,1,1,2,1.009534,0.119488,0.889982,6.4e-05,True,0.0,True
+x86_64,intel,icx,Intel MPI,libiomp5,O3,-std=c99 -O3 -fp-model=precise,grande,openmp,1,1,1,3,1.005386,0.119941,0.885373,7.2e-05,True,0.0,True
+x86_64,intel,icx,Intel MPI,libiomp5,O3,-std=c99 -O3 -fp-model=precise,grande,openmp,1,1,1,4,1.007733,0.120208,0.887455,7.1e-05,True,0.0,True
+x86_64,intel,icx,Intel MPI,libiomp5,O3,-std=c99 -O3 -fp-model=precise,grande,openmp,1,1,1,5,1.010957,0.119945,0.890947,6.5e-05,True,0.0,True
+x86_64,intel,icx,Intel MPI,libiomp5,O3,-std=c99 -O3 -fp-model=precise,grande,openmp,1,1,1,6,1.020352,0.120684,0.899603,6.5e-05,True,0.0,True
+x86_64,intel,icx,Intel MPI,libiomp5,O3,-std=c99 -O3 -fp-model=precise,grande,openmp,1,1,1,7,1.018819,0.119952,0.898793,7.4e-05,True,0.0,True
+x86_64,intel,icx,Intel MPI,libiomp5,O3,-std=c99 -O3 -fp-model=precise,grande,openmp,1,1,1,8,1.018529,0.120214,0.898246,6.9e-05,True,0.0,True
+x86_64,intel,icx,Intel MPI,libiomp5,O3,-std=c99 -O3 -fp-model=precise,grande,openmp,1,1,1,9,1.01941,0.121074,0.898271,6.5e-05,True,0.0,True
+x86_64,intel,icx,Intel MPI,libiomp5,O3,-std=c99 -O3 -fp-model=precise,grande,openmp,1,1,1,10,1.012502,0.120735,0.891698,7e-05,True,0.0,True
+x86_64,intel,icx,,,native,-std=c99 -O3 -xHost -fp-model=precise,grande,serial,0,1,1,1,1.211347,,1.211347,,True,0.0,True
+x86_64,intel,icx,,,native,-std=c99 -O3 -xHost -fp-model=precise,grande,serial,0,1,1,2,1.211561,,1.211561,,True,0.0,True
+x86_64,intel,icx,,,native,-std=c99 -O3 -xHost -fp-model=precise,grande,serial,0,1,1,3,1.204197,,1.204197,,True,0.0,True
+x86_64,intel,icx,,,native,-std=c99 -O3 -xHost -fp-model=precise,grande,serial,0,1,1,4,1.212413,,1.212413,,True,0.0,True
+x86_64,intel,icx,,,native,-std=c99 -O3 -xHost -fp-model=precise,grande,serial,0,1,1,5,1.208101,,1.208101,,True,0.0,True
+x86_64,intel,icx,,,native,-std=c99 -O3 -xHost -fp-model=precise,grande,serial,0,1,1,6,1.204251,,1.204251,,True,0.0,True
+x86_64,intel,icx,,,native,-std=c99 -O3 -xHost -fp-model=precise,grande,serial,0,1,1,7,1.210986,,1.210986,,True,0.0,True
+x86_64,intel,icx,,,native,-std=c99 -O3 -xHost -fp-model=precise,grande,serial,0,1,1,8,1.206989,,1.206989,,True,0.0,True
+x86_64,intel,icx,,,native,-std=c99 -O3 -xHost -fp-model=precise,grande,serial,0,1,1,9,1.202612,,1.202612,,True,0.0,True
+x86_64,intel,icx,,,native,-std=c99 -O3 -xHost -fp-model=precise,grande,serial,0,1,1,10,1.215703,,1.215703,,True,0.0,True
+x86_64,intel,icx,,,fast,-std=c99 -O3 -xHost -fp-model=fast,grande,serial,0,1,1,1,1.210199,,1.210199,,True,0.0,True
+x86_64,intel,icx,,,fast,-std=c99 -O3 -xHost -fp-model=fast,grande,serial,0,1,1,2,1.206246,,1.206246,,True,0.0,True
+x86_64,intel,icx,,,fast,-std=c99 -O3 -xHost -fp-model=fast,grande,serial,0,1,1,3,1.211749,,1.211749,,True,0.0,True
+x86_64,intel,icx,,,fast,-std=c99 -O3 -xHost -fp-model=fast,grande,serial,0,1,1,4,1.206025,,1.206025,,True,0.0,True
+x86_64,intel,icx,,,fast,-std=c99 -O3 -xHost -fp-model=fast,grande,serial,0,1,1,5,1.209927,,1.209927,,True,0.0,True
+x86_64,intel,icx,,,fast,-std=c99 -O3 -xHost -fp-model=fast,grande,serial,0,1,1,6,1.214844,,1.214844,,True,0.0,True
+x86_64,intel,icx,,,fast,-std=c99 -O3 -xHost -fp-model=fast,grande,serial,0,1,1,7,1.200691,,1.200691,,True,0.0,True
+x86_64,intel,icx,,,fast,-std=c99 -O3 -xHost -fp-model=fast,grande,serial,0,1,1,8,1.202388,,1.202388,,True,0.0,True
+x86_64,intel,icx,,,fast,-std=c99 -O3 -xHost -fp-model=fast,grande,serial,0,1,1,9,1.210148,,1.210148,,True,0.0,True
+x86_64,intel,icx,,,fast,-std=c99 -O3 -xHost -fp-model=fast,grande,serial,0,1,1,10,1.202936,,1.202936,,True,0.0,True
+x86_64,nvidia,nvc,,,O2,-c99 -O2,grande,serial,0,1,1,1,1.421913,,1.421913,,True,0.0,True
+x86_64,nvidia,nvc,,,O2,-c99 -O2,grande,serial,0,1,1,2,1.417908,,1.417908,,True,0.0,True
+x86_64,nvidia,nvc,,,O2,-c99 -O2,grande,serial,0,1,1,3,1.419776,,1.419776,,True,0.0,True
+x86_64,nvidia,nvc,,,O2,-c99 -O2,grande,serial,0,1,1,4,1.422172,,1.422172,,True,0.0,True
+x86_64,nvidia,nvc,,,O2,-c99 -O2,grande,serial,0,1,1,5,1.418036,,1.418036,,True,0.0,True
+x86_64,nvidia,nvc,,,O2,-c99 -O2,grande,serial,0,1,1,6,1.409992,,1.409992,,True,0.0,True
+x86_64,nvidia,nvc,,,O2,-c99 -O2,grande,serial,0,1,1,7,1.408329,,1.408329,,True,0.0,True
+x86_64,nvidia,nvc,,,O2,-c99 -O2,grande,serial,0,1,1,8,1.410053,,1.410053,,True,0.0,True
+x86_64,nvidia,nvc,,,O2,-c99 -O2,grande,serial,0,1,1,9,1.41371,,1.41371,,True,0.0,True
+x86_64,nvidia,nvc,,,O2,-c99 -O2,grande,serial,0,1,1,10,1.41475,,1.41475,,True,0.0,True
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,1,1,1,1.532701,0.129679,1.403012,1e-05,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,1,1,2,1.544438,0.130429,1.414,9e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,1,1,3,1.538152,0.128522,1.409621,9e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,1,1,4,1.53274,0.128828,1.403903,8e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,1,1,5,1.539312,0.128853,1.410452,8e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,1,1,6,1.539859,0.129279,1.41057,9e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,1,1,7,1.54587,0.128879,1.416981,9e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,1,1,8,1.541482,0.130476,1.410997,1e-05,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,1,1,9,1.544338,0.130273,1.414055,1e-05,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,1,1,10,1.535062,0.129109,1.405943,1e-05,True,0.0,False
+x86_64,nvidia,nvc,,,O3,-c99 -O3,grande,serial,0,1,1,1,1.415616,,1.415616,,True,0.0,True
+x86_64,nvidia,nvc,,,O3,-c99 -O3,grande,serial,0,1,1,2,1.424048,,1.424048,,True,0.0,True
+x86_64,nvidia,nvc,,,O3,-c99 -O3,grande,serial,0,1,1,3,1.431268,,1.431268,,True,0.0,True
+x86_64,nvidia,nvc,,,O3,-c99 -O3,grande,serial,0,1,1,4,1.431882,,1.431882,,True,0.0,True
+x86_64,nvidia,nvc,,,O3,-c99 -O3,grande,serial,0,1,1,5,1.42413,,1.42413,,True,0.0,True
+x86_64,nvidia,nvc,,,O3,-c99 -O3,grande,serial,0,1,1,6,1.426745,,1.426745,,True,0.0,True
+x86_64,nvidia,nvc,,,O3,-c99 -O3,grande,serial,0,1,1,7,1.41857,,1.41857,,True,0.0,True
+x86_64,nvidia,nvc,,,O3,-c99 -O3,grande,serial,0,1,1,8,1.423978,,1.423978,,True,0.0,True
+x86_64,nvidia,nvc,,,O3,-c99 -O3,grande,serial,0,1,1,9,1.417603,,1.417603,,True,0.0,True
+x86_64,nvidia,nvc,,,O3,-c99 -O3,grande,serial,0,1,1,10,1.414062,,1.414062,,True,0.0,True
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,1,1,1,1.539854,0.131928,1.407916,1e-05,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,1,1,2,1.535082,0.131728,1.403345,9e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,1,1,3,1.538242,0.129922,1.40831,1e-05,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,1,1,4,1.5496,0.131171,1.418419,9e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,1,1,5,1.538541,0.130763,1.407768,1e-05,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,1,1,6,1.545479,0.130112,1.415358,9e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,1,1,7,1.548105,0.131367,1.416728,9e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,1,1,8,1.54865,0.132757,1.415884,9e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,1,1,9,1.544347,0.131131,1.413207,1e-05,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,1,1,10,1.550937,0.133458,1.417469,1e-05,True,0.0,False
+x86_64,nvidia,nvc,,,native,-c99 -O3 -tp=native,grande,serial,0,1,1,1,1.413162,,1.413162,,True,0.0,True
+x86_64,nvidia,nvc,,,native,-c99 -O3 -tp=native,grande,serial,0,1,1,2,1.43208,,1.43208,,True,0.0,True
+x86_64,nvidia,nvc,,,native,-c99 -O3 -tp=native,grande,serial,0,1,1,3,1.423554,,1.423554,,True,0.0,True
+x86_64,nvidia,nvc,,,native,-c99 -O3 -tp=native,grande,serial,0,1,1,4,1.42645,,1.42645,,True,0.0,True
+x86_64,nvidia,nvc,,,native,-c99 -O3 -tp=native,grande,serial,0,1,1,5,1.854631,,1.854631,,True,0.0,True
+x86_64,nvidia,nvc,,,native,-c99 -O3 -tp=native,grande,serial,0,1,1,6,1.425024,,1.425024,,True,0.0,True
+x86_64,nvidia,nvc,,,native,-c99 -O3 -tp=native,grande,serial,0,1,1,7,1.425186,,1.425186,,True,0.0,True
+x86_64,nvidia,nvc,,,native,-c99 -O3 -tp=native,grande,serial,0,1,1,8,1.435719,,1.435719,,True,0.0,True
+x86_64,nvidia,nvc,,,native,-c99 -O3 -tp=native,grande,serial,0,1,1,9,1.46167,,1.46167,,True,0.0,True
+x86_64,nvidia,nvc,,,native,-c99 -O3 -tp=native,grande,serial,0,1,1,10,1.435728,,1.435728,,True,0.0,True
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,1,1,1,1.545053,0.129221,1.415821,1e-05,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,1,1,2,1.54323,0.130519,1.412701,9e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,1,1,3,1.536978,0.129309,1.40766,9e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,1,1,4,1.550563,0.129994,1.42056,9e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,1,1,5,1.531195,0.129637,1.401549,9e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,1,1,6,1.544042,0.129874,1.41416,8e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,1,1,7,1.529768,0.130162,1.399597,9e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,1,1,8,1.542155,0.12905,1.413096,1e-05,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,1,1,9,1.533575,0.130263,1.403303,9e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,1,1,10,1.541832,0.130184,1.41164,9e-06,True,0.0,False
+x86_64,nvidia,nvc,,,fast,-c99 -fast -tp=native,grande,serial,0,1,1,1,1.411598,,1.411598,,True,0.0,True
+x86_64,nvidia,nvc,,,fast,-c99 -fast -tp=native,grande,serial,0,1,1,2,1.423908,,1.423908,,True,0.0,True
+x86_64,nvidia,nvc,,,fast,-c99 -fast -tp=native,grande,serial,0,1,1,3,1.429469,,1.429469,,True,0.0,True
+x86_64,nvidia,nvc,,,fast,-c99 -fast -tp=native,grande,serial,0,1,1,4,1.420449,,1.420449,,True,0.0,True
+x86_64,nvidia,nvc,,,fast,-c99 -fast -tp=native,grande,serial,0,1,1,5,1.425234,,1.425234,,True,0.0,True
+x86_64,nvidia,nvc,,,fast,-c99 -fast -tp=native,grande,serial,0,1,1,6,1.428193,,1.428193,,True,0.0,True
+x86_64,nvidia,nvc,,,fast,-c99 -fast -tp=native,grande,serial,0,1,1,7,1.412911,,1.412911,,True,0.0,True
+x86_64,nvidia,nvc,,,fast,-c99 -fast -tp=native,grande,serial,0,1,1,8,1.418263,,1.418263,,True,0.0,True
+x86_64,nvidia,nvc,,,fast,-c99 -fast -tp=native,grande,serial,0,1,1,9,1.417175,,1.417175,,True,0.0,True
+x86_64,nvidia,nvc,,,fast,-c99 -fast -tp=native,grande,serial,0,1,1,10,1.412206,,1.412206,,True,0.0,True
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,1,1,1,1.539399,0.130354,1.409037,8e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,1,1,2,1.548108,0.130945,1.417153,1e-05,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,1,1,3,1.565478,0.129308,1.436163,8e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,1,1,4,1.551272,0.128424,1.422838,9e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,1,1,5,1.538553,0.131019,1.407525,9e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,1,1,6,1.541492,0.129315,1.412168,9e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,1,1,7,1.536945,0.129172,1.407763,1e-05,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,1,1,8,1.546732,0.130941,1.415782,9e-06,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,1,1,9,1.536534,0.131389,1.405136,1e-05,True,0.0,False
+x86_64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,1,1,10,1.540037,0.130153,1.409875,1e-05,True,0.0,False
+aarch64,gcc,gcc,,,O2,-std=c99 -O2,grande,serial,0,1,1,1,1.457499,,1.457499,,True,0.0,True
+aarch64,gcc,gcc,,,O2,-std=c99 -O2,grande,serial,0,1,1,2,1.457179,,1.457179,,True,0.0,True
+aarch64,gcc,gcc,,,O2,-std=c99 -O2,grande,serial,0,1,1,3,1.456064,,1.456064,,True,0.0,True
+aarch64,gcc,gcc,,,O2,-std=c99 -O2,grande,serial,0,1,1,4,1.456826,,1.456826,,True,0.0,True
+aarch64,gcc,gcc,,,O2,-std=c99 -O2,grande,serial,0,1,1,5,1.457415,,1.457415,,True,0.0,True
+aarch64,gcc,gcc,,,O2,-std=c99 -O2,grande,serial,0,1,1,6,1.45669,,1.45669,,True,0.0,True
+aarch64,gcc,gcc,,,O2,-std=c99 -O2,grande,serial,0,1,1,7,1.457227,,1.457227,,True,0.0,True
+aarch64,gcc,gcc,,,O2,-std=c99 -O2,grande,serial,0,1,1,8,1.457106,,1.457106,,True,0.0,True
+aarch64,gcc,gcc,,,O2,-std=c99 -O2,grande,serial,0,1,1,9,1.456208,,1.456208,,True,0.0,True
+aarch64,gcc,gcc,,,O2,-std=c99 -O2,grande,serial,0,1,1,10,1.457686,,1.457686,,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,1,1,1,1.615478,0.110414,1.505058,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,1,1,2,1.616494,0.11144,1.505048,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,1,1,3,1.616359,0.111739,1.504614,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,1,1,4,1.61422,0.109608,1.504606,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,1,1,5,1.614768,0.109948,1.504814,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,1,1,6,1.613855,0.109415,1.504434,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,1,1,7,1.623861,0.109222,1.514633,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,1,1,8,1.61762,0.111399,1.506215,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,1,1,9,1.61443,0.109699,1.504723,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,1,1,10,1.614095,0.10917,1.504919,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,2,2,1,0.862273,0.109287,0.752978,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,2,2,2,0.865092,0.111858,0.753227,7e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,2,2,3,0.865115,0.112076,0.75303,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,2,2,4,0.956827,0.112018,0.844801,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,2,2,5,0.861882,0.108796,0.753079,7e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,2,2,6,0.863289,0.110468,0.752814,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,2,2,7,0.862638,0.110199,0.752431,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,2,2,8,0.869065,0.111139,0.757918,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,2,2,9,0.869487,0.111707,0.757772,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,openmp,1,2,2,10,0.863315,0.110743,0.752564,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,mpi,2,1,2,1,0.867698,0.115229,0.752273,0.00022,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,mpi,2,1,2,2,0.867365,0.114807,0.752525,0.000419,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,mpi,2,1,2,3,0.866413,0.114019,0.752346,0.000391,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,mpi,2,1,2,4,0.86593,0.113611,0.752287,0.000417,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,mpi,2,1,2,5,0.866233,0.113632,0.752568,0.000569,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,mpi,2,1,2,6,0.868304,0.114098,0.754174,0.001127,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,mpi,2,1,2,7,0.865228,0.112681,0.752499,0.000208,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,mpi,2,1,2,8,0.869732,0.116726,0.752976,0.000516,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,mpi,2,1,2,9,0.868501,0.115594,0.752881,0.000154,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O2,-std=c99 -O2,grande,mpi,2,1,2,10,0.865767,0.113306,0.752427,0.00037,True,0.0,True
+aarch64,gcc,gcc,,,O3,-std=c99 -O3,grande,serial,0,1,1,1,1.497559,,1.497559,,True,0.0,True
+aarch64,gcc,gcc,,,O3,-std=c99 -O3,grande,serial,0,1,1,2,1.497663,,1.497663,,True,0.0,True
+aarch64,gcc,gcc,,,O3,-std=c99 -O3,grande,serial,0,1,1,3,1.497147,,1.497147,,True,0.0,True
+aarch64,gcc,gcc,,,O3,-std=c99 -O3,grande,serial,0,1,1,4,1.499586,,1.499586,,True,0.0,True
+aarch64,gcc,gcc,,,O3,-std=c99 -O3,grande,serial,0,1,1,5,1.500143,,1.500143,,True,0.0,True
+aarch64,gcc,gcc,,,O3,-std=c99 -O3,grande,serial,0,1,1,6,1.497635,,1.497635,,True,0.0,True
+aarch64,gcc,gcc,,,O3,-std=c99 -O3,grande,serial,0,1,1,7,1.49893,,1.49893,,True,0.0,True
+aarch64,gcc,gcc,,,O3,-std=c99 -O3,grande,serial,0,1,1,8,1.499254,,1.499254,,True,0.0,True
+aarch64,gcc,gcc,,,O3,-std=c99 -O3,grande,serial,0,1,1,9,1.499173,,1.499173,,True,0.0,True
+aarch64,gcc,gcc,,,O3,-std=c99 -O3,grande,serial,0,1,1,10,1.500015,,1.500015,,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,1,1,1,1.614459,0.109288,1.505165,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,1,1,2,1.613177,0.10872,1.504451,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,1,1,3,1.621531,0.110337,1.511189,5e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,1,1,4,1.616565,0.109159,1.507401,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,1,1,5,1.614452,0.10979,1.504656,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,1,1,6,1.61458,0.110042,1.504531,7e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,1,1,7,1.61484,0.110102,1.504732,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,1,1,8,1.616106,0.111866,1.504235,5e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,1,1,9,1.612629,0.107904,1.504719,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,1,1,10,1.61372,0.108919,1.504794,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,2,2,1,0.860092,0.107745,0.752339,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,2,2,2,0.862271,0.109855,0.752408,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,2,2,3,0.86498,0.10958,0.755391,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,2,2,4,1.043789,0.139315,0.904465,9e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,2,2,5,0.862276,0.110145,0.752124,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,2,2,6,0.875256,0.110064,0.765183,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,2,2,7,0.860874,0.108516,0.75235,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,2,2,8,0.860919,0.108197,0.752713,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,2,2,9,0.932047,0.110204,0.821834,9e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,openmp,1,2,2,10,0.958655,0.110725,0.847921,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,mpi,2,1,2,1,0.866172,0.112712,0.75343,0.001713,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,mpi,2,1,2,2,0.867313,0.11505,0.752235,0.000191,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,mpi,2,1,2,3,0.86738,0.112874,0.754474,0.002665,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,mpi,2,1,2,4,0.865758,0.113113,0.752605,0.000487,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,mpi,2,1,2,5,0.868307,0.11407,0.754217,0.000139,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,mpi,2,1,2,6,0.866787,0.114601,0.752153,0.000145,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,mpi,2,1,2,7,0.867614,0.115058,0.752528,0.000152,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,mpi,2,1,2,8,0.867461,0.114718,0.752711,0.000584,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,mpi,2,1,2,9,0.866444,0.113761,0.752642,0.000402,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,O3,-std=c99 -O3,grande,mpi,2,1,2,10,0.866741,0.114215,0.752502,0.000149,True,0.0,True
+aarch64,gcc,gcc,,,native,-std=c99 -O3 -mcpu=native,grande,serial,0,1,1,1,1.500544,,1.500544,,True,0.0,True
+aarch64,gcc,gcc,,,native,-std=c99 -O3 -mcpu=native,grande,serial,0,1,1,2,1.501509,,1.501509,,True,0.0,True
+aarch64,gcc,gcc,,,native,-std=c99 -O3 -mcpu=native,grande,serial,0,1,1,3,1.500735,,1.500735,,True,0.0,True
+aarch64,gcc,gcc,,,native,-std=c99 -O3 -mcpu=native,grande,serial,0,1,1,4,1.500111,,1.500111,,True,0.0,True
+aarch64,gcc,gcc,,,native,-std=c99 -O3 -mcpu=native,grande,serial,0,1,1,5,1.50029,,1.50029,,True,0.0,True
+aarch64,gcc,gcc,,,native,-std=c99 -O3 -mcpu=native,grande,serial,0,1,1,6,1.499641,,1.499641,,True,0.0,True
+aarch64,gcc,gcc,,,native,-std=c99 -O3 -mcpu=native,grande,serial,0,1,1,7,1.499736,,1.499736,,True,0.0,True
+aarch64,gcc,gcc,,,native,-std=c99 -O3 -mcpu=native,grande,serial,0,1,1,8,1.500085,,1.500085,,True,0.0,True
+aarch64,gcc,gcc,,,native,-std=c99 -O3 -mcpu=native,grande,serial,0,1,1,9,1.500118,,1.500118,,True,0.0,True
+aarch64,gcc,gcc,,,native,-std=c99 -O3 -mcpu=native,grande,serial,0,1,1,10,1.500869,,1.500869,,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,1,1,1,1.616628,0.11041,1.506213,5e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,1,1,2,1.615581,0.110996,1.504579,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,1,1,3,1.61512,0.110365,1.504749,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,1,1,4,1.617723,0.112437,1.50528,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,1,1,5,1.614248,0.109318,1.504924,7e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,1,1,6,1.616818,0.112016,1.504796,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,1,1,7,1.614486,0.110202,1.504278,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,1,1,8,1.612343,0.107897,1.50444,7e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,1,1,9,1.615078,0.110479,1.504593,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,1,1,10,1.614445,0.109657,1.504783,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,2,2,1,0.863657,0.110755,0.752893,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,2,2,2,0.861055,0.108717,0.752329,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,2,2,3,0.861909,0.109467,0.752435,7e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,2,2,4,0.863779,0.111166,0.752606,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,2,2,5,0.866173,0.111754,0.754412,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,2,2,6,0.862469,0.109945,0.752514,1e-05,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,2,2,7,0.863125,0.110826,0.752291,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,2,2,8,0.864472,0.111321,0.753142,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,2,2,9,0.862814,0.110366,0.752439,9e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,2,2,10,0.860965,0.108793,0.752165,7e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,mpi,2,1,2,1,0.866065,0.113629,0.752406,0.00019,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,mpi,2,1,2,2,0.865938,0.113699,0.752202,0.000281,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,mpi,2,1,2,3,0.867686,0.113029,0.754625,0.002478,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,mpi,2,1,2,4,0.864292,0.111883,0.752382,0.000397,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,mpi,2,1,2,5,0.866368,0.113262,0.753071,0.000637,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,mpi,2,1,2,6,0.881868,0.127325,0.754518,0.002216,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,mpi,2,1,2,7,0.865374,0.112647,0.752698,0.000512,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,mpi,2,1,2,8,0.865369,0.112474,0.752869,0.000158,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,mpi,2,1,2,9,0.86493,0.112416,0.752469,0.000441,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,native,-std=c99 -O3 -mcpu=native,grande,mpi,2,1,2,10,0.864602,0.112122,0.75245,0.000376,True,0.0,True
+aarch64,gcc,gcc,,,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,serial,0,1,1,1,1.506187,,1.506187,,True,0.0,True
+aarch64,gcc,gcc,,,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,serial,0,1,1,2,1.506095,,1.506095,,True,0.0,True
+aarch64,gcc,gcc,,,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,serial,0,1,1,3,1.50488,,1.50488,,True,0.0,True
+aarch64,gcc,gcc,,,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,serial,0,1,1,4,1.504904,,1.504904,,True,0.0,True
+aarch64,gcc,gcc,,,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,serial,0,1,1,5,1.505051,,1.505051,,True,0.0,True
+aarch64,gcc,gcc,,,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,serial,0,1,1,6,1.504804,,1.504804,,True,0.0,True
+aarch64,gcc,gcc,,,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,serial,0,1,1,7,1.505765,,1.505765,,True,0.0,True
+aarch64,gcc,gcc,,,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,serial,0,1,1,8,1.505563,,1.505563,,True,0.0,True
+aarch64,gcc,gcc,,,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,serial,0,1,1,9,1.504852,,1.504852,,True,0.0,True
+aarch64,gcc,gcc,,,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,serial,0,1,1,10,1.538527,,1.538527,,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,1,1,1,1.615929,0.110987,1.504935,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,1,1,2,1.613718,0.10907,1.504641,7e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,1,1,3,1.610834,0.106926,1.503903,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,1,1,4,1.613566,0.108281,1.505279,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,1,1,5,1.614313,0.109874,1.504434,5e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,1,1,6,1.615562,0.11127,1.504286,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,1,1,7,1.617512,0.11302,1.504486,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,1,1,8,1.613583,0.10881,1.504768,5e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,1,1,9,1.615815,0.110447,1.505362,6e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,1,1,10,1.616065,0.111683,1.504377,5e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,2,2,1,0.861271,0.109075,0.752188,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,2,2,2,0.861664,0.1092,0.752457,7e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,2,2,3,0.862776,0.110331,0.752433,1.2e-05,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,2,2,4,0.862835,0.110744,0.752082,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,2,2,5,0.862908,0.11032,0.75258,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,2,2,6,0.862162,0.109478,0.752677,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,2,2,7,0.859043,0.106892,0.752143,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,2,2,8,0.861667,0.109144,0.752514,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,2,2,9,0.862865,0.110673,0.752184,8e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,2,2,10,0.865499,0.11295,0.752541,7e-06,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,mpi,2,1,2,1,0.868292,0.116038,0.752084,0.000224,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,mpi,2,1,2,2,0.86622,0.11323,0.752848,0.00114,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,mpi,2,1,2,3,0.868423,0.116278,0.752126,0.000148,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,mpi,2,1,2,4,0.959123,0.123052,0.836034,0.084117,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,mpi,2,1,2,5,0.867198,0.114773,0.752384,0.000369,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,mpi,2,1,2,6,0.865987,0.113311,0.752628,0.000529,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,mpi,2,1,2,7,0.868093,0.115726,0.752343,0.000357,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,mpi,2,1,2,8,0.866807,0.114138,0.752634,0.000638,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,mpi,2,1,2,9,0.868866,0.116057,0.752775,0.000606,True,0.0,True
+aarch64,gcc,gcc,Open MPI,libgomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,mpi,2,1,2,10,0.91299,0.121577,0.791379,0.000802,True,0.0,True
+aarch64,llvm,clang,,,O2,-std=c99 -O2,grande,serial,0,1,1,1,1.491769,,1.491769,,True,0.0,True
+aarch64,llvm,clang,,,O2,-std=c99 -O2,grande,serial,0,1,1,2,1.491035,,1.491035,,True,0.0,True
+aarch64,llvm,clang,,,O2,-std=c99 -O2,grande,serial,0,1,1,3,1.491945,,1.491945,,True,0.0,True
+aarch64,llvm,clang,,,O2,-std=c99 -O2,grande,serial,0,1,1,4,1.49144,,1.49144,,True,0.0,True
+aarch64,llvm,clang,,,O2,-std=c99 -O2,grande,serial,0,1,1,5,1.491345,,1.491345,,True,0.0,True
+aarch64,llvm,clang,,,O2,-std=c99 -O2,grande,serial,0,1,1,6,1.492634,,1.492634,,True,0.0,True
+aarch64,llvm,clang,,,O2,-std=c99 -O2,grande,serial,0,1,1,7,1.491256,,1.491256,,True,0.0,True
+aarch64,llvm,clang,,,O2,-std=c99 -O2,grande,serial,0,1,1,8,1.491162,,1.491162,,True,0.0,True
+aarch64,llvm,clang,,,O2,-std=c99 -O2,grande,serial,0,1,1,9,1.491859,,1.491859,,True,0.0,True
+aarch64,llvm,clang,,,O2,-std=c99 -O2,grande,serial,0,1,1,10,1.491583,,1.491583,,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,1,1,1,1.59579,0.109122,1.485636,0.001032,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,1,1,2,1.597822,0.110461,1.486192,0.001169,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,1,1,3,1.611331,0.113686,1.496608,0.001038,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,1,1,4,1.598714,0.111513,1.486164,0.001037,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,1,1,5,1.597449,0.110522,1.485877,0.001049,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,1,1,6,1.597333,0.11102,1.48517,0.001143,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,1,1,7,1.599953,0.111222,1.487674,0.001058,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,1,1,8,1.603161,0.115677,1.486427,0.001057,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,1,1,9,1.598412,0.109365,1.487947,0.001099,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,1,1,10,1.598936,0.111459,1.486421,0.001057,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,2,2,1,0.953569,0.111243,0.841283,0.001043,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,2,2,2,0.85793,0.109682,0.747241,0.001007,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,2,2,3,0.901014,0.119916,0.780112,0.000986,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,2,2,4,0.859797,0.110925,0.747887,0.000985,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,2,2,5,0.866461,0.112783,0.752682,0.000996,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,2,2,6,0.857662,0.110519,0.74621,0.000932,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,2,2,7,0.858615,0.110739,0.746964,0.000912,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,2,2,8,0.856706,0.109096,0.746632,0.000978,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,2,2,9,0.858928,0.111135,0.746806,0.000986,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,openmp,1,2,2,10,0.859184,0.111559,0.746684,0.000942,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,mpi,2,1,2,1,0.863725,0.116889,0.746102,0.000979,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,mpi,2,1,2,2,0.862795,0.116498,0.745592,0.000972,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,mpi,2,1,2,3,0.863824,0.117118,0.745932,0.000979,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,mpi,2,1,2,4,0.864055,0.116841,0.74626,0.001607,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,mpi,2,1,2,5,0.86923,0.120762,0.748425,0.001272,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,mpi,2,1,2,6,0.864503,0.117474,0.745942,0.001545,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,mpi,2,1,2,7,0.863937,0.117509,0.746383,0.001155,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,mpi,2,1,2,8,0.863923,0.117191,0.745668,0.00171,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,mpi,2,1,2,9,0.864711,0.117838,0.746618,0.000956,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O2,-std=c99 -O2,grande,mpi,2,1,2,10,0.865575,0.117989,0.746623,0.001035,True,0.0,True
+aarch64,llvm,clang,,,O3,-std=c99 -O3,grande,serial,0,1,1,1,1.506817,,1.506817,,True,0.0,True
+aarch64,llvm,clang,,,O3,-std=c99 -O3,grande,serial,0,1,1,2,1.506875,,1.506875,,True,0.0,True
+aarch64,llvm,clang,,,O3,-std=c99 -O3,grande,serial,0,1,1,3,1.506061,,1.506061,,True,0.0,True
+aarch64,llvm,clang,,,O3,-std=c99 -O3,grande,serial,0,1,1,4,1.506761,,1.506761,,True,0.0,True
+aarch64,llvm,clang,,,O3,-std=c99 -O3,grande,serial,0,1,1,5,1.505425,,1.505425,,True,0.0,True
+aarch64,llvm,clang,,,O3,-std=c99 -O3,grande,serial,0,1,1,6,1.506324,,1.506324,,True,0.0,True
+aarch64,llvm,clang,,,O3,-std=c99 -O3,grande,serial,0,1,1,7,1.506579,,1.506579,,True,0.0,True
+aarch64,llvm,clang,,,O3,-std=c99 -O3,grande,serial,0,1,1,8,1.50576,,1.50576,,True,0.0,True
+aarch64,llvm,clang,,,O3,-std=c99 -O3,grande,serial,0,1,1,9,1.505403,,1.505403,,True,0.0,True
+aarch64,llvm,clang,,,O3,-std=c99 -O3,grande,serial,0,1,1,10,1.516187,,1.516187,,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,1,1,1,1.595972,0.108839,1.486065,0.001068,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,1,1,2,1.598307,0.111349,1.485887,0.001071,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,1,1,3,1.59609,0.109005,1.486035,0.001049,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,1,1,4,1.59846,0.111642,1.48575,0.001068,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,1,1,5,1.596919,0.110959,1.484966,0.000994,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,1,1,6,1.597651,0.109932,1.48667,0.001049,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,1,1,7,1.600426,0.112932,1.486444,0.001049,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,1,1,8,1.596901,0.110182,1.485634,0.001086,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,1,1,9,1.603933,0.115316,1.48757,0.001047,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,1,1,10,1.639824,0.131266,1.507424,0.001133,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,2,2,1,0.860625,0.112617,0.747037,0.000971,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,2,2,2,0.85862,0.110884,0.746689,0.001047,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,2,2,3,0.857982,0.110652,0.746329,0.001001,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,2,2,4,0.87463,0.115701,0.757939,0.00099,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,2,2,5,0.861836,0.112818,0.748089,0.000929,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,2,2,6,0.857884,0.110121,0.74681,0.000953,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,2,2,7,0.864156,0.115924,0.74717,0.001062,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,2,2,8,0.874365,0.125995,0.747443,0.000927,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,2,2,9,0.858199,0.110672,0.746563,0.000964,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,openmp,1,2,2,10,0.859934,0.110491,0.748335,0.001108,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,mpi,2,1,2,1,0.863491,0.116269,0.746347,0.000996,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,mpi,2,1,2,2,0.871867,0.124781,0.745941,0.001182,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,mpi,2,1,2,3,0.874882,0.119725,0.75508,0.01004,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,mpi,2,1,2,4,0.872769,0.123819,0.748115,0.001067,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,mpi,2,1,2,5,0.873219,0.118007,0.755151,0.001216,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,mpi,2,1,2,6,0.864939,0.117366,0.746786,0.00096,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,mpi,2,1,2,7,0.864934,0.117796,0.746386,0.001077,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,mpi,2,1,2,8,0.866731,0.119018,0.746586,0.001183,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,mpi,2,1,2,9,0.865811,0.118412,0.746443,0.0013,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,O3,-std=c99 -O3,grande,mpi,2,1,2,10,0.863922,0.117513,0.745919,0.001079,True,0.0,True
+aarch64,llvm,clang,,,native,-std=c99 -O3 -mcpu=native,grande,serial,0,1,1,1,1.372049,,1.372049,,True,0.0,True
+aarch64,llvm,clang,,,native,-std=c99 -O3 -mcpu=native,grande,serial,0,1,1,2,1.37169,,1.37169,,True,0.0,True
+aarch64,llvm,clang,,,native,-std=c99 -O3 -mcpu=native,grande,serial,0,1,1,3,1.370881,,1.370881,,True,0.0,True
+aarch64,llvm,clang,,,native,-std=c99 -O3 -mcpu=native,grande,serial,0,1,1,4,1.371946,,1.371946,,True,0.0,True
+aarch64,llvm,clang,,,native,-std=c99 -O3 -mcpu=native,grande,serial,0,1,1,5,1.371301,,1.371301,,True,0.0,True
+aarch64,llvm,clang,,,native,-std=c99 -O3 -mcpu=native,grande,serial,0,1,1,6,1.371177,,1.371177,,True,0.0,True
+aarch64,llvm,clang,,,native,-std=c99 -O3 -mcpu=native,grande,serial,0,1,1,7,1.372062,,1.372062,,True,0.0,True
+aarch64,llvm,clang,,,native,-std=c99 -O3 -mcpu=native,grande,serial,0,1,1,8,1.371781,,1.371781,,True,0.0,True
+aarch64,llvm,clang,,,native,-std=c99 -O3 -mcpu=native,grande,serial,0,1,1,9,1.371262,,1.371262,,True,0.0,True
+aarch64,llvm,clang,,,native,-std=c99 -O3 -mcpu=native,grande,serial,0,1,1,10,1.371407,,1.371407,,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,1,1,1,1.645675,0.110528,1.534087,0.00106,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,1,1,2,1.642879,0.110251,1.53161,0.001018,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,1,1,3,1.639373,0.107099,1.531244,0.001031,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,1,1,4,1.643456,0.108961,1.533403,0.001091,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,1,1,5,1.649035,0.112734,1.535274,0.001027,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,1,1,6,1.642902,0.109159,1.532677,0.001066,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,1,1,7,1.64552,0.113024,1.531457,0.001038,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,1,1,8,1.643277,0.109697,1.532539,0.00104,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,1,1,9,1.646125,0.11046,1.534518,0.001147,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,1,1,10,1.95816,0.111238,1.845798,0.001123,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,2,2,1,0.884947,0.110978,0.773032,0.000937,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,2,2,2,0.882935,0.110879,0.771135,0.000921,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,2,2,3,0.881854,0.111474,0.769235,0.001145,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,2,2,4,0.967332,0.111217,0.854963,0.001152,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,2,2,5,0.881015,0.109882,0.770198,0.000934,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,2,2,6,0.883811,0.111739,0.771008,0.001064,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,2,2,7,0.883288,0.113306,0.768988,0.000993,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,2,2,8,0.883406,0.111642,0.770812,0.000951,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,2,2,9,0.8826,0.112121,0.769474,0.001005,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,openmp,1,2,2,10,0.885607,0.113153,0.771432,0.001022,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,mpi,2,1,2,1,0.887646,0.116628,0.770968,0.00096,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,mpi,2,1,2,2,0.888898,0.118225,0.770633,0.002127,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,mpi,2,1,2,3,0.888968,0.119301,0.769616,0.001144,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,mpi,2,1,2,4,0.889828,0.119409,0.76956,0.000982,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,mpi,2,1,2,5,0.89328,0.123,0.770236,0.00224,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,mpi,2,1,2,6,0.888806,0.118636,0.770125,0.001357,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,mpi,2,1,2,7,0.888648,0.117231,0.770599,0.001986,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,mpi,2,1,2,8,0.889478,0.118034,0.771398,0.002479,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,mpi,2,1,2,9,0.887804,0.117089,0.770677,0.001875,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,native,-std=c99 -O3 -mcpu=native,grande,mpi,2,1,2,10,0.888405,0.11922,0.769141,0.001271,True,0.0,True
+aarch64,llvm,clang,,,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,serial,0,1,1,1,1.381129,,1.381129,,True,0.0,True
+aarch64,llvm,clang,,,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,serial,0,1,1,2,1.38212,,1.38212,,True,0.0,True
+aarch64,llvm,clang,,,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,serial,0,1,1,3,1.399434,,1.399434,,True,0.0,True
+aarch64,llvm,clang,,,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,serial,0,1,1,4,1.38174,,1.38174,,True,0.0,True
+aarch64,llvm,clang,,,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,serial,0,1,1,5,1.381631,,1.381631,,True,0.0,True
+aarch64,llvm,clang,,,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,serial,0,1,1,6,1.381005,,1.381005,,True,0.0,True
+aarch64,llvm,clang,,,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,serial,0,1,1,7,1.381189,,1.381189,,True,0.0,True
+aarch64,llvm,clang,,,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,serial,0,1,1,8,1.380947,,1.380947,,True,0.0,True
+aarch64,llvm,clang,,,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,serial,0,1,1,9,1.387033,,1.387033,,True,0.0,True
+aarch64,llvm,clang,,,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,serial,0,1,1,10,1.41126,,1.41126,,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,1,1,1,1.654177,0.109299,1.543827,0.001051,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,1,1,2,1.656466,0.113051,1.542381,0.001033,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,1,1,3,1.653012,0.109628,1.542337,0.001047,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,1,1,4,1.651672,0.109899,1.540734,0.001039,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,1,1,5,1.655462,0.111515,1.542812,0.001135,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,1,1,6,1.654384,0.112163,1.541094,0.001127,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,1,1,7,1.650512,0.109007,1.540485,0.001019,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,1,1,8,1.65022,0.109178,1.539985,0.001057,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,1,1,9,1.654113,0.112079,1.540979,0.001055,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,1,1,10,1.660488,0.119691,1.539775,0.001023,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,2,2,1,0.884078,0.110001,0.773063,0.001014,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,2,2,2,0.883742,0.107611,0.775192,0.000939,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,2,2,3,0.887202,0.111939,0.774332,0.000931,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,2,2,4,0.888116,0.111311,0.775826,0.000979,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,2,2,5,0.92959,0.11328,0.815165,0.001145,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,2,2,6,0.896005,0.111909,0.78306,0.001036,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,2,2,7,0.899067,0.112298,0.785723,0.001045,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,2,2,8,0.8907,0.114564,0.775121,0.001015,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,2,2,9,0.88529,0.110698,0.773553,0.001038,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,openmp,1,2,2,10,0.887943,0.110342,0.776627,0.000974,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,mpi,2,1,2,1,0.889732,0.116546,0.773142,0.000974,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,mpi,2,1,2,2,0.890635,0.116017,0.773785,0.002421,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,mpi,2,1,2,3,0.889482,0.115096,0.773404,0.001067,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,mpi,2,1,2,4,0.889439,0.114766,0.773868,0.001819,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,mpi,2,1,2,5,0.889913,0.115942,0.773089,0.00214,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,mpi,2,1,2,6,0.891288,0.115996,0.774389,0.001408,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,mpi,2,1,2,7,0.891333,0.117279,0.773248,0.001911,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,mpi,2,1,2,8,0.888592,0.115407,0.772308,0.000967,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,mpi,2,1,2,9,0.891433,0.118141,0.772319,0.001181,True,0.0,True
+aarch64,llvm,clang,MPICH,libomp,fast,-std=c99 -O3 -mcpu=native -ffast-math,grande,mpi,2,1,2,10,0.891351,0.116186,0.775119,0.00114,True,0.0,True
+aarch64,nvidia,nvc,,,O2,-c99 -O2,grande,serial,0,1,1,1,2.783567,,2.783567,,True,0.0,True
+aarch64,nvidia,nvc,,,O2,-c99 -O2,grande,serial,0,1,1,2,2.7862,,2.7862,,True,0.0,True
+aarch64,nvidia,nvc,,,O2,-c99 -O2,grande,serial,0,1,1,3,2.798932,,2.798932,,True,0.0,True
+aarch64,nvidia,nvc,,,O2,-c99 -O2,grande,serial,0,1,1,4,2.78808,,2.78808,,True,0.0,True
+aarch64,nvidia,nvc,,,O2,-c99 -O2,grande,serial,0,1,1,5,2.792765,,2.792765,,True,0.0,True
+aarch64,nvidia,nvc,,,O2,-c99 -O2,grande,serial,0,1,1,6,2.797472,,2.797472,,True,0.0,True
+aarch64,nvidia,nvc,,,O2,-c99 -O2,grande,serial,0,1,1,7,2.799957,,2.799957,,True,0.0,True
+aarch64,nvidia,nvc,,,O2,-c99 -O2,grande,serial,0,1,1,8,2.796309,,2.796309,,True,0.0,True
+aarch64,nvidia,nvc,,,O2,-c99 -O2,grande,serial,0,1,1,9,2.801383,,2.801383,,True,0.0,True
+aarch64,nvidia,nvc,,,O2,-c99 -O2,grande,serial,0,1,1,10,2.782344,,2.782344,,True,0.0,True
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,1,1,1,2.863091,0.114292,2.748791,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,1,1,2,2.85552,0.109726,2.745786,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,1,1,3,2.858512,0.111337,2.747167,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,1,1,4,2.858883,0.111232,2.747644,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,1,1,5,2.861776,0.114537,2.747231,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,1,1,6,2.854491,0.108079,2.746403,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,1,1,7,2.856206,0.10758,2.748617,9e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,1,1,8,2.861279,0.113225,2.748046,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,1,1,9,2.863624,0.116212,2.747403,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,1,1,10,2.859221,0.111292,2.747921,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,2,2,1,1.484236,0.110213,1.374015,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,2,2,2,1.485601,0.110283,1.375309,9e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,2,2,3,1.480965,0.10706,1.373898,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,2,2,4,1.581024,0.115604,1.465411,9e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,2,2,5,1.486738,0.111975,1.374755,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,2,2,6,1.485983,0.111982,1.373994,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,2,2,7,1.482409,0.107711,1.37469,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,2,2,8,1.48723,0.113249,1.373974,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,2,2,9,1.579525,0.113807,1.46571,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,openmp,1,2,2,10,1.48852,0.111774,1.37674,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,mpi,2,1,2,1,1.44108,0.065825,1.37508,0.000175,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,mpi,2,1,2,2,1.436672,0.063719,1.372764,0.000582,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,mpi,2,1,2,3,1.440576,0.064988,1.375405,0.002803,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,mpi,2,1,2,4,1.441775,0.065711,1.375697,0.001922,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,mpi,2,1,2,5,1.438883,0.063898,1.37461,0.002714,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,mpi,2,1,2,6,1.444804,0.067858,1.37585,0.004296,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,mpi,2,1,2,7,1.440416,0.066165,1.374074,0.000841,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,mpi,2,1,2,8,1.442087,0.066178,1.375525,0.002909,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,mpi,2,1,2,9,1.445941,0.068287,1.377469,0.003955,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O2,-c99 -O2,grande,mpi,2,1,2,10,1.441731,0.066432,1.375102,0.001016,True,0.0,False
+aarch64,nvidia,nvc,,,O3,-c99 -O3,grande,serial,0,1,1,1,2.764328,,2.764328,,True,0.0,True
+aarch64,nvidia,nvc,,,O3,-c99 -O3,grande,serial,0,1,1,2,2.76495,,2.76495,,True,0.0,True
+aarch64,nvidia,nvc,,,O3,-c99 -O3,grande,serial,0,1,1,3,2.776306,,2.776306,,True,0.0,True
+aarch64,nvidia,nvc,,,O3,-c99 -O3,grande,serial,0,1,1,4,2.762903,,2.762903,,True,0.0,True
+aarch64,nvidia,nvc,,,O3,-c99 -O3,grande,serial,0,1,1,5,2.763532,,2.763532,,True,0.0,True
+aarch64,nvidia,nvc,,,O3,-c99 -O3,grande,serial,0,1,1,6,2.764058,,2.764058,,True,0.0,True
+aarch64,nvidia,nvc,,,O3,-c99 -O3,grande,serial,0,1,1,7,2.762671,,2.762671,,True,0.0,True
+aarch64,nvidia,nvc,,,O3,-c99 -O3,grande,serial,0,1,1,8,2.773076,,2.773076,,True,0.0,True
+aarch64,nvidia,nvc,,,O3,-c99 -O3,grande,serial,0,1,1,9,2.75626,,2.75626,,True,0.0,True
+aarch64,nvidia,nvc,,,O3,-c99 -O3,grande,serial,0,1,1,10,2.77829,,2.77829,,True,0.0,True
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,1,1,1,3.454668,0.14369,3.310969,9e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,1,1,2,2.863207,0.111894,2.751304,1e-05,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,1,1,3,2.860857,0.1105,2.750349,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,1,1,4,2.862197,0.113988,2.748202,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,1,1,5,2.86051,0.113328,2.747174,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,1,1,6,2.858083,0.111825,2.74625,9e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,1,1,7,2.859277,0.110338,2.748931,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,1,1,8,2.856198,0.112148,2.744042,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,1,1,9,3.168909,0.127049,3.041847,1.3e-05,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,1,1,10,2.859132,0.111005,2.748118,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,2,2,1,1.535491,0.108616,1.426868,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,2,2,2,1.480862,0.106742,1.374113,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,2,2,3,1.489208,0.112573,1.376628,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,2,2,4,1.487079,0.111463,1.375608,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,2,2,5,1.482025,0.107058,1.374959,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,2,2,6,1.485466,0.111481,1.373978,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,2,2,7,1.482603,0.108107,1.374488,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,2,2,8,1.782925,0.142856,1.640063,6e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,2,2,9,1.484993,0.10951,1.375475,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,openmp,1,2,2,10,1.488135,0.112281,1.375847,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,mpi,2,1,2,1,1.444843,0.065777,1.378892,0.005722,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,mpi,2,1,2,2,1.438465,0.062826,1.375205,0.002246,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,mpi,2,1,2,3,1.447939,0.065416,1.382339,0.009579,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,mpi,2,1,2,4,1.451491,0.078,1.373882,0.000171,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,mpi,2,1,2,5,1.438388,0.064202,1.373689,0.000497,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,mpi,2,1,2,6,1.461115,0.084533,1.37631,0.004096,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,mpi,2,1,2,7,1.439485,0.065431,1.373875,0.000812,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,mpi,2,1,2,8,1.437961,0.063572,1.374214,0.001739,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,mpi,2,1,2,9,1.437297,0.062431,1.373966,0.001814,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,O3,-c99 -O3,grande,mpi,2,1,2,10,1.437577,0.063071,1.37343,0.001158,True,0.0,False
+aarch64,nvidia,nvc,,,native,-c99 -O3 -tp=native,grande,serial,0,1,1,1,2.758729,,2.758729,,True,0.0,True
+aarch64,nvidia,nvc,,,native,-c99 -O3 -tp=native,grande,serial,0,1,1,2,2.760333,,2.760333,,True,0.0,True
+aarch64,nvidia,nvc,,,native,-c99 -O3 -tp=native,grande,serial,0,1,1,3,2.766302,,2.766302,,True,0.0,True
+aarch64,nvidia,nvc,,,native,-c99 -O3 -tp=native,grande,serial,0,1,1,4,3.30453,,3.30453,,True,0.0,True
+aarch64,nvidia,nvc,,,native,-c99 -O3 -tp=native,grande,serial,0,1,1,5,2.761661,,2.761661,,True,0.0,True
+aarch64,nvidia,nvc,,,native,-c99 -O3 -tp=native,grande,serial,0,1,1,6,2.773601,,2.773601,,True,0.0,True
+aarch64,nvidia,nvc,,,native,-c99 -O3 -tp=native,grande,serial,0,1,1,7,2.761743,,2.761743,,True,0.0,True
+aarch64,nvidia,nvc,,,native,-c99 -O3 -tp=native,grande,serial,0,1,1,8,2.757098,,2.757098,,True,0.0,True
+aarch64,nvidia,nvc,,,native,-c99 -O3 -tp=native,grande,serial,0,1,1,9,2.759604,,2.759604,,True,0.0,True
+aarch64,nvidia,nvc,,,native,-c99 -O3 -tp=native,grande,serial,0,1,1,10,2.773051,,2.773051,,True,0.0,True
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,1,1,1,2.861578,0.113342,2.748229,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,1,1,2,2.857553,0.110032,2.747514,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,1,1,3,2.860234,0.110868,2.749356,9e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,1,1,4,2.8574,0.109749,2.747643,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,1,1,5,2.856284,0.108696,2.747579,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,1,1,6,2.871326,0.105944,2.765374,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,1,1,7,2.85695,0.108457,2.748485,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,1,1,8,2.85685,0.10766,2.749183,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,1,1,9,2.891802,0.115136,2.776658,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,1,1,10,2.891026,0.112258,2.77876,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,2,2,1,1.488155,0.111286,1.376862,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,2,2,2,1.489411,0.11464,1.374764,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,2,2,3,1.486932,0.111386,1.375532,1.4e-05,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,2,2,4,1.488182,0.111839,1.376335,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,2,2,5,1.481593,0.107313,1.374273,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,2,2,6,1.480112,0.106673,1.37343,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,2,2,7,1.48964,0.111729,1.377904,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,2,2,8,1.610434,0.10794,1.502486,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,2,2,9,1.481251,0.10689,1.374353,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,openmp,1,2,2,10,1.497071,0.116059,1.381004,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,mpi,2,1,2,1,1.439488,0.062925,1.375558,0.002865,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,mpi,2,1,2,2,1.443873,0.067029,1.376644,0.003962,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,mpi,2,1,2,3,1.445095,0.068718,1.375615,0.002369,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,mpi,2,1,2,4,1.44205,0.06726,1.374602,0.001657,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,mpi,2,1,2,5,1.442588,0.067099,1.375311,0.002187,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,mpi,2,1,2,6,1.443589,0.067633,1.375784,0.001066,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,mpi,2,1,2,7,1.439974,0.065589,1.374181,0.000954,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,mpi,2,1,2,8,1.44024,0.065557,1.374491,0.00051,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,mpi,2,1,2,9,1.437089,0.063353,1.373318,0.000515,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,native,-c99 -O3 -tp=native,grande,mpi,2,1,2,10,1.439839,0.066106,1.373557,0.000175,True,0.0,False
+aarch64,nvidia,nvc,,,fast,-c99 -fast -tp=native,grande,serial,0,1,1,1,2.780141,,2.780141,,True,0.0,True
+aarch64,nvidia,nvc,,,fast,-c99 -fast -tp=native,grande,serial,0,1,1,2,2.769599,,2.769599,,True,0.0,True
+aarch64,nvidia,nvc,,,fast,-c99 -fast -tp=native,grande,serial,0,1,1,3,2.767008,,2.767008,,True,0.0,True
+aarch64,nvidia,nvc,,,fast,-c99 -fast -tp=native,grande,serial,0,1,1,4,2.759833,,2.759833,,True,0.0,True
+aarch64,nvidia,nvc,,,fast,-c99 -fast -tp=native,grande,serial,0,1,1,5,2.759245,,2.759245,,True,0.0,True
+aarch64,nvidia,nvc,,,fast,-c99 -fast -tp=native,grande,serial,0,1,1,6,2.767765,,2.767765,,True,0.0,True
+aarch64,nvidia,nvc,,,fast,-c99 -fast -tp=native,grande,serial,0,1,1,7,2.763264,,2.763264,,True,0.0,True
+aarch64,nvidia,nvc,,,fast,-c99 -fast -tp=native,grande,serial,0,1,1,8,2.777584,,2.777584,,True,0.0,True
+aarch64,nvidia,nvc,,,fast,-c99 -fast -tp=native,grande,serial,0,1,1,9,2.761335,,2.761335,,True,0.0,True
+aarch64,nvidia,nvc,,,fast,-c99 -fast -tp=native,grande,serial,0,1,1,10,2.756708,,2.756708,,True,0.0,True
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,1,1,1,2.858803,0.111335,2.747459,9e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,1,1,2,2.855635,0.109678,2.745949,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,1,1,3,2.859751,0.110754,2.748989,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,1,1,4,2.882053,0.112812,2.769233,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,1,1,5,2.857418,0.110702,2.746708,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,1,1,6,2.861406,0.111805,2.749594,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,1,1,7,2.855168,0.109857,2.745303,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,1,1,8,2.854655,0.108604,2.746043,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,1,1,9,2.86487,0.116711,2.748151,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,1,1,10,2.856748,0.108518,2.748222,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,2,2,1,1.502736,0.113349,1.38938,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,2,2,2,1.490475,0.113683,1.376784,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,2,2,3,1.485695,0.110598,1.375089,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,2,2,4,1.489039,0.113289,1.375741,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,2,2,5,1.481097,0.10659,1.374499,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,2,2,6,1.487248,0.111391,1.37585,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,2,2,7,1.484503,0.110147,1.374348,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,2,2,8,1.484521,0.109988,1.374525,8e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,2,2,9,1.484612,0.110391,1.374214,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,openmp,1,2,2,10,1.491479,0.114974,1.376499,7e-06,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,mpi,2,1,2,1,1.441098,0.06629,1.374617,0.000674,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,mpi,2,1,2,2,1.439351,0.065046,1.373823,0.000481,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,mpi,2,1,2,3,1.441136,0.066084,1.374868,0.001353,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,mpi,2,1,2,4,1.441977,0.066028,1.375752,0.002963,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,mpi,2,1,2,5,1.440745,0.064894,1.375159,0.002407,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,mpi,2,1,2,6,1.443954,0.068426,1.375183,0.000345,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,mpi,2,1,2,7,1.44245,0.066608,1.375629,0.000213,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,mpi,2,1,2,8,1.4413,0.065167,1.37595,0.000182,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,mpi,2,1,2,9,1.438992,0.063122,1.374841,0.002083,True,0.0,False
+aarch64,nvidia,nvc,NVIDIA MPI (Open MPI/HPC-X),libnvomp,fast,-c99 -fast -tp=native,grande,mpi,2,1,2,10,1.440192,0.06567,1.374341,0.001937,True,0.0,False

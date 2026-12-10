@@ -1,0 +1,90 @@
+intel native grande 1x1: Código 1: /usr/bin/apptainer exec --cleanenv --bind /tmp/hpc-bench-te2rqfvm:/tmp/hpc-bench-te2rqfvm --pwd /tmp/hpc-bench-te2rqfvm /home/ubuntu/ATV-Stacks/intel.sif bash -c 'export LC_ALL=C OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 I_MPI_PIN=0 OMP_DYNAMIC=FALSE; unset KMP_AFFINITY GOMP_CPU_AFFINITY OMP_PLACES OMP_PROC_BIND; . /opt/intel/oneapi/setvars.sh >/dev/null || exit $?;timeout 300s mpiexec -n 1 bash -c '"'"'
+rank=${OMPI_COMM_WORLD_RANK:-${PMI_RANK:-${PMIX_RANK:-}}}
+[[ "$rank" =~ ^[0-9]+$ ]] || { echo "Rank MPI não identificado" >&2; exit 90; }
+IFS='"'"'"'"'"'"'"'"';'"'"'"'"'"'"'"'"' read -r -a masks <<< "$1"
+mask=${masks[$rank]}
+[[ -n "$mask" ]] || exit 91
+IFS='"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"' read -r -a cpus <<< "$mask"
+places=""
+for cpu in "${cpus[@]}"; do places+="${places:+,}{$cpu}"; done
+export OMP_PLACES="$places" OMP_PROC_BIND=close OMP_DYNAMIC=FALSE
+export OMP_NUM_THREADS="${#cpus[@]}"
+exec taskset -c "$mask" "$2" < "$3"
+'"'"' _ 0 ./hib-letters entradas/grande.txt'
+a : 16837078 (  8.00%) ######
+b :  3342155 (  1.59%) ##
+c :  6134122 (  2.91%) ##
+d :  9207530 (  4.37%) ###
+e : 24697065 ( 11.73%) ########
+f :  4955061 (  2.35%) ##
+g :  4504062 (  2.14%) ##
+h : 12892775 (  6.12%) ####
+i : 14586573 (  6.93%) #####
+j :   342969 (  0.16%) #
+k :  1744547 (  0.83%) #
+l :  8755431 (  4.16%) ###
+m :  5343477 (  2.54%) ##
+n : 14170701 (  6.73%) #####
+o : 15604431 (  7.41%) #####
+p :  4307990 (  2.05%) ##
+q :   227987 (  0.11%) #
+r : 12698082 (  6.03%) ####
+s : 13354190 (  6.34%) #####
+t : 18460613 (  8.77%) ######
+u :  6097794 (  2.90%) ##
+v :  2211733 (  1.05%) #
+w :  5240952 (  2.49%) ##
+x :   342089 (  0.16%) #
+y :  4395737 (  2.09%) ##
+z :   113805 (  0.05%) #
+    210568949 total
+
+Execution time 1.217820 s
+Phases 0.122134 1.095621 0.000065 s
+ERRO: make_hist() devolveu 228680073 letras, mas o histograma soma 210568949
+
+intel fast grande 1x1: Código 1: /usr/bin/apptainer exec --cleanenv --bind /tmp/hpc-bench-te2rqfvm:/tmp/hpc-bench-te2rqfvm --pwd /tmp/hpc-bench-te2rqfvm /home/ubuntu/ATV-Stacks/intel.sif bash -c 'export LC_ALL=C OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 I_MPI_PIN=0 OMP_DYNAMIC=FALSE; unset KMP_AFFINITY GOMP_CPU_AFFINITY OMP_PLACES OMP_PROC_BIND; . /opt/intel/oneapi/setvars.sh >/dev/null || exit $?;timeout 300s mpiexec -n 1 bash -c '"'"'
+rank=${OMPI_COMM_WORLD_RANK:-${PMI_RANK:-${PMIX_RANK:-}}}
+[[ "$rank" =~ ^[0-9]+$ ]] || { echo "Rank MPI não identificado" >&2; exit 90; }
+IFS='"'"'"'"'"'"'"'"';'"'"'"'"'"'"'"'"' read -r -a masks <<< "$1"
+mask=${masks[$rank]}
+[[ -n "$mask" ]] || exit 91
+IFS='"'"'"'"'"'"'"'"','"'"'"'"'"'"'"'"' read -r -a cpus <<< "$mask"
+places=""
+for cpu in "${cpus[@]}"; do places+="${places:+,}{$cpu}"; done
+export OMP_PLACES="$places" OMP_PROC_BIND=close OMP_DYNAMIC=FALSE
+export OMP_NUM_THREADS="${#cpus[@]}"
+exec taskset -c "$mask" "$2" < "$3"
+'"'"' _ 0 ./hib-letters entradas/grande.txt'
+a : 16837078 (  8.00%) ######
+b :  3342155 (  1.59%) ##
+c :  6134122 (  2.91%) ##
+d :  9207530 (  4.37%) ###
+e : 24697065 ( 11.73%) ########
+f :  4955061 (  2.35%) ##
+g :  4504062 (  2.14%) ##
+h : 12892775 (  6.12%) ####
+i : 14586573 (  6.93%) #####
+j :   342969 (  0.16%) #
+k :  1744547 (  0.83%) #
+l :  8755431 (  4.16%) ###
+m :  5343477 (  2.54%) ##
+n : 14170701 (  6.73%) #####
+o : 15604431 (  7.41%) #####
+p :  4307990 (  2.05%) ##
+q :   227987 (  0.11%) #
+r : 12698082 (  6.03%) ####
+s : 13354190 (  6.34%) #####
+t : 18460613 (  8.77%) ######
+u :  6097794 (  2.90%) ##
+v :  2211733 (  1.05%) #
+w :  5240952 (  2.49%) ##
+x :   342089 (  0.16%) #
+y :  4395737 (  2.09%) ##
+z :   113805 (  0.05%) #
+    210568949 total
+
+Execution time 1.211996 s
+Phases 0.120102 1.091673 0.000221 s
+ERRO: make_hist() devolveu 228680073 letras, mas o histograma soma 210568949
+

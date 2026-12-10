@@ -1,0 +1,13 @@
+Bootstrap: docker
+From: ubuntu:24.04
+
+%post
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        build-essential \
+        openmpi-bin \
+        libopenmpi-dev
+    rm -rf /var/lib/apt/lists/*
+
+%runscript
+    make -B all hib-letters

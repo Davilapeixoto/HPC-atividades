@@ -1,0 +1,27 @@
+Bootstrap: docker
+From: ubuntu:24.04
+
+%post
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        build-essential \
+        wget \
+        gnupg \
+        ca-certificates
+
+    wget -O- https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB \
+        | gpg --dearmor -o /usr/share/keyrings/oneapi-archive-keyring.gpg
+
+    echo "deb [signed-by=/usr/share/keyrings/oneapi-archive-keyring.gpg] https://apt.repos.intel.com/oneapi all main" \
+        > /etc/apt/sources.list.d/oneapi.list
+
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        intel-oneapi-compiler-dpcpp-cpp \
+        intel-oneapi-mpi-devel
+
+    rm -rf /var/lib/apt/lists/*
+
+%runscript
+    . /opt/intel/oneapi/setvars.sh
+    make -B all hib-letters CC=icx MPICC=mpiicx OMPFLAGS=-qopenmp

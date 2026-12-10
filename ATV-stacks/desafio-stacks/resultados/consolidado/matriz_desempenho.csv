@@ -1,0 +1,81 @@
+arquitetura,stack,biblioteca_mpi,runtime_openmp,otimizacao,entrada,processos,threads,status,flags,repeticoes,mediana_s
+x86_64,gcc,Open MPI,libgomp,O2,grande,0,1,valido,-std=c99 -O2,10,0.8451555
+x86_64,gcc,Open MPI,libgomp,O2,grande,1,1,valido,-std=c99 -O2,10,0.9897985
+x86_64,gcc,Open MPI,libgomp,O3,grande,0,1,valido,-std=c99 -O3,10,0.8152655
+x86_64,gcc,Open MPI,libgomp,O3,grande,1,1,valido,-std=c99 -O3,10,0.9850760000000001
+x86_64,gcc,Open MPI,libgomp,native,grande,0,1,valido,-std=c99 -O3 -march=native,10,0.8151015
+x86_64,gcc,Open MPI,libgomp,native,grande,1,1,valido,-std=c99 -O3 -march=native,10,0.933233
+x86_64,gcc,Open MPI,libgomp,fast,grande,0,1,valido,-std=c99 -O3 -march=native -ffast-math,10,0.8722885
+x86_64,gcc,Open MPI,libgomp,fast,grande,1,1,valido,-std=c99 -O3 -march=native -ffast-math,10,0.978039
+x86_64,llvm,MPICH,libomp,O2,grande,0,1,valido,-std=c99 -O2,10,0.843507
+x86_64,llvm,MPICH,libomp,O2,grande,1,1,valido,-std=c99 -O2,10,0.9919020000000001
+x86_64,llvm,MPICH,libomp,O3,grande,0,1,valido,-std=c99 -O3,10,0.8483700000000001
+x86_64,llvm,MPICH,libomp,O3,grande,1,1,valido,-std=c99 -O3,10,0.9891570000000001
+x86_64,llvm,MPICH,libomp,native,grande,0,1,valido,-std=c99 -O3 -march=native,10,0.801884
+x86_64,llvm,MPICH,libomp,native,grande,1,1,valido,-std=c99 -O3 -march=native,10,0.9487764999999999
+x86_64,llvm,MPICH,libomp,fast,grande,0,1,valido,-std=c99 -O3 -march=native -ffast-math,10,0.8461479999999999
+x86_64,llvm,MPICH,libomp,fast,grande,1,1,valido,-std=c99 -O3 -march=native -ffast-math,10,0.9883500000000001
+x86_64,intel,Intel MPI,libiomp5,O2,grande,0,1,valido,-std=c99 -O2 -fp-model=precise,10,0.8267245
+x86_64,intel,Intel MPI,libiomp5,O2,grande,1,1,valido,-std=c99 -O2 -fp-model=precise,10,0.9858709999999999
+x86_64,intel,Intel MPI,libiomp5,O3,grande,0,1,valido,-std=c99 -O3 -fp-model=precise,10,0.8440955
+x86_64,intel,Intel MPI,libiomp5,O3,grande,1,1,valido,-std=c99 -O3 -fp-model=precise,10,1.0117295
+x86_64,intel,Intel MPI,libiomp5,native,grande,0,1,valido,-std=c99 -O3 -xHost -fp-model=precise,10,1.2095435
+x86_64,intel,Intel MPI,libiomp5,native,grande,1,1,invalido: histograma divergente,-std=c99 -O3 -xHost -fp-model=precise,0,
+x86_64,intel,Intel MPI,libiomp5,fast,grande,0,1,valido,-std=c99 -O3 -xHost -fp-model=fast,10,1.2080864999999998
+x86_64,intel,Intel MPI,libiomp5,fast,grande,1,1,invalido: histograma divergente,-std=c99 -O3 -xHost -fp-model=fast,0,
+x86_64,nvidia,HPC-X/Open MPI,libnvomp,O2,grande,0,1,valido,-c99 -O2,10,1.416329
+x86_64,nvidia,HPC-X/Open MPI,libnvomp,O2,grande,1,1,valido,-c99 -O2,10,1.5395855
+x86_64,nvidia,HPC-X/Open MPI,libnvomp,O3,grande,0,1,valido,-c99 -O3,10,1.424013
+x86_64,nvidia,HPC-X/Open MPI,libnvomp,O3,grande,1,1,valido,-c99 -O3,10,1.544913
+x86_64,nvidia,HPC-X/Open MPI,libnvomp,native,grande,0,1,valido,-c99 -O3 -tp=native,10,1.429265
+x86_64,nvidia,HPC-X/Open MPI,libnvomp,native,grande,1,1,valido,-c99 -O3 -tp=native,10,1.5419935
+x86_64,nvidia,HPC-X/Open MPI,libnvomp,fast,grande,0,1,valido,-c99 -fast -tp=native,10,1.419356
+x86_64,nvidia,HPC-X/Open MPI,libnvomp,fast,grande,1,1,valido,-c99 -fast -tp=native,10,1.5407645
+aarch64,gcc,Open MPI,libgomp,O2,grande,0,1,valido,-std=c99 -O2,10,1.4571425
+aarch64,gcc,Open MPI,libgomp,O2,grande,1,1,valido,-std=c99 -O2,10,1.615123
+aarch64,gcc,Open MPI,libgomp,O2,grande,1,2,valido,-std=c99 -O2,10,0.8642035
+aarch64,gcc,Open MPI,libgomp,O2,grande,2,1,valido,-std=c99 -O2,10,0.866889
+aarch64,gcc,Open MPI,libgomp,O3,grande,0,1,valido,-std=c99 -O3,10,1.4990515000000002
+aarch64,gcc,Open MPI,libgomp,O3,grande,1,1,valido,-std=c99 -O3,10,1.6145195
+aarch64,gcc,Open MPI,libgomp,O3,grande,1,2,valido,-std=c99 -O3,10,0.8636280000000001
+aarch64,gcc,Open MPI,libgomp,O3,grande,2,1,valido,-std=c99 -O3,10,0.86705
+aarch64,gcc,Open MPI,libgomp,native,grande,0,1,valido,-std=c99 -O3 -mcpu=native,10,1.500204
+aarch64,gcc,Open MPI,libgomp,native,grande,1,1,valido,-std=c99 -O3 -mcpu=native,10,1.6150989999999998
+aarch64,gcc,Open MPI,libgomp,native,grande,1,2,valido,-std=c99 -O3 -mcpu=native,10,0.8629695
+aarch64,gcc,Open MPI,libgomp,native,grande,2,1,valido,-std=c99 -O3 -mcpu=native,10,0.865656
+aarch64,gcc,Open MPI,libgomp,fast,grande,0,1,valido,-std=c99 -O3 -mcpu=native -ffast-math,10,1.505307
+aarch64,gcc,Open MPI,libgomp,fast,grande,1,1,valido,-std=c99 -O3 -mcpu=native -ffast-math,10,1.6149375
+aarch64,gcc,Open MPI,libgomp,fast,grande,1,2,valido,-std=c99 -O3 -mcpu=native -ffast-math,10,0.8624689999999999
+aarch64,gcc,Open MPI,libgomp,fast,grande,2,1,valido,-std=c99 -O3 -mcpu=native -ffast-math,10,0.8681924999999999
+aarch64,llvm,MPICH,libomp,O2,grande,0,1,valido,-std=c99 -O2,10,1.4915115
+aarch64,llvm,MPICH,libomp,O2,grande,1,1,valido,-std=c99 -O2,10,1.598563
+aarch64,llvm,MPICH,libomp,O2,grande,1,2,valido,-std=c99 -O2,10,0.859056
+aarch64,llvm,MPICH,libomp,O2,grande,2,1,valido,-std=c99 -O2,10,0.863996
+aarch64,llvm,MPICH,libomp,O3,grande,0,1,valido,-std=c99 -O3,10,1.5064514999999998
+aarch64,llvm,MPICH,libomp,O3,grande,1,1,valido,-std=c99 -O3,10,1.597979
+aarch64,llvm,MPICH,libomp,O3,grande,1,2,valido,-std=c99 -O3,10,0.8602795
+aarch64,llvm,MPICH,libomp,O3,grande,2,1,valido,-std=c99 -O3,10,0.866271
+aarch64,llvm,MPICH,libomp,native,grande,0,1,valido,-std=c99 -O3 -mcpu=native,10,1.3715485
+aarch64,llvm,MPICH,libomp,native,grande,1,1,valido,-std=c99 -O3 -mcpu=native,10,1.644488
+aarch64,llvm,MPICH,libomp,native,grande,1,2,valido,-std=c99 -O3 -mcpu=native,10,0.883347
+aarch64,llvm,MPICH,libomp,native,grande,2,1,valido,-std=c99 -O3 -mcpu=native,10,0.888852
+aarch64,llvm,MPICH,libomp,fast,grande,0,1,valido,-std=c99 -O3 -mcpu=native -ffast-math,10,1.3816855000000001
+aarch64,llvm,MPICH,libomp,fast,grande,1,1,valido,-std=c99 -O3 -mcpu=native -ffast-math,10,1.654145
+aarch64,llvm,MPICH,libomp,fast,grande,1,2,valido,-std=c99 -O3 -mcpu=native -ffast-math,10,0.8880295
+aarch64,llvm,MPICH,libomp,fast,grande,2,1,valido,-std=c99 -O3 -mcpu=native -ffast-math,10,0.890274
+aarch64,nvidia,HPC-X/Open MPI,libnvomp,O2,grande,0,1,valido,-c99 -O2,10,2.794537
+aarch64,nvidia,HPC-X/Open MPI,libnvomp,O2,grande,1,1,valido,-c99 -O2,10,2.859052
+aarch64,nvidia,HPC-X/Open MPI,libnvomp,O2,grande,1,2,valido,-c99 -O2,10,1.4863605
+aarch64,nvidia,HPC-X/Open MPI,libnvomp,O2,grande,2,1,valido,-c99 -O2,10,1.4414055000000001
+aarch64,nvidia,HPC-X/Open MPI,libnvomp,O3,grande,0,1,valido,-c99 -O3,10,2.7641929999999997
+aarch64,nvidia,HPC-X/Open MPI,libnvomp,O3,grande,1,1,valido,-c99 -O3,10,2.8606835000000004
+aarch64,nvidia,HPC-X/Open MPI,libnvomp,O3,grande,1,2,valido,-c99 -O3,10,1.4862725
+aarch64,nvidia,HPC-X/Open MPI,libnvomp,O3,grande,2,1,valido,-c99 -O3,10,1.4389750000000001
+aarch64,nvidia,HPC-X/Open MPI,libnvomp,native,grande,0,1,valido,-c99 -O3 -tp=native,10,2.761702
+aarch64,nvidia,HPC-X/Open MPI,libnvomp,native,grande,1,1,valido,-c99 -O3 -tp=native,10,2.8588934999999998
+aarch64,nvidia,HPC-X/Open MPI,libnvomp,native,grande,1,2,valido,-c99 -O3 -tp=native,10,1.4881685
+aarch64,nvidia,HPC-X/Open MPI,libnvomp,native,grande,2,1,valido,-c99 -O3 -tp=native,10,1.4411450000000001
+aarch64,nvidia,HPC-X/Open MPI,libnvomp,fast,grande,0,1,valido,-c99 -fast -tp=native,10,2.765136
+aarch64,nvidia,HPC-X/Open MPI,libnvomp,fast,grande,1,1,valido,-c99 -fast -tp=native,10,2.8581105
+aarch64,nvidia,HPC-X/Open MPI,libnvomp,fast,grande,1,2,valido,-c99 -fast -tp=native,10,1.4864715
+aarch64,nvidia,HPC-X/Open MPI,libnvomp,fast,grande,2,1,valido,-c99 -fast -tp=native,10,1.441117
