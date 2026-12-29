@@ -1,0 +1,23 @@
+"../../hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+make_hist:
+     85, Loop not vectorized: recurrence
+     99, Loop not vectorized/parallelized: contains call
+         Loop not vectorized/parallelized: not countable
+    106, Loop not vectorized/parallelized: not countable
+bar:
+    129, Loop not vectorized/parallelized: contains call
+print_hist:
+    140, Generated vector simd code for the loop containing reductions
+         129, Loop not vectorized/parallelized: contains call
+read_all:
+    159, Loop not vectorized/parallelized: contains call
+main:
+         158, Loop not vectorized/parallelized: contains call
+         140, Generated vector simd code for the loop containing reductions
+         146, Loop not vectorized/parallelized: contains call
+    210, Generated vector simd code for the loop containing reductions

@@ -1,0 +1,2306 @@
+Data: 2026-12-28 22:22:42 -0300
+Argumentos: {"versoes": {"antiga": "hib-letters.c", "corrigida": "hib-letters-nvidia.c"}, "stacks": ["gcc", "llvm", "intel", "nvidia"], "ambientes": ["nativo", "container"], "flags": ["O2", "O3", "native", "fast"], "entradas": ["pequena", "media", "grande"], "configuracoes": [[1, 1, 0], [1, 2, 0], [2, 1, 0], [1, 4, 0], [4, 1, 0], [2, 2, 0], [1, 8, 1], [8, 1, 1], [2, 4, 1]], "cpus": [0, 4, 1, 5, 2, 6, 3, 7], "semente": 2026, "repeticoes": 10}
+CPUs (1 por núcleo físico): [0, 1, 2, 3]
+CPUs lógicas: [0, 4, 1, 5, 2, 6, 3, 7]
+governor: powersave
+intel no_turbo: 0
+boost: não disponível
+cpu.max: não disponível
+carga: 0.78 0.73 0.32 1/1138 19321
+$ uname -a
+Linux PE3609004018965 7.0.0-56-generic #56~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Thu Dec 10 13:49:54 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+
+$ lscpu
+Arquitetura:                               x86_64
+Modo(s) operacional da CPU:                32-bit, 64-bit
+Tamanhos de endereço:                      39 bits physical, 48 bits virtual
+Ordem dos bytes:                           Little Endian
+CPU(s):                                    8
+Lista de CPU(s) on-line:                   0-7
+ID de fornecedor:                          GenuineIntel
+Nome do modelo:                            11th Gen Intel(R) Core(TM) i7-11390H @ 3.40GHz
+Família da CPU:                            6
+Modelo:                                    140
+Thread(s) per núcleo:                      2
+Núcleo(s) por soquete:                     4
+Soquete(s):                                1
+Step:                                      2
+CPU(s) MHz de escala:                      54%
+CPU MHz máx.:                              5000,0000
+CPU MHz mín.:                              400,0000
+BogoMIPS:                                  5836,80
+Opções:                                    fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l2 cdp_l2 ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid movdiri movdir64b fsrm avx512_vp2intersect md_clear ibt flush_l1d arch_capabilities
+Virtualização:                             VT-x
+cache de L1d:                              192 KiB (4 instâncias)
+cache de L1i:                              128 KiB (4 instâncias)
+cache de L2:                               5 MiB (4 instâncias)
+cache de L3:                               12 MiB (1 instância)
+Nó(s) de NUMA:                             1
+CPU(s) de nó0 NUMA:                        0-7
+Vulnerabilidade Gather data sampling:      Vulnerable
+Vulnerabilidade Ghostwrite:                Not affected
+Vulnerabilidade Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerabilidade Itlb multihit:             Not affected
+Vulnerabilidade L1tf:                      Not affected
+Vulnerabilidade Mds:                       Not affected
+Vulnerabilidade Meltdown:                  Not affected
+Vulnerabilidade Mmio stale data:           Not affected
+Vulnerabilidade Old microcode:             Not affected
+Vulnerabilidade Reg file data sampling:    Not affected
+Vulnerabilidade Retbleed:                  Not affected
+Vulnerabilidade Spec rstack overflow:      Not affected
+Vulnerabilidade Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerabilidade Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerabilidade Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop
+Vulnerabilidade Srbds:                     Not affected
+Vulnerabilidade Tsa:                       Not affected
+Vulnerabilidade Tsx async abort:           Not affected
+Vulnerabilidade Vmscape:                   Not affected
+
+$ free -h
+               total       usada       livre    compart.  buff/cache  disponível
+Mem.:           15Gi       2,6Gi        11Gi       226Mi       2,1Gi        12Gi
+Swap:          4,0Gi          0B       4,0Gi
+
+$ cat /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+$ df -h /dev/shm
+Sist. Arq.      Tam. Usado Disp. Uso% Montado em
+tmpfs           7,7G  8,0K  7,7G   1% /dev/shm
+
+singularity-ce version 4.1.1
+
+[gcc/nativo]
+/usr/bin/gcc
+/usr/bin/mpicc
+/usr/bin/mpirun
+/usr/bin/taskset
+/usr/bin/make
+/usr/bin/timeout
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+mpirun (Open MPI) 4.1.6
+
+Report bugs to http://www.open-mpi.org/community/help/
+
+[gcc/nativo] família MPI: openmpi; wrapper: gcc -I/usr/lib/x86_64-linux-gnu/openmpi/include -I/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -L/usr/lib/x86_64-linux-gnu/openmpi/lib -lmpi
+
+$ mpicc -std=c99 -O2 -fopenmp hib-letters.c -o bin/antiga-gcc-nativo-O2
+
+	linux-vdso.so.1 (0x00007b416e567000)
+	libmpi.so.40 => /lib/x86_64-linux-gnu/libmpi.so.40 (0x00007b416e414000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007b416e3be000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007b416e000000)
+	libopen-rte.so.40 => /lib/x86_64-linux-gnu/libopen-rte.so.40 (0x00007b416e302000)
+	libopen-pal.so.40 => /lib/x86_64-linux-gnu/libopen-pal.so.40 (0x00007b416e24e000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007b416df17000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x00007b416deb6000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007b416e569000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007b416e230000)
+	libevent_core-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_core-2.1.so.7 (0x00007b416de81000)
+	libevent_pthreads-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_pthreads-2.1.so.7 (0x00007b416e22b000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x00007b416de4e000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007b416e21c000)
+
+$ mpicc -std=c99 -O3 -fopenmp hib-letters.c -o bin/antiga-gcc-nativo-O3
+
+	linux-vdso.so.1 (0x000076582cbd4000)
+	libmpi.so.40 => /lib/x86_64-linux-gnu/libmpi.so.40 (0x000076582ca81000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x000076582ca2b000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000076582c800000)
+	libopen-rte.so.40 => /lib/x86_64-linux-gnu/libopen-rte.so.40 (0x000076582c744000)
+	libopen-pal.so.40 => /lib/x86_64-linux-gnu/libopen-pal.so.40 (0x000076582c690000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000076582c5a7000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x000076582c546000)
+	/lib64/ld-linux-x86-64.so.2 (0x000076582cbd6000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x000076582c52a000)
+	libevent_core-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_core-2.1.so.7 (0x000076582c4f5000)
+	libevent_pthreads-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_pthreads-2.1.so.7 (0x000076582ca24000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x000076582c4c2000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x000076582ca15000)
+
+$ mpicc -std=c99 -O3 -march=native -fopenmp hib-letters.c -o bin/antiga-gcc-nativo-native
+
+	linux-vdso.so.1 (0x00007a55bed32000)
+	libmpi.so.40 => /lib/x86_64-linux-gnu/libmpi.so.40 (0x00007a55bebdf000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007a55beb89000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007a55be800000)
+	libopen-rte.so.40 => /lib/x86_64-linux-gnu/libopen-rte.so.40 (0x00007a55beacd000)
+	libopen-pal.so.40 => /lib/x86_64-linux-gnu/libopen-pal.so.40 (0x00007a55bea19000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007a55be717000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x00007a55be6b6000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007a55bed34000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007a55be69a000)
+	libevent_core-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_core-2.1.so.7 (0x00007a55be665000)
+	libevent_pthreads-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_pthreads-2.1.so.7 (0x00007a55bea12000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x00007a55be630000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007a55be623000)
+
+$ mpicc -std=c99 -O3 -march=native -ffast-math -fopenmp hib-letters.c -o bin/antiga-gcc-nativo-fast
+
+	linux-vdso.so.1 (0x00007a137536c000)
+	libmpi.so.40 => /lib/x86_64-linux-gnu/libmpi.so.40 (0x00007a1375219000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007a13751c3000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007a1374e00000)
+	libopen-rte.so.40 => /lib/x86_64-linux-gnu/libopen-rte.so.40 (0x00007a1375107000)
+	libopen-pal.so.40 => /lib/x86_64-linux-gnu/libopen-pal.so.40 (0x00007a1375053000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007a1374d17000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x00007a1374cb6000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007a137536e000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007a1375035000)
+	libevent_core-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_core-2.1.so.7 (0x00007a1374c81000)
+	libevent_pthreads-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_pthreads-2.1.so.7 (0x00007a1375030000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x00007a1374c4e000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007a1375021000)
+
+$ mpicc -std=c99 -O2 -fopenmp hib-letters-nvidia.c -o bin/corrigida-gcc-nativo-O2
+
+	linux-vdso.so.1 (0x00007c71a010c000)
+	libmpi.so.40 => /lib/x86_64-linux-gnu/libmpi.so.40 (0x00007c719ffb9000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007c719ff63000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007c719fc00000)
+	libopen-rte.so.40 => /lib/x86_64-linux-gnu/libopen-rte.so.40 (0x00007c719fea7000)
+	libopen-pal.so.40 => /lib/x86_64-linux-gnu/libopen-pal.so.40 (0x00007c719fb4c000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007c719fa63000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x00007c719fe44000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007c71a010e000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007c719fe28000)
+	libevent_core-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_core-2.1.so.7 (0x00007c719fa2e000)
+	libevent_pthreads-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_pthreads-2.1.so.7 (0x00007c719fe23000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x00007c719f9fb000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007c719fe14000)
+
+$ mpicc -std=c99 -O3 -fopenmp hib-letters-nvidia.c -o bin/corrigida-gcc-nativo-O3
+
+	linux-vdso.so.1 (0x00007ba12721a000)
+	libmpi.so.40 => /lib/x86_64-linux-gnu/libmpi.so.40 (0x00007ba1270c7000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007ba127071000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007ba126e00000)
+	libopen-rte.so.40 => /lib/x86_64-linux-gnu/libopen-rte.so.40 (0x00007ba126d44000)
+	libopen-pal.so.40 => /lib/x86_64-linux-gnu/libopen-pal.so.40 (0x00007ba126c90000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007ba126ba7000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x00007ba126b46000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007ba12721c000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007ba127053000)
+	libevent_core-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_core-2.1.so.7 (0x00007ba12701e000)
+	libevent_pthreads-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_pthreads-2.1.so.7 (0x00007ba127019000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x00007ba126b13000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007ba126b06000)
+
+$ mpicc -std=c99 -O3 -march=native -fopenmp hib-letters-nvidia.c -o bin/corrigida-gcc-nativo-native
+
+	linux-vdso.so.1 (0x000074bf098dc000)
+	libmpi.so.40 => /lib/x86_64-linux-gnu/libmpi.so.40 (0x000074bf09789000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x000074bf09733000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000074bf09400000)
+	libopen-rte.so.40 => /lib/x86_64-linux-gnu/libopen-rte.so.40 (0x000074bf09677000)
+	libopen-pal.so.40 => /lib/x86_64-linux-gnu/libopen-pal.so.40 (0x000074bf0934c000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000074bf09263000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x000074bf09614000)
+	/lib64/ld-linux-x86-64.so.2 (0x000074bf098de000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x000074bf09247000)
+	libevent_core-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_core-2.1.so.7 (0x000074bf09212000)
+	libevent_pthreads-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_pthreads-2.1.so.7 (0x000074bf0920d000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x000074bf091da000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x000074bf091cd000)
+
+$ mpicc -std=c99 -O3 -march=native -ffast-math -fopenmp hib-letters-nvidia.c -o bin/corrigida-gcc-nativo-fast
+
+	linux-vdso.so.1 (0x000075aab6a94000)
+	libmpi.so.40 => /lib/x86_64-linux-gnu/libmpi.so.40 (0x000075aab6941000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x000075aab68eb000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000075aab6600000)
+	libopen-rte.so.40 => /lib/x86_64-linux-gnu/libopen-rte.so.40 (0x000075aab682f000)
+	libopen-pal.so.40 => /lib/x86_64-linux-gnu/libopen-pal.so.40 (0x000075aab654c000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000075aab6463000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x000075aab6402000)
+	/lib64/ld-linux-x86-64.so.2 (0x000075aab6a96000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x000075aab63e6000)
+	libevent_core-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_core-2.1.so.7 (0x000075aab63b1000)
+	libevent_pthreads-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_pthreads-2.1.so.7 (0x000075aab6828000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x000075aab637e000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x000075aab6819000)
+
+[gcc/nativo] 1x1
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+
+[gcc/nativo] 1x2
+PE3609004018965 rank 0 thread 0/2  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 1/2  cpu  1  pode {1}
+
+[gcc/nativo] 2x1
+PE3609004018965 rank 1 thread 0/1  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+
+[gcc/nativo] 1x4
+PE3609004018965 rank 0 thread 0/4  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 3/4  cpu  3  pode {3}
+PE3609004018965 rank 0 thread 1/4  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 2/4  cpu  2  pode {2}
+
+[gcc/nativo] 4x1
+PE3609004018965 rank 2 thread 0/1  cpu  2  pode {2}
+PE3609004018965 rank 3 thread 0/1  cpu  3  pode {3}
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+PE3609004018965 rank 1 thread 0/1  cpu  1  pode {1}
+
+[gcc/nativo] 2x2
+PE3609004018965 rank 1 thread 0/2  cpu  2  pode {2}
+PE3609004018965 rank 1 thread 1/2  cpu  3  pode {3}
+PE3609004018965 rank 0 thread 0/2  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 1/2  cpu  1  pode {1}
+
+[gcc/nativo] 1x8 SMT
+PE3609004018965 rank 0 thread 1/8  cpu  4  pode {4}
+PE3609004018965 rank 0 thread 4/8  cpu  2  pode {2}
+PE3609004018965 rank 0 thread 0/8  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 5/8  cpu  6  pode {6}
+PE3609004018965 rank 0 thread 7/8  cpu  7  pode {7}
+PE3609004018965 rank 0 thread 2/8  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 6/8  cpu  3  pode {3}
+PE3609004018965 rank 0 thread 3/8  cpu  5  pode {5}
+
+[gcc/nativo] 8x1 SMT
+PE3609004018965 rank 7 thread 0/1  cpu  7  pode {7}
+PE3609004018965 rank 1 thread 0/1  cpu  4  pode {4}
+PE3609004018965 rank 4 thread 0/1  cpu  2  pode {2}
+PE3609004018965 rank 5 thread 0/1  cpu  6  pode {6}
+PE3609004018965 rank 6 thread 0/1  cpu  3  pode {3}
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+PE3609004018965 rank 2 thread 0/1  cpu  1  pode {1}
+PE3609004018965 rank 3 thread 0/1  cpu  5  pode {5}
+
+[gcc/nativo] 2x4 SMT
+PE3609004018965 rank 0 thread 0/4  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 3/4  cpu  5  pode {5}
+PE3609004018965 rank 0 thread 2/4  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 1/4  cpu  4  pode {4}
+PE3609004018965 rank 1 thread 1/4  cpu  6  pode {6}
+PE3609004018965 rank 1 thread 2/4  cpu  3  pode {3}
+PE3609004018965 rank 1 thread 0/4  cpu  2  pode {2}
+PE3609004018965 rank 1 thread 3/4  cpu  7  pode {7}
+
+[llvm/nativo]
+/usr/bin/clang
+/opt/mpich/bin/mpicc
+/opt/mpich/bin/mpiexec
+/usr/bin/taskset
+/usr/bin/make
+/usr/bin/timeout
+Ubuntu clang version 18.1.3 (1ubuntu1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+HYDRA build details:
+    Version:                                 4.2.0
+    Release Date:                            Fri Feb  9 12:29:21 CST 2024
+    CC:                              gcc      
+    Configure options:                       '--disable-option-checking' '--prefix=/opt/mpich' '--with-device=ch4:ucx' '--with-ucx=/usr' '--with-pm=hydra' '--with-pmi=pmi2' '--disable-fortran' '--disable-cxx' '--cache-file=/dev/null' '--srcdir=.' 'CC=gcc' 'CFLAGS= -O2' 'LDFLAGS= -L/usr/lib -L/usr/lib64' 'LIBS=' 'CPPFLAGS= -I/usr/include -DNETMOD_INLINE=__netmod_inline_ucx__ -I/tmp/mpich-4.2.0/src/mpl/include -I/tmp/mpich-4.2.0/modules/json-c -D_REENTRANT -I/tmp/mpich-4.2.0/src/mpi/romio/include -I/tmp/mpich-4.2.0/src/pmi/include -I/tmp/mpich-4.2.0/modules/yaksa/src/frontend/include'
+    Process Manager:                         pmi
+    Launchers available:                     ssh rsh fork slurm ll lsf sge manual persist
+    Topology libraries available:            hwloc
+    Resource management kernels available:   user slurm ll lsf sge pbs cobalt
+    Demux engines available:                 poll select
+
+[llvm/nativo] família MPI: mpich; wrapper: clang -I/opt/mpich/include -L/opt/mpich/lib -Wl,-rpath -Wl,/opt/mpich/lib -Wl,--enable-new-dtags -lmpi
+
+$ mpicc -std=c99 -O2 -fopenmp hib-letters.c -o bin/antiga-llvm-nativo-O2
+
+	linux-vdso.so.1 (0x0000702e52be5000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x0000702e50200000)
+	libomp.so.5 => /lib/x86_64-linux-gnu/libomp.so.5 (0x0000702e500d3000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000702e4fe00000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x0000702e52b64000)
+	libucp.so.0 => /lib/x86_64-linux-gnu/libucp.so.0 (0x0000702e4fc9d000)
+	libucs.so.0 => /lib/x86_64-linux-gnu/libucs.so.0 (0x0000702e52afc000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000702e52be7000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000702e4fbb4000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x0000702e500a0000)
+	libuct.so.0 => /lib/x86_64-linux-gnu/libuct.so.0 (0x0000702e5005a000)
+	libucm.so.0 => /lib/x86_64-linux-gnu/libucm.so.0 (0x0000702e5003d000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x0000702e52aed000)
+
+$ mpicc -std=c99 -O3 -fopenmp hib-letters.c -o bin/antiga-llvm-nativo-O3
+
+	linux-vdso.so.1 (0x00007b201c05b000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x00007b2019600000)
+	libomp.so.5 => /lib/x86_64-linux-gnu/libomp.so.5 (0x00007b201bf0d000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007b2019200000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x00007b201959f000)
+	libucp.so.0 => /lib/x86_64-linux-gnu/libucp.so.0 (0x00007b201943c000)
+	libucs.so.0 => /lib/x86_64-linux-gnu/libucs.so.0 (0x00007b201919a000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007b201c05d000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007b20190b1000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x00007b201907e000)
+	libuct.so.0 => /lib/x86_64-linux-gnu/libuct.so.0 (0x00007b2019038000)
+	libucm.so.0 => /lib/x86_64-linux-gnu/libucm.so.0 (0x00007b201beee000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007b201942f000)
+
+$ mpicc -std=c99 -O3 -march=native -fopenmp hib-letters.c -o bin/antiga-llvm-nativo-native
+
+	linux-vdso.so.1 (0x0000763221a74000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x000076321f000000)
+	libomp.so.5 => /lib/x86_64-linux-gnu/libomp.so.5 (0x0000763221926000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000076321ec00000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x000076321ef9f000)
+	libucp.so.0 => /lib/x86_64-linux-gnu/libucp.so.0 (0x000076321ee3c000)
+	libucs.so.0 => /lib/x86_64-linux-gnu/libucs.so.0 (0x000076321eb9a000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000763221a76000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000076321eab1000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x00007632218f1000)
+	libuct.so.0 => /lib/x86_64-linux-gnu/libuct.so.0 (0x000076321ea6b000)
+	libucm.so.0 => /lib/x86_64-linux-gnu/libucm.so.0 (0x000076321ee1f000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007632218e2000)
+
+$ mpicc -std=c99 -O3 -march=native -ffast-math -fopenmp hib-letters.c -o bin/antiga-llvm-nativo-fast
+
+	linux-vdso.so.1 (0x00007e095a965000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x00007e0958000000)
+	libomp.so.5 => /lib/x86_64-linux-gnu/libomp.so.5 (0x00007e0957ed3000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007e0957c00000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x00007e095a8e3000)
+	libucp.so.0 => /lib/x86_64-linux-gnu/libucp.so.0 (0x00007e0957a9d000)
+	libucs.so.0 => /lib/x86_64-linux-gnu/libucs.so.0 (0x00007e0957e6b000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007e095a967000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007e09579b4000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x00007e0957e38000)
+	libuct.so.0 => /lib/x86_64-linux-gnu/libuct.so.0 (0x00007e095796e000)
+	libucm.so.0 => /lib/x86_64-linux-gnu/libucm.so.0 (0x00007e0957e1b000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007e0957961000)
+
+$ mpicc -std=c99 -O2 -fopenmp hib-letters-nvidia.c -o bin/corrigida-llvm-nativo-O2
+
+	linux-vdso.so.1 (0x0000798751bfd000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x000079874f200000)
+	libomp.so.5 => /lib/x86_64-linux-gnu/libomp.so.5 (0x000079874f0d3000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000079874ee00000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x0000798751b7c000)
+	libucp.so.0 => /lib/x86_64-linux-gnu/libucp.so.0 (0x000079874ec9d000)
+	libucs.so.0 => /lib/x86_64-linux-gnu/libucs.so.0 (0x0000798751b14000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000798751bff000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000079874ebb4000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x000079874f0a0000)
+	libuct.so.0 => /lib/x86_64-linux-gnu/libuct.so.0 (0x000079874f05a000)
+	libucm.so.0 => /lib/x86_64-linux-gnu/libucm.so.0 (0x0000798751af7000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x0000798751ae8000)
+
+$ mpicc -std=c99 -O3 -fopenmp hib-letters-nvidia.c -o bin/corrigida-llvm-nativo-O3
+
+	linux-vdso.so.1 (0x00007dbcec596000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x00007dbce9c00000)
+	libomp.so.5 => /lib/x86_64-linux-gnu/libomp.so.5 (0x00007dbce9ad3000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007dbce9800000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x00007dbcec514000)
+	libucp.so.0 => /lib/x86_64-linux-gnu/libucp.so.0 (0x00007dbce969d000)
+	libucs.so.0 => /lib/x86_64-linux-gnu/libucs.so.0 (0x00007dbce9a6d000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007dbcec598000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007dbce95b4000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x00007dbce9a3a000)
+	libuct.so.0 => /lib/x86_64-linux-gnu/libuct.so.0 (0x00007dbce956e000)
+	libucm.so.0 => /lib/x86_64-linux-gnu/libucm.so.0 (0x00007dbcec4f5000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007dbcec4e6000)
+
+$ mpicc -std=c99 -O3 -march=native -fopenmp hib-letters-nvidia.c -o bin/corrigida-llvm-nativo-native
+
+	linux-vdso.so.1 (0x000077ccf1e82000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x000077ccef400000)
+	libomp.so.5 => /lib/x86_64-linux-gnu/libomp.so.5 (0x000077ccf1d34000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000077ccef000000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x000077ccef39f000)
+	libucp.so.0 => /lib/x86_64-linux-gnu/libucp.so.0 (0x000077ccef23c000)
+	libucs.so.0 => /lib/x86_64-linux-gnu/libucs.so.0 (0x000077cceef9a000)
+	/lib64/ld-linux-x86-64.so.2 (0x000077ccf1e84000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000077cceeeb1000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x000077ccf1cff000)
+	libuct.so.0 => /lib/x86_64-linux-gnu/libuct.so.0 (0x000077cceee6b000)
+	libucm.so.0 => /lib/x86_64-linux-gnu/libucm.so.0 (0x000077ccf1ce2000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x000077ccef22d000)
+
+$ mpicc -std=c99 -O3 -march=native -ffast-math -fopenmp hib-letters-nvidia.c -o bin/corrigida-llvm-nativo-fast
+
+	linux-vdso.so.1 (0x000075ad8dd32000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x000075ad8b400000)
+	libomp.so.5 => /lib/x86_64-linux-gnu/libomp.so.5 (0x000075ad8b2d3000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000075ad8b000000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x000075ad8b272000)
+	libucp.so.0 => /lib/x86_64-linux-gnu/libucp.so.0 (0x000075ad8ae9d000)
+	libucs.so.0 => /lib/x86_64-linux-gnu/libucs.so.0 (0x000075ad8ae37000)
+	/lib64/ld-linux-x86-64.so.2 (0x000075ad8dd34000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000075ad8ad4e000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x000075ad8b23f000)
+	libuct.so.0 => /lib/x86_64-linux-gnu/libuct.so.0 (0x000075ad8ad08000)
+	libucm.so.0 => /lib/x86_64-linux-gnu/libucm.so.0 (0x000075ad8dcf2000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x000075ad8dce3000)
+
+[llvm/nativo] 1x1
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+
+[llvm/nativo] 1x2
+PE3609004018965 rank 0 thread 0/2  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 1/2  cpu  1  pode {1}
+
+[llvm/nativo] 2x1
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+PE3609004018965 rank 1 thread 0/1  cpu  1  pode {1}
+
+[llvm/nativo] 1x4
+PE3609004018965 rank 0 thread 0/4  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 1/4  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 2/4  cpu  2  pode {2}
+PE3609004018965 rank 0 thread 3/4  cpu  3  pode {3}
+
+[llvm/nativo] 4x1
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+PE3609004018965 rank 1 thread 0/1  cpu  1  pode {1}
+PE3609004018965 rank 2 thread 0/1  cpu  2  pode {2}
+PE3609004018965 rank 3 thread 0/1  cpu  3  pode {3}
+
+[llvm/nativo] 2x2
+PE3609004018965 rank 0 thread 0/2  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 1/2  cpu  1  pode {1}
+PE3609004018965 rank 1 thread 0/2  cpu  2  pode {2}
+PE3609004018965 rank 1 thread 1/2  cpu  3  pode {3}
+
+[llvm/nativo] 1x8 SMT
+PE3609004018965 rank 0 thread 0/8  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 3/8  cpu  5  pode {5}
+PE3609004018965 rank 0 thread 2/8  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 7/8  cpu  7  pode {7}
+PE3609004018965 rank 0 thread 6/8  cpu  3  pode {3}
+PE3609004018965 rank 0 thread 4/8  cpu  2  pode {2}
+PE3609004018965 rank 0 thread 5/8  cpu  6  pode {6}
+PE3609004018965 rank 0 thread 1/8  cpu  4  pode {4}
+
+[llvm/nativo] 8x1 SMT
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+PE3609004018965 rank 1 thread 0/1  cpu  4  pode {4}
+PE3609004018965 rank 2 thread 0/1  cpu  1  pode {1}
+PE3609004018965 rank 3 thread 0/1  cpu  5  pode {5}
+PE3609004018965 rank 4 thread 0/1  cpu  2  pode {2}
+PE3609004018965 rank 5 thread 0/1  cpu  6  pode {6}
+PE3609004018965 rank 6 thread 0/1  cpu  3  pode {3}
+PE3609004018965 rank 7 thread 0/1  cpu  7  pode {7}
+
+[llvm/nativo] 2x4 SMT
+PE3609004018965 rank 0 thread 0/4  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 3/4  cpu  5  pode {5}
+PE3609004018965 rank 0 thread 2/4  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 1/4  cpu  4  pode {4}
+PE3609004018965 rank 1 thread 0/4  cpu  2  pode {2}
+PE3609004018965 rank 1 thread 3/4  cpu  7  pode {7}
+PE3609004018965 rank 1 thread 1/4  cpu  6  pode {6}
+PE3609004018965 rank 1 thread 2/4  cpu  3  pode {3}
+
+[intel/nativo]
+/opt/intel/oneapi/compiler/2026.2/bin/icx
+/opt/intel/oneapi/mpi/2021.19/bin/mpiicx
+/opt/intel/oneapi/mpi/2021.19/bin/mpiexec
+/usr/bin/taskset
+/usr/bin/make
+/usr/bin/timeout
+Intel(R) oneAPI DPC++/C++ Compiler 2026.2.1 (2026.2.1.20261118)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/intel/oneapi/compiler/2026.2/bin/compiler
+Configuration file: /opt/intel/oneapi/compiler/2026.2/bin/compiler/../icx.cfg
+Intel(R) MPI Library for Linux* OS, Version 2021.19.2 Build 20261103 (id: 559a350)
+Copyright 2003-2026, Intel Corporation.
+
+[intel/nativo] família MPI: intel; wrapper: icx -I"/opt/intel/oneapi/mpi/2021.19/include" -L"/opt/intel/oneapi/mpi/2021.19/lib" -L"/opt/intel/oneapi/mpi/2021.19/lib" -Xlinker --enable-new-dtags -Xlinker -rpath -Xlinker "/opt/intel/oneapi/mpi/2021.19/lib" -Xlinker -rpath -Xlinker "/opt/intel/oneapi/mpi/2021.19/lib" -lmpifort -lmpi -ldl -lrt -lpthread
+
+$ mpiicx -std=c99 -O2 -fp-model=precise -qopenmp hib-letters.c -o bin/antiga-intel-nativo-O2
+
+	linux-vdso.so.1 (0x000078d21a2e9000)
+	libmpifort.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpifort.so.12 (0x000078d219e00000)
+	libmpi.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpi.so.12 (0x000078d20f600000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000078d219d17000)
+	libiomp5.so => /opt/intel/oneapi/compiler/2026.2/lib/libiomp5.so (0x000078d20f000000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000078d20ec00000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000078d21a2c7000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x000078d21a2c2000)
+	/lib64/ld-linux-x86-64.so.2 (0x000078d21a2eb000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000078d21a2bd000)
+
+$ mpiicx -std=c99 -O3 -fp-model=precise -qopenmp hib-letters.c -o bin/antiga-intel-nativo-O3
+
+	linux-vdso.so.1 (0x00007836b1384000)
+	libmpifort.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpifort.so.12 (0x00007836b0e00000)
+	libmpi.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpi.so.12 (0x00007836a6600000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007836b1280000)
+	libiomp5.so => /opt/intel/oneapi/compiler/2026.2/lib/libiomp5.so (0x00007836a6000000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007836a5c00000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007836b1279000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007836b1274000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007836b1386000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007836b126f000)
+
+$ mpiicx -std=c99 -O3 -xHost -fp-model=precise -qopenmp hib-letters.c -o bin/antiga-intel-nativo-native
+
+	linux-vdso.so.1 (0x000076e188f18000)
+	libmpifort.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpifort.so.12 (0x000076e188a00000)
+	libmpi.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpi.so.12 (0x000076e17e200000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000076e188e14000)
+	libiomp5.so => /opt/intel/oneapi/compiler/2026.2/lib/libiomp5.so (0x000076e17dc00000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000076e17d800000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000076e188e0d000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x000076e188e08000)
+	/lib64/ld-linux-x86-64.so.2 (0x000076e188f1a000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000076e188e03000)
+
+$ mpiicx -std=c99 -O3 -xHost -fp-model=fast -qopenmp hib-letters.c -o bin/antiga-intel-nativo-fast
+
+	linux-vdso.so.1 (0x000070c408778000)
+	libmpifort.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpifort.so.12 (0x000070c408200000)
+	libmpi.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpi.so.12 (0x000070c3fda00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000070c408674000)
+	libiomp5.so => /opt/intel/oneapi/compiler/2026.2/lib/libiomp5.so (0x000070c3fd400000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000070c3fd000000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000070c40866d000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x000070c408668000)
+	/lib64/ld-linux-x86-64.so.2 (0x000070c40877a000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000070c408663000)
+
+$ mpiicx -std=c99 -O2 -fp-model=precise -qopenmp hib-letters-nvidia.c -o bin/corrigida-intel-nativo-O2
+
+	linux-vdso.so.1 (0x0000708bfb3d2000)
+	libmpifort.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpifort.so.12 (0x0000708bfae00000)
+	libmpi.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpi.so.12 (0x0000708bf0600000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000708bfb2ce000)
+	libiomp5.so => /opt/intel/oneapi/compiler/2026.2/lib/libiomp5.so (0x0000708bf0000000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000708befc00000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x0000708bfb2c7000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x0000708bfb2c2000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000708bfb3d4000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x0000708bfb2bd000)
+
+$ mpiicx -std=c99 -O3 -fp-model=precise -qopenmp hib-letters-nvidia.c -o bin/corrigida-intel-nativo-O3
+
+	linux-vdso.so.1 (0x0000773402dab000)
+	libmpifort.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpifort.so.12 (0x0000773402800000)
+	libmpi.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpi.so.12 (0x00007733f8000000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000773402ca7000)
+	libiomp5.so => /opt/intel/oneapi/compiler/2026.2/lib/libiomp5.so (0x00007733f7a00000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007733f7600000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x0000773402ca0000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x0000773402c9b000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000773402dad000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x0000773402c96000)
+
+$ mpiicx -std=c99 -O3 -xHost -fp-model=precise -qopenmp hib-letters-nvidia.c -o bin/corrigida-intel-nativo-native
+
+	linux-vdso.so.1 (0x000076702e224000)
+	libmpifort.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpifort.so.12 (0x000076702de00000)
+	libmpi.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpi.so.12 (0x0000767023600000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000076702dd17000)
+	libiomp5.so => /opt/intel/oneapi/compiler/2026.2/lib/libiomp5.so (0x0000767023000000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000767022c00000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000076702e202000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x000076702e1fd000)
+	/lib64/ld-linux-x86-64.so.2 (0x000076702e226000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000076702e1f8000)
+
+$ mpiicx -std=c99 -O3 -xHost -fp-model=fast -qopenmp hib-letters-nvidia.c -o bin/corrigida-intel-nativo-fast
+
+	linux-vdso.so.1 (0x000074e016987000)
+	libmpifort.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpifort.so.12 (0x000074e016400000)
+	libmpi.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpi.so.12 (0x000074e00bc00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000074e016883000)
+	libiomp5.so => /opt/intel/oneapi/compiler/2026.2/lib/libiomp5.so (0x000074e00b600000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000074e00b200000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000074e01687c000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x000074e016877000)
+	/lib64/ld-linux-x86-64.so.2 (0x000074e016989000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000074e016872000)
+
+[intel/nativo] 1x1
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+
+[intel/nativo] 1x2
+PE3609004018965 rank 0 thread 0/2  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 1/2  cpu  1  pode {1}
+
+[intel/nativo] 2x1
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+PE3609004018965 rank 1 thread 0/1  cpu  1  pode {1}
+
+[intel/nativo] 1x4
+PE3609004018965 rank 0 thread 0/4  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 1/4  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 2/4  cpu  2  pode {2}
+PE3609004018965 rank 0 thread 3/4  cpu  3  pode {3}
+
+[intel/nativo] 4x1
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+PE3609004018965 rank 2 thread 0/1  cpu  2  pode {2}
+PE3609004018965 rank 3 thread 0/1  cpu  3  pode {3}
+PE3609004018965 rank 1 thread 0/1  cpu  1  pode {1}
+
+[intel/nativo] 2x2
+PE3609004018965 rank 1 thread 0/2  cpu  2  pode {2}
+PE3609004018965 rank 0 thread 0/2  cpu  0  pode {0}
+PE3609004018965 rank 1 thread 1/2  cpu  3  pode {3}
+PE3609004018965 rank 0 thread 1/2  cpu  1  pode {1}
+
+[intel/nativo] 1x8 SMT
+PE3609004018965 rank 0 thread 0/8  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 5/8  cpu  6  pode {6}
+PE3609004018965 rank 0 thread 4/8  cpu  2  pode {2}
+PE3609004018965 rank 0 thread 3/8  cpu  5  pode {5}
+PE3609004018965 rank 0 thread 7/8  cpu  7  pode {7}
+PE3609004018965 rank 0 thread 6/8  cpu  3  pode {3}
+PE3609004018965 rank 0 thread 2/8  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 1/8  cpu  4  pode {4}
+
+[intel/nativo] 8x1 SMT
+PE3609004018965 rank 3 thread 0/1  cpu  5  pode {5}
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+PE3609004018965 rank 1 thread 0/1  cpu  4  pode {4}
+PE3609004018965 rank 6 thread 0/1  cpu  3  pode {3}
+PE3609004018965 rank 7 thread 0/1  cpu  7  pode {7}
+PE3609004018965 rank 2 thread 0/1  cpu  1  pode {1}
+PE3609004018965 rank 4 thread 0/1  cpu  2  pode {2}
+PE3609004018965 rank 5 thread 0/1  cpu  6  pode {6}
+
+[intel/nativo] 2x4 SMT
+PE3609004018965 rank 0 thread 0/4  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 2/4  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 3/4  cpu  5  pode {5}
+PE3609004018965 rank 0 thread 1/4  cpu  4  pode {4}
+PE3609004018965 rank 1 thread 0/4  cpu  2  pode {2}
+PE3609004018965 rank 1 thread 2/4  cpu  3  pode {3}
+PE3609004018965 rank 1 thread 3/4  cpu  7  pode {7}
+PE3609004018965 rank 1 thread 1/4  cpu  6  pode {6}
+
+[nvidia/nativo]
+/opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/bin/nvc
+/opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/mpi/bin/mpicc
+/opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/mpi/bin/mpirun
+/usr/bin/taskset
+/usr/bin/make
+/usr/bin/timeout
+
+nvc 26.11-0 64-bit target on x86-64 Linux -tp tigerlake 
+NVIDIA Compilers and Tools
+Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+mpirun (Open MPI) 5.0.10rc2
+
+Report bugs to https://www.open-mpi.org/community/help/
+
+[nvidia/nativo] família MPI: openmpi; wrapper: nvc -I/opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/include -I/opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/include/openmpi -pthread -L/opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib -Wl,-rpath -Wl,/opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib -Wl,--enable-new-dtags -lmpi
+
+$ mpicc -c99 -O2 -mp hib-letters.c -o bin/antiga-nvidia-nativo-O2
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+
+	linux-vdso.so.1 (0x00007aacde6a4000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x00007aacde000000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvomp.so (0x00007aacdce00000)
+	libnvhpcatm.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvhpcatm.so (0x00007aacdca00000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvcpumath.so (0x00007aacdc400000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvc.so (0x00007aacdc000000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007aacdbc00000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007aacde659000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007aacde570000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x00007aacdb800000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x00007aacddeed000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x00007aacddeac000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x00007aacde54f000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x00007aacdcc65000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007aacdde90000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007aacde548000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007aacde543000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x00007aacdb200000)
+	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x00007aacde53e000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x00007aacdae00000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x00007aacdaa00000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x00007aacda600000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007aacdde89000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007aacde6a6000)
+
+$ mpicc -c99 -O3 -mp hib-letters.c -o bin/antiga-nvidia-nativo-O3
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+
+	linux-vdso.so.1 (0x0000730dfa0b7000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x0000730df9a00000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvomp.so (0x0000730df8800000)
+	libnvhpcatm.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvhpcatm.so (0x0000730df8400000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvcpumath.so (0x0000730df7e00000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvc.so (0x0000730df7a00000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000730df7600000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000730dfa06c000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000730df9f83000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x0000730df7200000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x0000730df98ed000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x0000730df9f40000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x0000730df98ce000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x0000730df8665000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x0000730df98b2000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x0000730df98ad000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x0000730df98a8000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x0000730df6c00000)
+	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x0000730df98a3000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x0000730df6800000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x0000730df6400000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x0000730df6000000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x0000730df989c000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000730dfa0b9000)
+
+$ mpicc -c99 -O3 -tp=native -mp hib-letters.c -o bin/antiga-nvidia-nativo-native
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+
+	linux-vdso.so.1 (0x00007927bc1e8000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x00007927bbc00000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvomp.so (0x00007927baa00000)
+	libnvhpcatm.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvhpcatm.so (0x00007927ba600000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvcpumath.so (0x00007927ba000000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvc.so (0x00007927b9c00000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007927b9800000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007927bc19d000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007927bbb17000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x00007927b9400000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x00007927bba04000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x00007927bc15a000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x00007927ba9e1000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x00007927ba846000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007927bc13e000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007927ba841000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007927ba83c000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x00007927b8e00000)
+	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x00007927ba837000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x00007927b8a00000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x00007927b8600000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x00007927b8200000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007927ba830000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007927bc1ea000)
+
+$ mpicc -c99 -fast -tp=native -mp hib-letters.c -o bin/antiga-nvidia-nativo-fast
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+
+	linux-vdso.so.1 (0x000070ffb28a7000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x000070ffb2200000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvomp.so (0x000070ffb1000000)
+	libnvhpcatm.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvhpcatm.so (0x000070ffb0c00000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvcpumath.so (0x000070ffb0600000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvc.so (0x000070ffb0200000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000070ffafe00000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000070ffb285c000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000070ffb2773000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x000070ffafa00000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x000070ffb20ed000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x000070ffb20ac000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x000070ffb2752000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x000070ffb0e65000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x000070ffb2090000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000070ffb274b000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000070ffb2746000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x000070ffaf400000)
+	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x000070ffb2741000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x000070ffaf000000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x000070ffaec00000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x000070ffae800000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x000070ffb208b000)
+	/lib64/ld-linux-x86-64.so.2 (0x000070ffb28a9000)
+
+$ mpicc -c99 -O2 -mp hib-letters-nvidia.c -o bin/corrigida-nvidia-nativo-O2
+"hib-letters-nvidia.c", line 175: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+
+	linux-vdso.so.1 (0x000077817bdf9000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x000077817b800000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvomp.so (0x000077817a600000)
+	libnvhpcatm.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvhpcatm.so (0x000077817a200000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvcpumath.so (0x0000778179c00000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvc.so (0x0000778179800000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000778179400000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000077817bdae000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000077817b717000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x0000778179000000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x000077817b604000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x000077817bd6b000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x000077817bd4c000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x000077817a465000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x000077817a449000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000077817bd45000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000077817bd40000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x0000778178a00000)
+	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x000077817a444000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x0000778178600000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x0000778178200000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x0000778177e00000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x000077817a43f000)
+	/lib64/ld-linux-x86-64.so.2 (0x000077817bdfb000)
+
+$ mpicc -c99 -O3 -mp hib-letters-nvidia.c -o bin/corrigida-nvidia-nativo-O3
+"hib-letters-nvidia.c", line 175: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+
+	linux-vdso.so.1 (0x0000781f7e1ec000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x0000781f7dc00000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvomp.so (0x0000781f7ca00000)
+	libnvhpcatm.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvhpcatm.so (0x0000781f7c600000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvcpumath.so (0x0000781f7c000000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvc.so (0x0000781f7bc00000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000781f7b800000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000781f7e1a1000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000781f7db17000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x0000781f7b400000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x0000781f7da04000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x0000781f7e15e000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x0000781f7e13f000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x0000781f7c865000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x0000781f7c849000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x0000781f7c844000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x0000781f7c83f000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x0000781f7ae00000)
+	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x0000781f7c83a000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x0000781f7aa00000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x0000781f7a600000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x0000781f7a200000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x0000781f7c833000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000781f7e1ee000)
+
+$ mpicc -c99 -O3 -tp=native -mp hib-letters-nvidia.c -o bin/corrigida-nvidia-nativo-native
+"hib-letters-nvidia.c", line 175: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+
+	linux-vdso.so.1 (0x00007e4dae8c9000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x00007e4dae200000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvomp.so (0x00007e4dad000000)
+	libnvhpcatm.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvhpcatm.so (0x00007e4dacc00000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvcpumath.so (0x00007e4dac600000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvc.so (0x00007e4dac200000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007e4dabe00000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007e4dae87e000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007e4dae795000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x00007e4daba00000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x00007e4dae0ed000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x00007e4dae752000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x00007e4dae0ce000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x00007e4dace65000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007e4dae0b2000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007e4dae74b000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007e4dae746000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x00007e4dab400000)
+	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x00007e4dae741000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x00007e4dab000000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x00007e4daac00000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x00007e4daa800000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007e4dae0ad000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007e4dae8cb000)
+
+$ mpicc -c99 -fast -tp=native -mp hib-letters-nvidia.c -o bin/corrigida-nvidia-nativo-fast
+"hib-letters-nvidia.c", line 175: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+
+	linux-vdso.so.1 (0x00007defd7a55000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x00007defd7400000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvomp.so (0x00007defd6200000)
+	libnvhpcatm.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvhpcatm.so (0x00007defd5e00000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvcpumath.so (0x00007defd5800000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvc.so (0x00007defd5400000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007defd5000000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007defd7a0a000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007defd7317000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x00007defd4c00000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x00007defd7204000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x00007defd79c7000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x00007defd79a8000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x00007defd6065000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007defd798c000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007defd7985000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007defd7980000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x00007defd4600000)
+	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x00007defd797b000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x00007defd4200000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x00007defd3e00000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x00007defd3a00000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007defd7974000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007defd7a57000)
+
+[nvidia/nativo] 1x1
+[1798507403.304847] [PE3609004018965:33193:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507403.304847] [PE3609004018965:33193:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+
+[nvidia/nativo] 1x2
+[1798507404.148653] [PE3609004018965:33238:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507404.148653] [PE3609004018965:33238:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+PE3609004018965 rank 0 thread 0/2  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 1/2  cpu  1  pode {1}
+
+[nvidia/nativo] 2x1
+[1798507404.992246] [PE3609004018965:33284:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507404.992246] [PE3609004018965:33284:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507404.992261] [PE3609004018965:33285:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507404.992261] [PE3609004018965:33285:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+PE3609004018965 rank 1 thread 0/1  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+
+[nvidia/nativo] 1x4
+[1798507405.863851] [PE3609004018965:33354:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507405.863851] [PE3609004018965:33354:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+PE3609004018965 rank 0 thread 0/4  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 2/4  cpu  2  pode {2}
+PE3609004018965 rank 0 thread 3/4  cpu  3  pode {3}
+PE3609004018965 rank 0 thread 1/4  cpu  1  pode {1}
+
+[nvidia/nativo] 4x1
+[1798507406.728507] [PE3609004018965:33404:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507406.728507] [PE3609004018965:33404:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507406.728598] [PE3609004018965:33402:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507406.728598] [PE3609004018965:33402:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507406.728711] [PE3609004018965:33405:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507406.728711] [PE3609004018965:33405:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507406.728766] [PE3609004018965:33403:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507406.728766] [PE3609004018965:33403:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+PE3609004018965 rank 1 thread 0/1  cpu  1  pode {1}
+PE3609004018965 rank 2 thread 0/1  cpu  2  pode {2}
+PE3609004018965 rank 3 thread 0/1  cpu  3  pode {3}
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+
+[nvidia/nativo] 2x2
+[1798507407.604931] [PE3609004018965:33504:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507407.604931] [PE3609004018965:33504:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507407.605039] [PE3609004018965:33505:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507407.605039] [PE3609004018965:33505:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+PE3609004018965 rank 1 thread 0/2  cpu  2  pode {2}
+PE3609004018965 rank 1 thread 1/2  cpu  3  pode {3}
+PE3609004018965 rank 0 thread 0/2  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 1/2  cpu  1  pode {1}
+
+[nvidia/nativo] 1x8 SMT
+[1798507408.478615] [PE3609004018965:33570:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507408.478615] [PE3609004018965:33570:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+PE3609004018965 rank 0 thread 1/8  cpu  4  pode {4}
+PE3609004018965 rank 0 thread 0/8  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 6/8  cpu  3  pode {3}
+PE3609004018965 rank 0 thread 7/8  cpu  7  pode {7}
+PE3609004018965 rank 0 thread 3/8  cpu  5  pode {5}
+PE3609004018965 rank 0 thread 2/8  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 5/8  cpu  6  pode {6}
+PE3609004018965 rank 0 thread 4/8  cpu  2  pode {2}
+
+[nvidia/nativo] 8x1 SMT
+[1798507409.379987] [PE3609004018965:33626:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507409.379987] [PE3609004018965:33626:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507409.381089] [PE3609004018965:33628:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507409.381089] [PE3609004018965:33628:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507409.381251] [PE3609004018965:33629:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507409.381251] [PE3609004018965:33629:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507409.382965] [PE3609004018965:33627:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507409.382965] [PE3609004018965:33627:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507409.383646] [PE3609004018965:33631:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507409.383646] [PE3609004018965:33631:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507409.383673] [PE3609004018965:33625:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507409.383673] [PE3609004018965:33625:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507409.383887] [PE3609004018965:33630:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507409.383887] [PE3609004018965:33630:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507409.383913] [PE3609004018965:33624:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507409.383913] [PE3609004018965:33624:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+PE3609004018965 rank 2 thread 0/1  cpu  1  pode {1}
+PE3609004018965 rank 5 thread 0/1  cpu  6  pode {6}
+PE3609004018965 rank 4 thread 0/1  cpu  2  pode {2}
+PE3609004018965 rank 1 thread 0/1  cpu  4  pode {4}
+PE3609004018965 rank 6 thread 0/1  cpu  3  pode {3}
+PE3609004018965 rank 7 thread 0/1  cpu  7  pode {7}
+PE3609004018965 rank 3 thread 0/1  cpu  5  pode {5}
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+
+[nvidia/nativo] 2x4 SMT
+[1798507410.389428] [PE3609004018965:33803:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507410.389428] [PE3609004018965:33803:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507410.389445] [PE3609004018965:33804:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507410.389445] [PE3609004018965:33804:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+PE3609004018965 rank 1 thread 0/4  cpu  2  pode {2}
+PE3609004018965 rank 1 thread 1/4  cpu  6  pode {6}
+PE3609004018965 rank 1 thread 2/4  cpu  3  pode {3}
+PE3609004018965 rank 1 thread 3/4  cpu  7  pode {7}
+PE3609004018965 rank 0 thread 1/4  cpu  4  pode {4}
+PE3609004018965 rank 0 thread 0/4  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 2/4  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 3/4  cpu  5  pode {5}
+
+[gcc/container]
+/usr/bin/gcc
+/usr/bin/mpicc
+/usr/bin/mpirun
+/usr/bin/taskset
+/usr/bin/make
+/usr/bin/timeout
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+mpirun (Open MPI) 4.1.6
+
+Report bugs to http://www.open-mpi.org/community/help/
+
+[gcc/container] família MPI: openmpi; wrapper: gcc -I/usr/lib/x86_64-linux-gnu/openmpi/include -I/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -L/usr/lib/x86_64-linux-gnu/openmpi/lib -lmpi
+
+$ mpicc -std=c99 -O2 -fopenmp hib-letters.c -o bin/antiga-gcc-container-O2
+
+	linux-vdso.so.1 (0x000074f2b5aac000)
+	libmpi.so.40 => /lib/x86_64-linux-gnu/libmpi.so.40 (0x000074f2b5968000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x000074f2b5912000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000074f2b5700000)
+	libopen-rte.so.40 => /lib/x86_64-linux-gnu/libopen-rte.so.40 (0x000074f2b5644000)
+	libopen-pal.so.40 => /lib/x86_64-linux-gnu/libopen-pal.so.40 (0x000074f2b5590000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000074f2b54a5000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x000074f2b5444000)
+	/lib64/ld-linux-x86-64.so.2 (0x000074f2b5aae000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x000074f2b5428000)
+	libevent_core-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_core-2.1.so.7 (0x000074f2b53f3000)
+	libevent_pthreads-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_pthreads-2.1.so.7 (0x000074f2b53ee000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x000074f2b53b9000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x000074f2b53ac000)
+
+$ mpicc -std=c99 -O3 -fopenmp hib-letters.c -o bin/antiga-gcc-container-O3
+
+	linux-vdso.so.1 (0x00007695687a1000)
+	libmpi.so.40 => /lib/x86_64-linux-gnu/libmpi.so.40 (0x000076956865d000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x0000769568607000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007695683f5000)
+	libopen-rte.so.40 => /lib/x86_64-linux-gnu/libopen-rte.so.40 (0x0000769568339000)
+	libopen-pal.so.40 => /lib/x86_64-linux-gnu/libopen-pal.so.40 (0x0000769568285000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000076956819a000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x0000769568139000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007695687a3000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x000076956811d000)
+	libevent_core-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_core-2.1.so.7 (0x00007695680e8000)
+	libevent_pthreads-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_pthreads-2.1.so.7 (0x00007695680e3000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x00007695680ae000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007695680a1000)
+
+$ mpicc -std=c99 -O3 -march=native -fopenmp hib-letters.c -o bin/antiga-gcc-container-native
+
+	linux-vdso.so.1 (0x00007d079ab4a000)
+	libmpi.so.40 => /lib/x86_64-linux-gnu/libmpi.so.40 (0x00007d079aa06000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007d079a9b0000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007d079a79e000)
+	libopen-rte.so.40 => /lib/x86_64-linux-gnu/libopen-rte.so.40 (0x00007d079a6e2000)
+	libopen-pal.so.40 => /lib/x86_64-linux-gnu/libopen-pal.so.40 (0x00007d079a62e000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007d079a543000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x00007d079a4e2000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007d079ab4c000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007d079a4c6000)
+	libevent_core-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_core-2.1.so.7 (0x00007d079a491000)
+	libevent_pthreads-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_pthreads-2.1.so.7 (0x00007d079a48c000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x00007d079a457000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007d079a44a000)
+
+$ mpicc -std=c99 -O3 -march=native -ffast-math -fopenmp hib-letters.c -o bin/antiga-gcc-container-fast
+
+	linux-vdso.so.1 (0x0000776de25c7000)
+	libmpi.so.40 => /lib/x86_64-linux-gnu/libmpi.so.40 (0x0000776de2483000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x0000776de242d000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000776de221b000)
+	libopen-rte.so.40 => /lib/x86_64-linux-gnu/libopen-rte.so.40 (0x0000776de215f000)
+	libopen-pal.so.40 => /lib/x86_64-linux-gnu/libopen-pal.so.40 (0x0000776de20ab000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000776de1fc0000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x0000776de1f5f000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000776de25c9000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x0000776de1f43000)
+	libevent_core-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_core-2.1.so.7 (0x0000776de1f0e000)
+	libevent_pthreads-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_pthreads-2.1.so.7 (0x0000776de1f09000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x0000776de1ed4000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x0000776de1ec7000)
+
+$ mpicc -std=c99 -O2 -fopenmp hib-letters-nvidia.c -o bin/corrigida-gcc-container-O2
+
+	linux-vdso.so.1 (0x00007bed6957b000)
+	libmpi.so.40 => /lib/x86_64-linux-gnu/libmpi.so.40 (0x00007bed69437000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007bed693e1000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007bed691cf000)
+	libopen-rte.so.40 => /lib/x86_64-linux-gnu/libopen-rte.so.40 (0x00007bed69113000)
+	libopen-pal.so.40 => /lib/x86_64-linux-gnu/libopen-pal.so.40 (0x00007bed6905f000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007bed68f74000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x00007bed68f13000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007bed6957d000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007bed68ef7000)
+	libevent_core-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_core-2.1.so.7 (0x00007bed68ec2000)
+	libevent_pthreads-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_pthreads-2.1.so.7 (0x00007bed68ebd000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x00007bed68e88000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007bed68e7b000)
+
+$ mpicc -std=c99 -O3 -fopenmp hib-letters-nvidia.c -o bin/corrigida-gcc-container-O3
+
+	linux-vdso.so.1 (0x000070ac9e87f000)
+	libmpi.so.40 => /lib/x86_64-linux-gnu/libmpi.so.40 (0x000070ac9e73b000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x000070ac9e6e5000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000070ac9e4d3000)
+	libopen-rte.so.40 => /lib/x86_64-linux-gnu/libopen-rte.so.40 (0x000070ac9e417000)
+	libopen-pal.so.40 => /lib/x86_64-linux-gnu/libopen-pal.so.40 (0x000070ac9e363000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000070ac9e278000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x000070ac9e217000)
+	/lib64/ld-linux-x86-64.so.2 (0x000070ac9e881000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x000070ac9e1fb000)
+	libevent_core-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_core-2.1.so.7 (0x000070ac9e1c6000)
+	libevent_pthreads-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_pthreads-2.1.so.7 (0x000070ac9e1c1000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x000070ac9e18c000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x000070ac9e17f000)
+
+$ mpicc -std=c99 -O3 -march=native -fopenmp hib-letters-nvidia.c -o bin/corrigida-gcc-container-native
+
+	linux-vdso.so.1 (0x0000752e333cc000)
+	libmpi.so.40 => /lib/x86_64-linux-gnu/libmpi.so.40 (0x0000752e33288000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x0000752e33232000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000752e33020000)
+	libopen-rte.so.40 => /lib/x86_64-linux-gnu/libopen-rte.so.40 (0x0000752e32f64000)
+	libopen-pal.so.40 => /lib/x86_64-linux-gnu/libopen-pal.so.40 (0x0000752e32eb0000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000752e32dc5000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x0000752e32d64000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000752e333ce000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x0000752e32d48000)
+	libevent_core-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_core-2.1.so.7 (0x0000752e32d13000)
+	libevent_pthreads-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_pthreads-2.1.so.7 (0x0000752e32d0e000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x0000752e32cd9000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x0000752e32ccc000)
+
+$ mpicc -std=c99 -O3 -march=native -ffast-math -fopenmp hib-letters-nvidia.c -o bin/corrigida-gcc-container-fast
+
+	linux-vdso.so.1 (0x000071e48a977000)
+	libmpi.so.40 => /lib/x86_64-linux-gnu/libmpi.so.40 (0x000071e48a833000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x000071e48a7dd000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000071e48a5cb000)
+	libopen-rte.so.40 => /lib/x86_64-linux-gnu/libopen-rte.so.40 (0x000071e48a50f000)
+	libopen-pal.so.40 => /lib/x86_64-linux-gnu/libopen-pal.so.40 (0x000071e48a45b000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000071e48a370000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x000071e48a30f000)
+	/lib64/ld-linux-x86-64.so.2 (0x000071e48a979000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x000071e48a2f3000)
+	libevent_core-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_core-2.1.so.7 (0x000071e48a2be000)
+	libevent_pthreads-2.1.so.7 => /lib/x86_64-linux-gnu/libevent_pthreads-2.1.so.7 (0x000071e48a2b9000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x000071e48a284000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x000071e48a277000)
+
+[gcc/container] 1x1
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+[gcc/container] 1x2
+PE3609004018965 rank 0 thread 0/2  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 1/2  cpu  1  pode {1}
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+[gcc/container] 2x1
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+PE3609004018965 rank 1 thread 0/1  cpu  1  pode {1}
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+[gcc/container] 1x4
+PE3609004018965 rank 0 thread 3/4  cpu  3  pode {3}
+PE3609004018965 rank 0 thread 2/4  cpu  2  pode {2}
+PE3609004018965 rank 0 thread 1/4  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 0/4  cpu  0  pode {0}
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+[gcc/container] 4x1
+PE3609004018965 rank 2 thread 0/1  cpu  2  pode {2}
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+PE3609004018965 rank 1 thread 0/1  cpu  1  pode {1}
+PE3609004018965 rank 3 thread 0/1  cpu  3  pode {3}
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+[gcc/container] 2x2
+PE3609004018965 rank 1 thread 1/2  cpu  3  pode {3}
+PE3609004018965 rank 1 thread 0/2  cpu  2  pode {2}
+PE3609004018965 rank 0 thread 0/2  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 1/2  cpu  1  pode {1}
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+[gcc/container] 1x8 SMT
+PE3609004018965 rank 0 thread 0/8  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 6/8  cpu  3  pode {3}
+PE3609004018965 rank 0 thread 5/8  cpu  6  pode {6}
+PE3609004018965 rank 0 thread 3/8  cpu  5  pode {5}
+PE3609004018965 rank 0 thread 4/8  cpu  2  pode {2}
+PE3609004018965 rank 0 thread 2/8  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 7/8  cpu  7  pode {7}
+PE3609004018965 rank 0 thread 1/8  cpu  4  pode {4}
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+[gcc/container] 8x1 SMT
+PE3609004018965 rank 6 thread 0/1  cpu  3  pode {3}
+PE3609004018965 rank 7 thread 0/1  cpu  7  pode {7}
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+PE3609004018965 rank 1 thread 0/1  cpu  4  pode {4}
+PE3609004018965 rank 3 thread 0/1  cpu  5  pode {5}
+PE3609004018965 rank 4 thread 0/1  cpu  2  pode {2}
+PE3609004018965 rank 5 thread 0/1  cpu  6  pode {6}
+PE3609004018965 rank 2 thread 0/1  cpu  1  pode {1}
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+[gcc/container] 2x4 SMT
+PE3609004018965 rank 0 thread 1/4  cpu  4  pode {4}
+PE3609004018965 rank 0 thread 0/4  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 2/4  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 3/4  cpu  5  pode {5}
+PE3609004018965 rank 1 thread 2/4  cpu  3  pode {3}
+PE3609004018965 rank 1 thread 0/4  cpu  2  pode {2}
+PE3609004018965 rank 1 thread 3/4  cpu  7  pode {7}
+PE3609004018965 rank 1 thread 1/4  cpu  6  pode {6}
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+[llvm/container]
+/usr/bin/clang
+/opt/mpich/bin/mpicc
+/opt/mpich/bin/mpiexec
+/usr/bin/taskset
+/usr/bin/make
+/usr/bin/timeout
+Ubuntu clang version 18.1.3 (1ubuntu1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+HYDRA build details:
+    Version:                                 4.2.0
+    Release Date:                            Fri Feb  9 12:29:21 CST 2024
+    CC:                              gcc      
+    Configure options:                       '--disable-option-checking' '--prefix=/opt/mpich' '--with-device=ch4:ucx' '--with-ucx=/usr' '--with-pm=hydra' '--with-pmi=pmi2' '--disable-fortran' '--disable-cxx' '--cache-file=/dev/null' '--srcdir=.' 'CC=gcc' 'CFLAGS= -O2' 'LDFLAGS= -L/usr/lib -L/usr/lib64' 'LIBS=' 'CPPFLAGS= -I/usr/include -DNETMOD_INLINE=__netmod_inline_ucx__ -I/tmp/mpich-4.2.0/src/mpl/include -I/tmp/mpich-4.2.0/modules/json-c -D_REENTRANT -I/tmp/mpich-4.2.0/src/mpi/romio/include -I/tmp/mpich-4.2.0/src/pmi/include -I/tmp/mpich-4.2.0/modules/yaksa/src/frontend/include'
+    Process Manager:                         pmi
+    Launchers available:                     ssh rsh fork slurm ll lsf sge manual persist
+    Topology libraries available:            hwloc
+    Resource management kernels available:   user slurm ll lsf sge pbs cobalt
+    Demux engines available:                 poll select
+
+[llvm/container] família MPI: mpich; wrapper: clang -I/opt/mpich/include -L/opt/mpich/lib -Wl,-rpath -Wl,/opt/mpich/lib -Wl,--enable-new-dtags -lmpi
+
+$ mpicc -std=c99 -O2 -fopenmp hib-letters.c -o bin/antiga-llvm-container-O2
+
+	linux-vdso.so.1 (0x0000779b351df000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x0000779b328f0000)
+	libomp.so.5 => /lib/x86_64-linux-gnu/libomp.so.5 (0x0000779b327c0000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000779b325ae000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x0000779b3254d000)
+	libucp.so.0 => /lib/x86_64-linux-gnu/libucp.so.0 (0x0000779b323ea000)
+	libucs.so.0 => /lib/x86_64-linux-gnu/libucs.so.0 (0x0000779b32382000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000779b351e1000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000779b32299000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x0000779b32266000)
+	libuct.so.0 => /lib/x86_64-linux-gnu/libuct.so.0 (0x0000779b32220000)
+	libucm.so.0 => /lib/x86_64-linux-gnu/libucm.so.0 (0x0000779b32203000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x0000779b321f4000)
+
+$ mpicc -std=c99 -O3 -fopenmp hib-letters.c -o bin/antiga-llvm-container-O3
+
+	linux-vdso.so.1 (0x00007e68344f9000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x00007e6831c09000)
+	libomp.so.5 => /lib/x86_64-linux-gnu/libomp.so.5 (0x00007e6831ad9000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007e68318c7000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x00007e6831866000)
+	libucp.so.0 => /lib/x86_64-linux-gnu/libucp.so.0 (0x00007e6831703000)
+	libucs.so.0 => /lib/x86_64-linux-gnu/libucs.so.0 (0x00007e683169b000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007e68344fb000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007e68315b2000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x00007e683157f000)
+	libuct.so.0 => /lib/x86_64-linux-gnu/libuct.so.0 (0x00007e6831539000)
+	libucm.so.0 => /lib/x86_64-linux-gnu/libucm.so.0 (0x00007e683151c000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007e683150d000)
+
+$ mpicc -std=c99 -O3 -march=native -fopenmp hib-letters.c -o bin/antiga-llvm-container-native
+
+	linux-vdso.so.1 (0x00007e0f5c27f000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x00007e0f5998f000)
+	libomp.so.5 => /lib/x86_64-linux-gnu/libomp.so.5 (0x00007e0f5985f000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007e0f5964d000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x00007e0f595ec000)
+	libucp.so.0 => /lib/x86_64-linux-gnu/libucp.so.0 (0x00007e0f59489000)
+	libucs.so.0 => /lib/x86_64-linux-gnu/libucs.so.0 (0x00007e0f59421000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007e0f5c281000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007e0f59338000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x00007e0f59305000)
+	libuct.so.0 => /lib/x86_64-linux-gnu/libuct.so.0 (0x00007e0f592bf000)
+	libucm.so.0 => /lib/x86_64-linux-gnu/libucm.so.0 (0x00007e0f592a2000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007e0f59293000)
+
+$ mpicc -std=c99 -O3 -march=native -ffast-math -fopenmp hib-letters.c -o bin/antiga-llvm-container-fast
+
+	linux-vdso.so.1 (0x00007d07b55f4000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x00007d07b2d04000)
+	libomp.so.5 => /lib/x86_64-linux-gnu/libomp.so.5 (0x00007d07b2bd4000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007d07b29c2000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x00007d07b2961000)
+	libucp.so.0 => /lib/x86_64-linux-gnu/libucp.so.0 (0x00007d07b27fe000)
+	libucs.so.0 => /lib/x86_64-linux-gnu/libucs.so.0 (0x00007d07b2796000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007d07b55f6000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007d07b26ad000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x00007d07b267a000)
+	libuct.so.0 => /lib/x86_64-linux-gnu/libuct.so.0 (0x00007d07b2634000)
+	libucm.so.0 => /lib/x86_64-linux-gnu/libucm.so.0 (0x00007d07b2617000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007d07b2608000)
+
+$ mpicc -std=c99 -O2 -fopenmp hib-letters-nvidia.c -o bin/corrigida-llvm-container-O2
+
+	linux-vdso.so.1 (0x00007ce3c4949000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x00007ce3c205a000)
+	libomp.so.5 => /lib/x86_64-linux-gnu/libomp.so.5 (0x00007ce3c1f2a000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007ce3c1d18000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x00007ce3c1cb7000)
+	libucp.so.0 => /lib/x86_64-linux-gnu/libucp.so.0 (0x00007ce3c1b54000)
+	libucs.so.0 => /lib/x86_64-linux-gnu/libucs.so.0 (0x00007ce3c1aec000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007ce3c494b000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007ce3c1a03000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x00007ce3c19d0000)
+	libuct.so.0 => /lib/x86_64-linux-gnu/libuct.so.0 (0x00007ce3c198a000)
+	libucm.so.0 => /lib/x86_64-linux-gnu/libucm.so.0 (0x00007ce3c196d000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007ce3c195e000)
+
+$ mpicc -std=c99 -O3 -fopenmp hib-letters-nvidia.c -o bin/corrigida-llvm-container-O3
+
+	linux-vdso.so.1 (0x0000765872642000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x000076586fd52000)
+	libomp.so.5 => /lib/x86_64-linux-gnu/libomp.so.5 (0x000076586fc22000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000076586fa10000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x000076586f9af000)
+	libucp.so.0 => /lib/x86_64-linux-gnu/libucp.so.0 (0x000076586f84c000)
+	libucs.so.0 => /lib/x86_64-linux-gnu/libucs.so.0 (0x000076586f7e4000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000765872644000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000076586f6fb000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x000076586f6c8000)
+	libuct.so.0 => /lib/x86_64-linux-gnu/libuct.so.0 (0x000076586f682000)
+	libucm.so.0 => /lib/x86_64-linux-gnu/libucm.so.0 (0x000076586f665000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x000076586f656000)
+
+$ mpicc -std=c99 -O3 -march=native -fopenmp hib-letters-nvidia.c -o bin/corrigida-llvm-container-native
+
+	linux-vdso.so.1 (0x00007684bc202000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x00007684b9912000)
+	libomp.so.5 => /lib/x86_64-linux-gnu/libomp.so.5 (0x00007684b97e2000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007684b95d0000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x00007684b956f000)
+	libucp.so.0 => /lib/x86_64-linux-gnu/libucp.so.0 (0x00007684b940c000)
+	libucs.so.0 => /lib/x86_64-linux-gnu/libucs.so.0 (0x00007684b93a4000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007684bc204000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007684b92bb000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x00007684b9288000)
+	libuct.so.0 => /lib/x86_64-linux-gnu/libuct.so.0 (0x00007684b9242000)
+	libucm.so.0 => /lib/x86_64-linux-gnu/libucm.so.0 (0x00007684b9225000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007684b9216000)
+
+$ mpicc -std=c99 -O3 -march=native -ffast-math -fopenmp hib-letters-nvidia.c -o bin/corrigida-llvm-container-fast
+
+	linux-vdso.so.1 (0x00007c67e180e000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x00007c67def1e000)
+	libomp.so.5 => /lib/x86_64-linux-gnu/libomp.so.5 (0x00007c67dedee000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007c67debdc000)
+	libhwloc.so.15 => /lib/x86_64-linux-gnu/libhwloc.so.15 (0x00007c67deb7b000)
+	libucp.so.0 => /lib/x86_64-linux-gnu/libucp.so.0 (0x00007c67dea18000)
+	libucs.so.0 => /lib/x86_64-linux-gnu/libucs.so.0 (0x00007c67de9b0000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007c67e1810000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007c67de8c7000)
+	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x00007c67de894000)
+	libuct.so.0 => /lib/x86_64-linux-gnu/libuct.so.0 (0x00007c67de84e000)
+	libucm.so.0 => /lib/x86_64-linux-gnu/libucm.so.0 (0x00007c67de831000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007c67de822000)
+
+[llvm/container] 1x1
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+
+[llvm/container] 1x2
+PE3609004018965 rank 0 thread 0/2  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 1/2  cpu  1  pode {1}
+
+[llvm/container] 2x1
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+PE3609004018965 rank 1 thread 0/1  cpu  1  pode {1}
+
+[llvm/container] 1x4
+PE3609004018965 rank 0 thread 0/4  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 1/4  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 2/4  cpu  2  pode {2}
+PE3609004018965 rank 0 thread 3/4  cpu  3  pode {3}
+
+[llvm/container] 4x1
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+PE3609004018965 rank 1 thread 0/1  cpu  1  pode {1}
+PE3609004018965 rank 3 thread 0/1  cpu  3  pode {3}
+PE3609004018965 rank 2 thread 0/1  cpu  2  pode {2}
+
+[llvm/container] 2x2
+PE3609004018965 rank 0 thread 0/2  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 1/2  cpu  1  pode {1}
+PE3609004018965 rank 1 thread 0/2  cpu  2  pode {2}
+PE3609004018965 rank 1 thread 1/2  cpu  3  pode {3}
+
+[llvm/container] 1x8 SMT
+PE3609004018965 rank 0 thread 0/8  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 4/8  cpu  2  pode {2}
+PE3609004018965 rank 0 thread 2/8  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 3/8  cpu  5  pode {5}
+PE3609004018965 rank 0 thread 1/8  cpu  4  pode {4}
+PE3609004018965 rank 0 thread 6/8  cpu  3  pode {3}
+PE3609004018965 rank 0 thread 7/8  cpu  7  pode {7}
+PE3609004018965 rank 0 thread 5/8  cpu  6  pode {6}
+
+[llvm/container] 8x1 SMT
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+PE3609004018965 rank 1 thread 0/1  cpu  4  pode {4}
+PE3609004018965 rank 2 thread 0/1  cpu  1  pode {1}
+PE3609004018965 rank 3 thread 0/1  cpu  5  pode {5}
+PE3609004018965 rank 4 thread 0/1  cpu  2  pode {2}
+PE3609004018965 rank 5 thread 0/1  cpu  6  pode {6}
+PE3609004018965 rank 6 thread 0/1  cpu  3  pode {3}
+PE3609004018965 rank 7 thread 0/1  cpu  7  pode {7}
+
+[llvm/container] 2x4 SMT
+PE3609004018965 rank 1 thread 0/4  cpu  2  pode {2}
+PE3609004018965 rank 1 thread 2/4  cpu  3  pode {3}
+PE3609004018965 rank 1 thread 1/4  cpu  6  pode {6}
+PE3609004018965 rank 1 thread 3/4  cpu  7  pode {7}
+PE3609004018965 rank 0 thread 0/4  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 3/4  cpu  5  pode {5}
+PE3609004018965 rank 0 thread 2/4  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 1/4  cpu  4  pode {4}
+
+[intel/container]
+/opt/intel/oneapi/compiler/2026.2/bin/icx
+/opt/intel/oneapi/mpi/2021.19/bin/mpiicx
+/opt/intel/oneapi/mpi/2021.19/bin/mpiexec
+/usr/bin/taskset
+/usr/bin/make
+/usr/bin/timeout
+Intel(R) oneAPI DPC++/C++ Compiler 2026.2.1 (2026.2.1.20261118)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/intel/oneapi/compiler/2026.2/bin/compiler
+Configuration file: /opt/intel/oneapi/compiler/2026.2/bin/compiler/../icx.cfg
+Intel(R) MPI Library for Linux* OS, Version 2021.19.2 Build 20261103 (id: 559a350)
+Copyright 2003-2026, Intel Corporation.
+
+[intel/container] família MPI: intel; wrapper: icx -I"/opt/intel/oneapi/mpi/2021.19/include" -L"/opt/intel/oneapi/mpi/2021.19/lib" -L"/opt/intel/oneapi/mpi/2021.19/lib" -Xlinker --enable-new-dtags -Xlinker -rpath -Xlinker "/opt/intel/oneapi/mpi/2021.19/lib" -Xlinker -rpath -Xlinker "/opt/intel/oneapi/mpi/2021.19/lib" -lmpifort -lmpi -ldl -lrt -lpthread
+
+$ mpiicx -std=c99 -O2 -fp-model=precise -qopenmp hib-letters.c -o bin/antiga-intel-container-O2
+
+	linux-vdso.so.1 (0x000074b14cebc000)
+	libmpifort.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpifort.so.12 (0x000074b14ca00000)
+	libmpi.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpi.so.12 (0x000074b142200000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000074b14c917000)
+	libiomp5.so => /opt/intel/oneapi/compiler/2026.2/lib/libiomp5.so (0x000074b141c00000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000074b1419ee000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000074b14ceab000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x000074b14cea6000)
+	/lib64/ld-linux-x86-64.so.2 (0x000074b14cebe000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000074b14cea1000)
+
+$ mpiicx -std=c99 -O3 -fp-model=precise -qopenmp hib-letters.c -o bin/antiga-intel-container-O3
+
+	linux-vdso.so.1 (0x000077e4d9af0000)
+	libmpifort.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpifort.so.12 (0x000077e4d9600000)
+	libmpi.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpi.so.12 (0x000077e4cee00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000077e4d99fd000)
+	libiomp5.so => /opt/intel/oneapi/compiler/2026.2/lib/libiomp5.so (0x000077e4ce800000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000077e4ce5ee000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000077e4d99f6000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x000077e4d99f1000)
+	/lib64/ld-linux-x86-64.so.2 (0x000077e4d9af2000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000077e4d95fb000)
+
+$ mpiicx -std=c99 -O3 -xHost -fp-model=precise -qopenmp hib-letters.c -o bin/antiga-intel-container-native
+
+	linux-vdso.so.1 (0x0000730c66b37000)
+	libmpifort.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpifort.so.12 (0x0000730c66600000)
+	libmpi.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpi.so.12 (0x0000730c5be00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000730c66a44000)
+	libiomp5.so => /opt/intel/oneapi/compiler/2026.2/lib/libiomp5.so (0x0000730c5b800000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000730c5b5ee000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x0000730c66a3d000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x0000730c66a38000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000730c66b39000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x0000730c66a33000)
+
+$ mpiicx -std=c99 -O3 -xHost -fp-model=fast -qopenmp hib-letters.c -o bin/antiga-intel-container-fast
+
+	linux-vdso.so.1 (0x00007f84d5a32000)
+	libmpifort.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpifort.so.12 (0x00007f84d5600000)
+	libmpi.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpi.so.12 (0x00007f84cae00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f84d5517000)
+	libiomp5.so => /opt/intel/oneapi/compiler/2026.2/lib/libiomp5.so (0x00007f84ca800000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f84ca5ee000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007f84d5a21000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007f84d5a1c000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f84d5a34000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f84d5a17000)
+
+$ mpiicx -std=c99 -O2 -fp-model=precise -qopenmp hib-letters-nvidia.c -o bin/corrigida-intel-container-O2
+
+	linux-vdso.so.1 (0x00007d39c28bd000)
+	libmpifort.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpifort.so.12 (0x00007d39c2400000)
+	libmpi.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpi.so.12 (0x00007d39b7c00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007d39c2317000)
+	libiomp5.so => /opt/intel/oneapi/compiler/2026.2/lib/libiomp5.so (0x00007d39b7600000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007d39b73ee000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007d39c28ac000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007d39c28a7000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007d39c28bf000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007d39c28a2000)
+
+$ mpiicx -std=c99 -O3 -fp-model=precise -qopenmp hib-letters-nvidia.c -o bin/corrigida-intel-container-O3
+
+	linux-vdso.so.1 (0x000073b3bd91a000)
+	libmpifort.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpifort.so.12 (0x000073b3bd400000)
+	libmpi.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpi.so.12 (0x000073b3b2c00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000073b3bd827000)
+	libiomp5.so => /opt/intel/oneapi/compiler/2026.2/lib/libiomp5.so (0x000073b3b2600000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000073b3b23ee000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000073b3bd820000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x000073b3bd81b000)
+	/lib64/ld-linux-x86-64.so.2 (0x000073b3bd91c000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000073b3bd816000)
+
+$ mpiicx -std=c99 -O3 -xHost -fp-model=precise -qopenmp hib-letters-nvidia.c -o bin/corrigida-intel-container-native
+
+	linux-vdso.so.1 (0x00007843307e3000)
+	libmpifort.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpifort.so.12 (0x0000784330200000)
+	libmpi.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpi.so.12 (0x0000784325a00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007843306f0000)
+	libiomp5.so => /opt/intel/oneapi/compiler/2026.2/lib/libiomp5.so (0x0000784325400000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007843251ee000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007843306e9000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007843306e4000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007843307e5000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007843306df000)
+
+$ mpiicx -std=c99 -O3 -xHost -fp-model=fast -qopenmp hib-letters-nvidia.c -o bin/corrigida-intel-container-fast
+
+	linux-vdso.so.1 (0x000074f7de2cf000)
+	libmpifort.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpifort.so.12 (0x000074f7dde00000)
+	libmpi.so.12 => /opt/intel/oneapi/mpi/2021.19/lib/libmpi.so.12 (0x000074f7d3600000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000074f7ddd17000)
+	libiomp5.so => /opt/intel/oneapi/compiler/2026.2/lib/libiomp5.so (0x000074f7d3000000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000074f7d2dee000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000074f7de2be000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x000074f7de2b9000)
+	/lib64/ld-linux-x86-64.so.2 (0x000074f7de2d1000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000074f7de2b4000)
+
+[intel/container] 1x1
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+
+[intel/container] 1x2
+PE3609004018965 rank 0 thread 1/2  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 0/2  cpu  0  pode {0}
+
+[intel/container] 2x1
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+PE3609004018965 rank 1 thread 0/1  cpu  1  pode {1}
+
+[intel/container] 1x4
+PE3609004018965 rank 0 thread 2/4  cpu  2  pode {2}
+PE3609004018965 rank 0 thread 0/4  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 1/4  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 3/4  cpu  3  pode {3}
+
+[intel/container] 4x1
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+PE3609004018965 rank 1 thread 0/1  cpu  1  pode {1}
+PE3609004018965 rank 2 thread 0/1  cpu  2  pode {2}
+PE3609004018965 rank 3 thread 0/1  cpu  3  pode {3}
+
+[intel/container] 2x2
+PE3609004018965 rank 0 thread 0/2  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 1/2  cpu  1  pode {1}
+PE3609004018965 rank 1 thread 0/2  cpu  2  pode {2}
+PE3609004018965 rank 1 thread 1/2  cpu  3  pode {3}
+
+[intel/container] 1x8 SMT
+PE3609004018965 rank 0 thread 0/8  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 6/8  cpu  3  pode {3}
+PE3609004018965 rank 0 thread 5/8  cpu  6  pode {6}
+PE3609004018965 rank 0 thread 4/8  cpu  2  pode {2}
+PE3609004018965 rank 0 thread 3/8  cpu  5  pode {5}
+PE3609004018965 rank 0 thread 1/8  cpu  4  pode {4}
+PE3609004018965 rank 0 thread 2/8  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 7/8  cpu  7  pode {7}
+
+[intel/container] 8x1 SMT
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+PE3609004018965 rank 1 thread 0/1  cpu  4  pode {4}
+PE3609004018965 rank 2 thread 0/1  cpu  1  pode {1}
+PE3609004018965 rank 3 thread 0/1  cpu  5  pode {5}
+PE3609004018965 rank 4 thread 0/1  cpu  2  pode {2}
+PE3609004018965 rank 5 thread 0/1  cpu  6  pode {6}
+PE3609004018965 rank 6 thread 0/1  cpu  3  pode {3}
+PE3609004018965 rank 7 thread 0/1  cpu  7  pode {7}
+
+[intel/container] 2x4 SMT
+PE3609004018965 rank 0 thread 0/4  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 3/4  cpu  5  pode {5}
+PE3609004018965 rank 0 thread 2/4  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 1/4  cpu  4  pode {4}
+PE3609004018965 rank 1 thread 1/4  cpu  6  pode {6}
+PE3609004018965 rank 1 thread 0/4  cpu  2  pode {2}
+PE3609004018965 rank 1 thread 3/4  cpu  7  pode {7}
+PE3609004018965 rank 1 thread 2/4  cpu  3  pode {3}
+
+[nvidia/container]
+/opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/bin/nvc
+/opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/mpi/bin/mpicc
+/opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/mpi/bin/mpirun
+/usr/bin/taskset
+/usr/bin/make
+/usr/bin/timeout
+
+nvc 26.11-0 64-bit target on x86-64 Linux -tp tigerlake 
+NVIDIA Compilers and Tools
+Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+mpirun (Open MPI) 5.0.10rc2
+
+Report bugs to https://www.open-mpi.org/community/help/
+
+[nvidia/container] família MPI: openmpi; wrapper: nvc -I/opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/include -I/opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/include/openmpi -pthread -L/opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib -Wl,-rpath -Wl,/opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib -Wl,--enable-new-dtags -lmpi
+
+$ mpicc -c99 -O2 -mp hib-letters.c -o bin/antiga-nvidia-container-O2
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+
+	linux-vdso.so.1 (0x000078be4073d000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x000078be40000000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvomp.so (0x000078be3ee00000)
+	libnvhpcatm.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvhpcatm.so (0x000078be3ea00000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvcpumath.so (0x000078be3e400000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvc.so (0x000078be3e000000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000078be3ddee000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000078be40702000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000078be40619000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x000078be3da00000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x000078be3feed000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x000078be405d6000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x000078be405b7000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x000078be3ec65000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x000078be40599000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000078be40594000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000078be4058f000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x000078be3d400000)
+	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x000078be4058a000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x000078be3d000000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x000078be3cc00000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x000078be3c800000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x000078be40583000)
+	/lib64/ld-linux-x86-64.so.2 (0x000078be4073f000)
+
+$ mpicc -c99 -O3 -mp hib-letters.c -o bin/antiga-nvidia-container-O3
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+
+	linux-vdso.so.1 (0x0000735df880a000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x0000735df8200000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvomp.so (0x0000735df7000000)
+	libnvhpcatm.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvhpcatm.so (0x0000735df6c00000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvcpumath.so (0x0000735df6600000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvc.so (0x0000735df6200000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000735df5fee000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000735df87cf000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000735df8117000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x0000735df5c00000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x0000735df8004000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x0000735df878c000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x0000735df876d000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x0000735df6e65000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x0000735df874f000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x0000735df874a000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x0000735df8745000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x0000735df5600000)
+	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x0000735df8740000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x0000735df5200000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x0000735df4e00000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x0000735df4a00000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x0000735df6e60000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000735df880c000)
+
+$ mpicc -c99 -O3 -tp=native -mp hib-letters.c -o bin/antiga-nvidia-container-native
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+
+	linux-vdso.so.1 (0x00007bdd8b69c000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x00007bdd8b000000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvomp.so (0x00007bdd89e00000)
+	libnvhpcatm.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvhpcatm.so (0x00007bdd89a00000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvcpumath.so (0x00007bdd89400000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvc.so (0x00007bdd89000000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007bdd88dee000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007bdd8b661000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007bdd8b578000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x00007bdd88a00000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x00007bdd8aeed000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x00007bdd8aeac000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x00007bdd8b557000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x00007bdd89c65000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007bdd8ae90000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007bdd8b550000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007bdd8b54b000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x00007bdd88400000)
+	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x00007bdd8b546000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x00007bdd88000000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x00007bdd87c00000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x00007bdd87800000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007bdd8b53f000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007bdd8b69e000)
+
+$ mpicc -c99 -fast -tp=native -mp hib-letters.c -o bin/antiga-nvidia-container-fast
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+
+	linux-vdso.so.1 (0x000078b387d98000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x000078b387800000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvomp.so (0x000078b386600000)
+	libnvhpcatm.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvhpcatm.so (0x000078b386200000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvcpumath.so (0x000078b385c00000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvc.so (0x000078b385800000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000078b3855ee000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000078b387d5d000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000078b387717000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x000078b385200000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x000078b387604000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x000078b3865bf000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x000078b3865a0000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x000078b385065000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x000078b386584000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000078b387d54000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000078b387d4f000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x000078b384c00000)
+	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x000078b387d4a000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x000078b384800000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x000078b384400000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x000078b384000000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x000078b387d43000)
+	/lib64/ld-linux-x86-64.so.2 (0x000078b387d9a000)
+
+$ mpicc -c99 -O2 -mp hib-letters-nvidia.c -o bin/corrigida-nvidia-container-O2
+"hib-letters-nvidia.c", line 175: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+
+	linux-vdso.so.1 (0x00007053fa8cb000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x00007053fa200000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvomp.so (0x00007053f9000000)
+	libnvhpcatm.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvhpcatm.so (0x00007053f8c00000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvcpumath.so (0x00007053f8600000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvc.so (0x00007053f8200000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007053f7fee000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007053fa890000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007053fa7a7000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x00007053f7c00000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x00007053fa0ed000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x00007053fa764000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x00007053fa745000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x00007053f8e65000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007053fa0d1000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007053fa73e000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007053fa0cc000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x00007053f7600000)
+	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x00007053fa0c7000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x00007053f7200000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x00007053f6e00000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x00007053f6a00000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007053fa0c0000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007053fa8cd000)
+
+$ mpicc -c99 -O3 -mp hib-letters-nvidia.c -o bin/corrigida-nvidia-container-O3
+"hib-letters-nvidia.c", line 175: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+
+	linux-vdso.so.1 (0x00007f3c7b8ca000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x00007f3c7b200000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvomp.so (0x00007f3c7a000000)
+	libnvhpcatm.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvhpcatm.so (0x00007f3c79c00000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvcpumath.so (0x00007f3c79600000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvc.so (0x00007f3c79200000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f3c78fee000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f3c7b88f000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f3c7b7a6000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x00007f3c78c00000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x00007f3c7b0ed000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x00007f3c7b763000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x00007f3c7b744000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x00007f3c79e65000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f3c7b0d1000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f3c7b0cc000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007f3c7b0c7000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x00007f3c78600000)
+	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x00007f3c7b0c2000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x00007f3c78200000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x00007f3c77e00000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x00007f3c77a00000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007f3c7b0bd000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f3c7b8cc000)
+
+$ mpicc -c99 -O3 -tp=native -mp hib-letters-nvidia.c -o bin/corrigida-nvidia-container-native
+"hib-letters-nvidia.c", line 175: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+
+	linux-vdso.so.1 (0x00007983b9bb8000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x00007983b9600000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvomp.so (0x00007983b8400000)
+	libnvhpcatm.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvhpcatm.so (0x00007983b8000000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvcpumath.so (0x00007983b7a00000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvc.so (0x00007983b7600000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007983b73ee000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007983b9b7d000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007983b9517000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x00007983b7000000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x00007983b9404000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x00007983b83bf000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x00007983b9b5c000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x00007983b8224000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007983b9b3e000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007983b821f000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007983b821a000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x00007983b6a00000)
+	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x00007983b8215000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x00007983b6600000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x00007983b6200000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x00007983b5e00000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007983b8210000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007983b9bba000)
+
+$ mpicc -c99 -fast -tp=native -mp hib-letters-nvidia.c -o bin/corrigida-nvidia-container-fast
+"hib-letters-nvidia.c", line 175: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+
+	linux-vdso.so.1 (0x0000748ae4caf000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x0000748ae4600000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvomp.so (0x0000748ae3400000)
+	libnvhpcatm.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvhpcatm.so (0x0000748ae3000000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvcpumath.so (0x0000748ae2a00000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/compilers/lib/libnvc.so (0x0000748ae2600000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000748ae23ee000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000748ae4c74000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000748ae4b8b000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x0000748ae2000000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x0000748ae44ed000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x0000748ae4b48000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x0000748ae44ce000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x0000748ae3265000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x0000748ae44b2000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x0000748ae4b41000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x0000748ae44ad000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x0000748ae1a00000)
+	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x0000748ae44a8000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x0000748ae1600000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x0000748ae1200000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_x86_64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x0000748ae0e00000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x0000748ae44a3000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000748ae4cb1000)
+
+[nvidia/container] 1x1
+[1798507554.935755] [PE3609004018965:52549:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507554.935755] [PE3609004018965:52549:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+
+[nvidia/container] 1x2
+[1798507556.007493] [PE3609004018965:52610:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507556.007493] [PE3609004018965:52610:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+PE3609004018965 rank 0 thread 0/2  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 1/2  cpu  1  pode {1}
+
+[nvidia/container] 2x1
+[1798507557.096027] [PE3609004018965:52671:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507557.096027] [PE3609004018965:52671:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507557.096144] [PE3609004018965:52672:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507557.096144] [PE3609004018965:52672:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+PE3609004018965 rank 1 thread 0/1  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+
+[nvidia/container] 1x4
+[1798507558.326937] [PE3609004018965:52735:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507558.326937] [PE3609004018965:52735:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+PE3609004018965 rank 0 thread 0/4  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 3/4  cpu  3  pode {3}
+PE3609004018965 rank 0 thread 1/4  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 2/4  cpu  2  pode {2}
+
+[nvidia/container] 4x1
+[1798507559.546074] [PE3609004018965:52803:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507559.546074] [PE3609004018965:52803:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507559.546091] [PE3609004018965:52802:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507559.546091] [PE3609004018965:52802:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507559.546100] [PE3609004018965:52801:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507559.546100] [PE3609004018965:52801:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507559.546126] [PE3609004018965:52800:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507559.546126] [PE3609004018965:52800:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+PE3609004018965 rank 1 thread 0/1  cpu  1  pode {1}
+PE3609004018965 rank 2 thread 0/1  cpu  2  pode {2}
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+PE3609004018965 rank 3 thread 0/1  cpu  3  pode {3}
+
+[nvidia/container] 2x2
+[1798507560.844488] [PE3609004018965:52875:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507560.844488] [PE3609004018965:52875:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507560.844502] [PE3609004018965:52876:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507560.844502] [PE3609004018965:52876:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+PE3609004018965 rank 1 thread 0/2  cpu  2  pode {2}
+PE3609004018965 rank 1 thread 1/2  cpu  3  pode {3}
+PE3609004018965 rank 0 thread 0/2  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 1/2  cpu  1  pode {1}
+
+[nvidia/container] 1x8 SMT
+[1798507562.076900] [PE3609004018965:52941:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507562.076900] [PE3609004018965:52941:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+PE3609004018965 rank 0 thread 1/8  cpu  4  pode {4}
+PE3609004018965 rank 0 thread 5/8  cpu  6  pode {6}
+PE3609004018965 rank 0 thread 7/8  cpu  7  pode {7}
+PE3609004018965 rank 0 thread 0/8  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 3/8  cpu  5  pode {5}
+PE3609004018965 rank 0 thread 2/8  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 4/8  cpu  2  pode {2}
+PE3609004018965 rank 0 thread 6/8  cpu  3  pode {3}
+
+[nvidia/container] 8x1 SMT
+[1798507563.316035] [PE3609004018965:53014:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507563.316035] [PE3609004018965:53014:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507563.316106] [PE3609004018965:53009:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507563.316106] [PE3609004018965:53009:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507563.316035] [PE3609004018965:53013:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507563.316035] [PE3609004018965:53013:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507563.316111] [PE3609004018965:53012:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507563.316111] [PE3609004018965:53012:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507563.316124] [PE3609004018965:53010:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507563.316124] [PE3609004018965:53010:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507563.316134] [PE3609004018965:53008:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507563.316134] [PE3609004018965:53008:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507563.316176] [PE3609004018965:53007:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507563.316176] [PE3609004018965:53007:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507563.316216] [PE3609004018965:53011:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507563.316216] [PE3609004018965:53011:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+PE3609004018965 rank 3 thread 0/1  cpu  5  pode {5}
+PE3609004018965 rank 2 thread 0/1  cpu  1  pode {1}
+PE3609004018965 rank 1 thread 0/1  cpu  4  pode {4}
+PE3609004018965 rank 7 thread 0/1  cpu  7  pode {7}
+PE3609004018965 rank 6 thread 0/1  cpu  3  pode {3}
+PE3609004018965 rank 4 thread 0/1  cpu  2  pode {2}
+PE3609004018965 rank 0 thread 0/1  cpu  0  pode {0}
+PE3609004018965 rank 5 thread 0/1  cpu  6  pode {6}
+
+[nvidia/container] 2x4 SMT
+[1798507564.695841] [PE3609004018965:53097:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507564.695841] [PE3609004018965:53097:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1798507564.695855] [PE3609004018965:53098:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1798507564.695855] [PE3609004018965:53098:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+PE3609004018965 rank 1 thread 0/4  cpu  2  pode {2}
+PE3609004018965 rank 1 thread 1/4  cpu  6  pode {6}
+PE3609004018965 rank 1 thread 2/4  cpu  3  pode {3}
+PE3609004018965 rank 1 thread 3/4  cpu  7  pode {7}
+PE3609004018965 rank 0 thread 0/4  cpu  0  pode {0}
+PE3609004018965 rank 0 thread 3/4  cpu  5  pode {5}
+PE3609004018965 rank 0 thread 2/4  cpu  1  pode {1}
+PE3609004018965 rank 0 thread 1/4  cpu  4  pode {4}
+
+Entrada pequena: 1048576 bytes, sha256 7d0c9f685a04308d91911e440a104e026ea192935e1be74f8d0179f470f886a4, 893725 letras
+
+Entrada media: 67108864 bytes, sha256 86bdd4a6cc0724c751ec5526f6b3dc1765cc363232822f4824a977678d0a3dbe, 57170256 letras
+
+Entrada grande: 268435456 bytes, sha256 8c73f70d666dd322b722dc16246bfb23ab20cee0cfd9c8396aabd67ad5a2a9f2, 228680073 letras
+

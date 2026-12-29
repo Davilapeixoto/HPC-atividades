@@ -1,0 +1,781 @@
+[gcc] $ make -B hib-letters CC=gcc MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O2 -fopt-info-vec-all'
+mpicc -fopenmp -std=c99 -O2 -fopt-info-vec-all hib-letters.c -o hib-letters
+
+hib-letters.c:98:39: optimized: loop vectorized using 8 byte vectors
+hib-letters.c:100:37: missed: couldn't vectorize loop
+hib-letters.c:100:37: missed: not vectorized: control flow in loop.
+hib-letters.c:98:13: note: vectorized 1 loops in function.
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_memset (&aux_hist.19, 0, 104);
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_GOMP_atomic_start ();
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_GOMP_atomic_end ();
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V2DI
+hib-letters.c:98:13: note: ***** The result for vector mode V16QI would be the same
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V8QI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V8QI
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V4HI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V4HI
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V2SI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V2SI
+hib-letters.c:85:20: missed: couldn't vectorize loop
+hib-letters.c:87:19: missed: not vectorized: unsupported use in stmt.
+hib-letters.c:62:5: note: vectorized 0 loops in function.
+hib-letters.c:63:1: missed: statement clobbers memory: saved_stack.17_30 = __builtin_stack_save ();
+hib-letters.c:70:17: missed: statement clobbers memory: __builtin_memset (hist_64(D), 0, 104);
+hib-letters.c:72:5: missed: statement clobbers memory: MPI_Barrier (&ompi_mpi_comm_world);
+hib-letters.c:73:17: missed: statement clobbers memory: t0_35 = MPI_Wtime ();
+hib-letters.c:75:5: missed: statement clobbers memory: MPI_Comm_rank (&ompi_mpi_comm_world, &rank);
+hib-letters.c:76:5: missed: statement clobbers memory: MPI_Comm_size (&ompi_mpi_comm_world, &size);
+hib-letters.c:78:5: missed: statement clobbers memory: MPI_Bcast (&n, 1, &ompi_mpi_unsigned_long, 0, &ompi_mpi_comm_world);
+hib-letters.c:82:9: missed: statement clobbers memory: tamanho.3_41 = __builtin_alloca_with_align (_8, 32);
+hib-letters.c:82:24: missed: statement clobbers memory: passos.5_43 = __builtin_alloca_with_align (_8, 32);
+hib-letters.c:91:24: missed: statement clobbers memory: char_local_45 = malloc (_17);
+hib-letters.c:94:5: missed: statement clobbers memory: MPI_Scatterv (text_46(D), tamanho.3_41, passos.5_43, &ompi_mpi_char, char_local_45, _15, &ompi_mpi_char, 0, &ompi_mpi_comm_world);
+hib-letters.c:95:17: missed: statement clobbers memory: t1_49 = MPI_Wtime ();
+hib-letters.c:62:5: missed: statement clobbers memory: __builtin_GOMP_parallel (make_hist._omp_fn.0, &.omp_data_o.22, 0, 0);
+hib-letters.c:107:17: missed: statement clobbers memory: t2_61 = MPI_Wtime ();
+hib-letters.c:111:5: missed: statement clobbers memory: MPI_Reduce (&inteiro_local, &nlet, 1, &ompi_mpi_int, &ompi_mpi_op_sum, 0, &ompi_mpi_comm_world);
+hib-letters.c:112:5: missed: statement clobbers memory: MPI_Reduce (&aux_hist, hist_64(D), 26, &ompi_mpi_int, &ompi_mpi_op_sum, 0, &ompi_mpi_comm_world);
+hib-letters.c:114:17: missed: statement clobbers memory: t3_67 = MPI_Wtime ();
+hib-letters.c:117:5: missed: statement clobbers memory: MPI_Reduce (&meu, tempos_72(D), 4, &ompi_mpi_double, &ompi_mpi_op_max, 0, &ompi_mpi_comm_world);
+hib-letters.c:119:5: missed: statement clobbers memory: free (char_local_45);
+hib-letters.c:62:5: missed: statement clobbers memory: __builtin_stack_restore (saved_stack.17_30);
+hib-letters.c:92:5: missed: statement clobbers memory: __assert_fail ("char_local != NULL", "hib-letters.c", 92, &__PRETTY_FUNCTION__);
+hib-letters.c:116:12: note: ***** Analysis succeeded with vector mode V4SI
+hib-letters.c:116:12: note: SLPing BB part
+hib-letters.c:116:12: note: Costing subgraph: 
+hib-letters.c:116:12: note: node 0x1b744f30 (max_nunits=2, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: op template: meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 0 meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 1 meu[1] = _20;
+hib-letters.c:116:12: note: 	stmt 2 meu[2] = _21;
+hib-letters.c:116:12: note: 	stmt 3 meu[3] = _22;
+hib-letters.c:116:12: note: 	children 0x1b7451d8
+hib-letters.c:116:12: note: node (external) 0x1b7451d8 (max_nunits=1, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: 	{ _19, _20, _21, _22 }
+hib-letters.c:116:12: note: Cost model analysis: 
+hib-letters.c:116:12: note: Cost model analysis for part in loop 0:
+  Vector cost: 12
+  Scalar cost: 4
+hib-letters.c:116:12: missed: not vectorized: vectorization is not profitable.
+hib-letters.c:116:12: note: ***** The result for vector mode V16QI would be the same
+hib-letters.c:116:12: note: ***** The result for vector mode V8QI would be the same
+hib-letters.c:116:12: note: ***** The result for vector mode V4HI would be the same
+hib-letters.c:116:12: note: ***** Re-trying analysis with vector mode V2SI
+hib-letters.c:116:12: note: ***** Analysis succeeded with vector mode V2SI
+hib-letters.c:116:12: note: SLPing BB part
+hib-letters.c:116:12: note: Costing subgraph: 
+hib-letters.c:116:12: note: node 0x1b7451d8 (max_nunits=2, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: op template: meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 0 meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 1 meu[1] = _20;
+hib-letters.c:116:12: note: 	stmt 2 meu[2] = _21;
+hib-letters.c:116:12: note: 	stmt 3 meu[3] = _22;
+hib-letters.c:116:12: note: 	children 0x1b7450c8
+hib-letters.c:116:12: note: node (external) 0x1b7450c8 (max_nunits=1, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: 	{ _19, _20, _21, _22 }
+hib-letters.c:116:12: note: Cost model analysis: 
+hib-letters.c:116:12: note: Cost model analysis for part in loop 0:
+  Vector cost: 12
+  Scalar cost: 4
+hib-letters.c:116:12: missed: not vectorized: vectorization is not profitable.
+hib-letters.c:129:20: missed: couldn't vectorize loop
+hib-letters.c:129:20: missed: not vectorized: number of iterations cannot be computed.
+hib-letters.c:127:6: note: vectorized 0 loops in function.
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "#");
+hib-letters.c:132:1: note: ***** Analysis failed with vector mode VOID
+hib-letters.c:143:20: missed: couldn't vectorize loop
+hib-letters.c:143:20: missed: not vectorized: control flow in loop.
+hib-letters.c:129:20: missed: couldn't vectorize loop
+hib-letters.c:129:20: missed: not vectorized: number of iterations cannot be computed.
+hib-letters.c:140:20: missed: couldn't vectorize loop
+hib-letters.c:140:20: missed: Loop costings not worthwhile.
+hib-letters.c:137:6: note: vectorized 0 loops in function.
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "%c : %8d (%6.2f%%) ", _28, pretmp_58, 0.0);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "%c : %8d (%6.2f%%) ", _28, pretmp_58, _18);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "#");
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "\n");
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "    %8d total\n", nlet_50);
+hib-letters.c:150:1: note: ***** Analysis failed with vector mode V4SI
+hib-letters.c:150:1: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V4SI
+hib-letters.c:159:27: missed: couldn't vectorize loop
+hib-letters.c:159:27: missed: not vectorized: control flow in loop.
+hib-letters.c:155:7: note: vectorized 0 loops in function.
+hib-letters.c:158:24: missed: statement clobbers memory: buf_15 = malloc (1048576);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:215:10: missed: statement clobbers memory: _35 = __fread_chk (_2, _43, 1, _4, stdin.28_5);
+hib-letters.c:163:26: missed: statement clobbers memory: buf_24 = realloc (buf_9, cap_22);
+hib-letters.c:163:45: missed: statement clobbers memory: __assert_fail ("buf != NULL", "hib-letters.c", 163, &__PRETTY_FUNCTION__);
+hib-letters.c:158:37: missed: statement clobbers memory: __assert_fail ("buf != NULL", "hib-letters.c", 158, &__PRETTY_FUNCTION__);
+hib-letters.c:155:7: note: ***** Analysis failed with vector mode V2DI
+hib-letters.c:155:7: note: ***** The result for vector mode V16QI would be the same
+hib-letters.c:155:7: note: ***** Re-trying analysis with vector mode V8QI
+hib-letters.c:155:7: note: ***** Analysis failed with vector mode V8QI
+hib-letters.c:155:7: note: ***** The result for vector mode V4HI would be the same
+hib-letters.c:155:7: note: ***** The result for vector mode V2SI would be the same
+hib-letters.c:210:24: missed: couldn't vectorize loop
+hib-letters.c:210:24: missed: Loop costings not worthwhile.
+hib-letters.c:179:5: note: vectorized 0 loops in function.
+hib-letters.c:183:5: missed: statement clobbers memory: MPI_Init_thread (0B, 0B, 1, &previsao);
+hib-letters.c:186:9: missed: statement clobbers memory: MPI_Abort (&ompi_mpi_comm_world, 1);
+hib-letters.c:192:5: missed: statement clobbers memory: MPI_Comm_rank (&ompi_mpi_comm_world, &rank);
+hib-letters.c:197:25: missed: statement clobbers memory: text_27 = read_all (&len);
+hib-letters.c:200:22: missed: statement clobbers memory: nlet_29 = make_hist (text_13, prephitmp_31, &hist, &tempos);
+hib-letters.c:202:5: missed: statement clobbers memory: MPI_Finalize ();
+hib-letters.c:205:9: missed: statement clobbers memory: print_hist (&hist);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.33_5, 2, "Execution time %.6f s\n", _6);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.34_7, 2, "Phases %.6f %.6f %.6f s\n", _8, _9, _10);
+hib-letters.c:213:9: missed: statement clobbers memory: free (text_13);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.35_12, 2, "ERRO: make_hist() devolveu %d letras, mas o histograma soma %d\n", nlet_29, soma_45);
+hib-letters.c:179:5: note: ***** Analysis failed with vector mode V4SI
+hib-letters.c:179:5: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V4SI
+
+[gcc] $ make -B hib-letters CC=gcc MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O3 -fopt-info-vec-all'
+mpicc -fopenmp -std=c99 -O3 -fopt-info-vec-all hib-letters.c -o hib-letters
+
+hib-letters.c:98:39: optimized: loop vectorized using 16 byte vectors
+hib-letters.c:98:39: optimized: loop vectorized using 8 byte vectors
+hib-letters.c:100:37: missed: couldn't vectorize loop
+hib-letters.c:100:37: missed: not vectorized: control flow in loop.
+hib-letters.c:98:13: note: vectorized 1 loops in function.
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_memset (&aux_hist.19, 0, 104);
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_GOMP_atomic_start ();
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_GOMP_atomic_end ();
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V2DI
+hib-letters.c:98:13: note: ***** The result for vector mode V16QI would be the same
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V8QI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V8QI
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V4HI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V4HI
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V2SI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V2SI
+hib-letters.c:85:20: missed: couldn't vectorize loop
+hib-letters.c:87:19: missed: not vectorized: unsupported use in stmt.
+hib-letters.c:62:5: note: vectorized 0 loops in function.
+hib-letters.c:63:1: missed: statement clobbers memory: saved_stack.17_30 = __builtin_stack_save ();
+hib-letters.c:70:17: missed: statement clobbers memory: __builtin_memset (hist_64(D), 0, 104);
+hib-letters.c:72:5: missed: statement clobbers memory: MPI_Barrier (&ompi_mpi_comm_world);
+hib-letters.c:73:17: missed: statement clobbers memory: t0_35 = MPI_Wtime ();
+hib-letters.c:75:5: missed: statement clobbers memory: MPI_Comm_rank (&ompi_mpi_comm_world, &rank);
+hib-letters.c:76:5: missed: statement clobbers memory: MPI_Comm_size (&ompi_mpi_comm_world, &size);
+hib-letters.c:78:5: missed: statement clobbers memory: MPI_Bcast (&n, 1, &ompi_mpi_unsigned_long, 0, &ompi_mpi_comm_world);
+hib-letters.c:82:9: missed: statement clobbers memory: tamanho.3_41 = __builtin_alloca_with_align (_8, 32);
+hib-letters.c:82:24: missed: statement clobbers memory: passos.5_43 = __builtin_alloca_with_align (_8, 32);
+hib-letters.c:91:24: missed: statement clobbers memory: char_local_45 = malloc (_17);
+hib-letters.c:94:5: missed: statement clobbers memory: MPI_Scatterv (text_46(D), tamanho.3_41, passos.5_43, &ompi_mpi_char, char_local_45, _15, &ompi_mpi_char, 0, &ompi_mpi_comm_world);
+hib-letters.c:95:17: missed: statement clobbers memory: t1_49 = MPI_Wtime ();
+hib-letters.c:62:5: missed: statement clobbers memory: __builtin_GOMP_parallel (make_hist._omp_fn.0, &.omp_data_o.22, 0, 0);
+hib-letters.c:107:17: missed: statement clobbers memory: t2_61 = MPI_Wtime ();
+hib-letters.c:111:5: missed: statement clobbers memory: MPI_Reduce (&inteiro_local, &nlet, 1, &ompi_mpi_int, &ompi_mpi_op_sum, 0, &ompi_mpi_comm_world);
+hib-letters.c:112:5: missed: statement clobbers memory: MPI_Reduce (&aux_hist, hist_64(D), 26, &ompi_mpi_int, &ompi_mpi_op_sum, 0, &ompi_mpi_comm_world);
+hib-letters.c:114:17: missed: statement clobbers memory: t3_67 = MPI_Wtime ();
+hib-letters.c:117:5: missed: statement clobbers memory: MPI_Reduce (&meu, tempos_72(D), 4, &ompi_mpi_double, &ompi_mpi_op_max, 0, &ompi_mpi_comm_world);
+hib-letters.c:119:5: missed: statement clobbers memory: free (char_local_45);
+hib-letters.c:62:5: missed: statement clobbers memory: __builtin_stack_restore (saved_stack.17_30);
+hib-letters.c:92:5: missed: statement clobbers memory: __assert_fail ("char_local != NULL", "hib-letters.c", 92, &__PRETTY_FUNCTION__);
+hib-letters.c:116:12: note: ***** Analysis succeeded with vector mode V4SI
+hib-letters.c:116:12: note: SLPing BB part
+hib-letters.c:116:12: note: Costing subgraph: 
+hib-letters.c:116:12: note: node 0x2001ba00 (max_nunits=2, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: op template: meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 0 meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 1 meu[1] = _20;
+hib-letters.c:116:12: note: 	stmt 2 meu[2] = _21;
+hib-letters.c:116:12: note: 	stmt 3 meu[3] = _22;
+hib-letters.c:116:12: note: 	children 0x2001bca8
+hib-letters.c:116:12: note: node (external) 0x2001bca8 (max_nunits=1, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: 	{ _19, _20, _21, _22 }
+hib-letters.c:116:12: note: Cost model analysis: 
+hib-letters.c:116:12: note: Cost model analysis for part in loop 0:
+  Vector cost: 12
+  Scalar cost: 4
+hib-letters.c:116:12: missed: not vectorized: vectorization is not profitable.
+hib-letters.c:116:12: note: ***** The result for vector mode V16QI would be the same
+hib-letters.c:116:12: note: ***** The result for vector mode V8QI would be the same
+hib-letters.c:116:12: note: ***** The result for vector mode V4HI would be the same
+hib-letters.c:116:12: note: ***** Re-trying analysis with vector mode V2SI
+hib-letters.c:116:12: note: ***** Analysis succeeded with vector mode V2SI
+hib-letters.c:116:12: note: SLPing BB part
+hib-letters.c:116:12: note: Costing subgraph: 
+hib-letters.c:116:12: note: node 0x2001bca8 (max_nunits=2, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: op template: meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 0 meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 1 meu[1] = _20;
+hib-letters.c:116:12: note: 	stmt 2 meu[2] = _21;
+hib-letters.c:116:12: note: 	stmt 3 meu[3] = _22;
+hib-letters.c:116:12: note: 	children 0x2001bb98
+hib-letters.c:116:12: note: node (external) 0x2001bb98 (max_nunits=1, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: 	{ _19, _20, _21, _22 }
+hib-letters.c:116:12: note: Cost model analysis: 
+hib-letters.c:116:12: note: Cost model analysis for part in loop 0:
+  Vector cost: 12
+  Scalar cost: 4
+hib-letters.c:116:12: missed: not vectorized: vectorization is not profitable.
+hib-letters.c:129:20: missed: couldn't vectorize loop
+hib-letters.c:129:20: missed: not vectorized: number of iterations cannot be computed.
+hib-letters.c:127:6: note: vectorized 0 loops in function.
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "#");
+hib-letters.c:132:1: note: ***** Analysis failed with vector mode VOID
+hib-letters.c:143:20: missed: couldn't vectorize loop
+hib-letters.c:143:20: missed: not vectorized: control flow in loop.
+hib-letters.c:129:20: missed: couldn't vectorize loop
+hib-letters.c:129:20: missed: not vectorized: number of iterations cannot be computed.
+hib-letters.c:140:20: optimized: loop vectorized using 16 byte vectors
+hib-letters.c:137:6: note: vectorized 1 loops in function.
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "%c : %8d (%6.2f%%) ", _67, pretmp_70, 0.0);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "%c : %8d (%6.2f%%) ", _67, pretmp_70, _18);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "#");
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "\n");
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "    %8d total\n", nlet_20);
+hib-letters.c:150:1: note: ***** Analysis failed with vector mode V4SI
+hib-letters.c:150:1: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V4SI
+hib-letters.c:159:27: missed: couldn't vectorize loop
+hib-letters.c:159:27: missed: not vectorized: control flow in loop.
+hib-letters.c:155:7: note: vectorized 0 loops in function.
+hib-letters.c:158:24: missed: statement clobbers memory: buf_15 = malloc (1048576);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:215:10: missed: statement clobbers memory: _35 = __fread_chk (_2, _43, 1, _4, stdin.28_5);
+hib-letters.c:163:26: missed: statement clobbers memory: buf_24 = realloc (buf_9, cap_22);
+hib-letters.c:163:45: missed: statement clobbers memory: __assert_fail ("buf != NULL", "hib-letters.c", 163, &__PRETTY_FUNCTION__);
+hib-letters.c:158:37: missed: statement clobbers memory: __assert_fail ("buf != NULL", "hib-letters.c", 158, &__PRETTY_FUNCTION__);
+hib-letters.c:155:7: note: ***** Analysis failed with vector mode V2DI
+hib-letters.c:155:7: note: ***** The result for vector mode V16QI would be the same
+hib-letters.c:155:7: note: ***** Re-trying analysis with vector mode V8QI
+hib-letters.c:155:7: note: ***** Analysis failed with vector mode V8QI
+hib-letters.c:155:7: note: ***** The result for vector mode V4HI would be the same
+hib-letters.c:155:7: note: ***** The result for vector mode V2SI would be the same
+hib-letters.c:210:24: optimized: loop vectorized using 16 byte vectors
+hib-letters.c:179:5: note: vectorized 1 loops in function.
+hib-letters.c:183:5: missed: statement clobbers memory: MPI_Init_thread (0B, 0B, 1, &previsao);
+hib-letters.c:186:9: missed: statement clobbers memory: MPI_Abort (&ompi_mpi_comm_world, 1);
+hib-letters.c:192:5: missed: statement clobbers memory: MPI_Comm_rank (&ompi_mpi_comm_world, &rank);
+hib-letters.c:197:25: missed: statement clobbers memory: text_27 = read_all (&len);
+hib-letters.c:200:22: missed: statement clobbers memory: nlet_29 = make_hist (text_13, prephitmp_31, &hist, &tempos);
+hib-letters.c:202:5: missed: statement clobbers memory: MPI_Finalize ();
+hib-letters.c:205:9: missed: statement clobbers memory: print_hist (&hist);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.33_5, 2, "Execution time %.6f s\n", _6);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.34_7, 2, "Phases %.6f %.6f %.6f s\n", _8, _9, _10);
+hib-letters.c:213:9: missed: statement clobbers memory: free (text_13);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.35_12, 2, "ERRO: make_hist() devolveu %d letras, mas o histograma soma %d\n", nlet_29, soma_51);
+hib-letters.c:179:5: note: ***** Analysis failed with vector mode V4SI
+hib-letters.c:179:5: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V4SI
+
+[gcc] $ make -B hib-letters CC=gcc MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O3 -mcpu=native -fopt-info-vec-all'
+mpicc -fopenmp -std=c99 -O3 -mcpu=native -fopt-info-vec-all hib-letters.c -o hib-letters
+
+hib-letters.c:98:39: optimized: loop vectorized using 16 byte vectors
+hib-letters.c:98:39: optimized: loop vectorized using 8 byte vectors
+hib-letters.c:100:37: missed: couldn't vectorize loop
+hib-letters.c:100:37: missed: not vectorized: control flow in loop.
+hib-letters.c:98:13: note: vectorized 1 loops in function.
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_memset (&aux_hist.19, 0, 104);
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_GOMP_atomic_start ();
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_GOMP_atomic_end ();
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V2DI
+hib-letters.c:98:13: note: ***** The result for vector mode V16QI would be the same
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V8QI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V8QI
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V4HI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V4HI
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V2SI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V2SI
+hib-letters.c:85:20: missed: couldn't vectorize loop
+hib-letters.c:87:19: missed: not vectorized: unsupported use in stmt.
+hib-letters.c:62:5: note: vectorized 0 loops in function.
+hib-letters.c:63:1: missed: statement clobbers memory: saved_stack.17_30 = __builtin_stack_save ();
+hib-letters.c:70:17: missed: statement clobbers memory: __builtin_memset (hist_64(D), 0, 104);
+hib-letters.c:72:5: missed: statement clobbers memory: MPI_Barrier (&ompi_mpi_comm_world);
+hib-letters.c:73:17: missed: statement clobbers memory: t0_35 = MPI_Wtime ();
+hib-letters.c:75:5: missed: statement clobbers memory: MPI_Comm_rank (&ompi_mpi_comm_world, &rank);
+hib-letters.c:76:5: missed: statement clobbers memory: MPI_Comm_size (&ompi_mpi_comm_world, &size);
+hib-letters.c:78:5: missed: statement clobbers memory: MPI_Bcast (&n, 1, &ompi_mpi_unsigned_long, 0, &ompi_mpi_comm_world);
+hib-letters.c:82:9: missed: statement clobbers memory: tamanho.3_41 = __builtin_alloca_with_align (_8, 32);
+hib-letters.c:82:24: missed: statement clobbers memory: passos.5_43 = __builtin_alloca_with_align (_8, 32);
+hib-letters.c:91:24: missed: statement clobbers memory: char_local_45 = malloc (_17);
+hib-letters.c:94:5: missed: statement clobbers memory: MPI_Scatterv (text_46(D), tamanho.3_41, passos.5_43, &ompi_mpi_char, char_local_45, _15, &ompi_mpi_char, 0, &ompi_mpi_comm_world);
+hib-letters.c:95:17: missed: statement clobbers memory: t1_49 = MPI_Wtime ();
+hib-letters.c:62:5: missed: statement clobbers memory: __builtin_GOMP_parallel (make_hist._omp_fn.0, &.omp_data_o.22, 0, 0);
+hib-letters.c:107:17: missed: statement clobbers memory: t2_61 = MPI_Wtime ();
+hib-letters.c:111:5: missed: statement clobbers memory: MPI_Reduce (&inteiro_local, &nlet, 1, &ompi_mpi_int, &ompi_mpi_op_sum, 0, &ompi_mpi_comm_world);
+hib-letters.c:112:5: missed: statement clobbers memory: MPI_Reduce (&aux_hist, hist_64(D), 26, &ompi_mpi_int, &ompi_mpi_op_sum, 0, &ompi_mpi_comm_world);
+hib-letters.c:114:17: missed: statement clobbers memory: t3_67 = MPI_Wtime ();
+hib-letters.c:117:5: missed: statement clobbers memory: MPI_Reduce (&meu, tempos_72(D), 4, &ompi_mpi_double, &ompi_mpi_op_max, 0, &ompi_mpi_comm_world);
+hib-letters.c:119:5: missed: statement clobbers memory: free (char_local_45);
+hib-letters.c:62:5: missed: statement clobbers memory: __builtin_stack_restore (saved_stack.17_30);
+hib-letters.c:92:5: missed: statement clobbers memory: __assert_fail ("char_local != NULL", "hib-letters.c", 92, &__PRETTY_FUNCTION__);
+hib-letters.c:116:12: note: ***** Analysis succeeded with vector mode V4SI
+hib-letters.c:116:12: note: SLPing BB part
+hib-letters.c:116:12: note: Costing subgraph: 
+hib-letters.c:116:12: note: node 0x1dd8d6d0 (max_nunits=2, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: op template: meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 0 meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 1 meu[1] = _20;
+hib-letters.c:116:12: note: 	stmt 2 meu[2] = _21;
+hib-letters.c:116:12: note: 	stmt 3 meu[3] = _22;
+hib-letters.c:116:12: note: 	children 0x1dd8d978
+hib-letters.c:116:12: note: node (external) 0x1dd8d978 (max_nunits=1, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: 	{ _19, _20, _21, _22 }
+hib-letters.c:116:12: note: Cost model analysis: 
+hib-letters.c:116:12: note: Cost model analysis for part in loop 0:
+  Vector cost: 12
+  Scalar cost: 4
+hib-letters.c:116:12: missed: not vectorized: vectorization is not profitable.
+hib-letters.c:116:12: note: ***** The result for vector mode V16QI would be the same
+hib-letters.c:116:12: note: ***** The result for vector mode V8QI would be the same
+hib-letters.c:116:12: note: ***** The result for vector mode V4HI would be the same
+hib-letters.c:116:12: note: ***** Re-trying analysis with vector mode V2SI
+hib-letters.c:116:12: note: ***** Analysis succeeded with vector mode V2SI
+hib-letters.c:116:12: note: SLPing BB part
+hib-letters.c:116:12: note: Costing subgraph: 
+hib-letters.c:116:12: note: node 0x1dd8d978 (max_nunits=2, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: op template: meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 0 meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 1 meu[1] = _20;
+hib-letters.c:116:12: note: 	stmt 2 meu[2] = _21;
+hib-letters.c:116:12: note: 	stmt 3 meu[3] = _22;
+hib-letters.c:116:12: note: 	children 0x1dd8d868
+hib-letters.c:116:12: note: node (external) 0x1dd8d868 (max_nunits=1, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: 	{ _19, _20, _21, _22 }
+hib-letters.c:116:12: note: Cost model analysis: 
+hib-letters.c:116:12: note: Cost model analysis for part in loop 0:
+  Vector cost: 12
+  Scalar cost: 4
+hib-letters.c:116:12: missed: not vectorized: vectorization is not profitable.
+hib-letters.c:129:20: missed: couldn't vectorize loop
+hib-letters.c:129:20: missed: not vectorized: number of iterations cannot be computed.
+hib-letters.c:127:6: note: vectorized 0 loops in function.
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "#");
+hib-letters.c:132:1: note: ***** Analysis failed with vector mode VOID
+hib-letters.c:143:20: missed: couldn't vectorize loop
+hib-letters.c:143:20: missed: not vectorized: control flow in loop.
+hib-letters.c:129:20: missed: couldn't vectorize loop
+hib-letters.c:129:20: missed: not vectorized: number of iterations cannot be computed.
+hib-letters.c:140:20: optimized: loop vectorized using 16 byte vectors
+hib-letters.c:137:6: note: vectorized 1 loops in function.
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "%c : %8d (%6.2f%%) ", _67, pretmp_70, 0.0);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "%c : %8d (%6.2f%%) ", _67, pretmp_70, _18);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "#");
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "\n");
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "    %8d total\n", nlet_20);
+hib-letters.c:150:1: note: ***** Analysis failed with vector mode V4SI
+hib-letters.c:150:1: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V4SI
+hib-letters.c:159:27: missed: couldn't vectorize loop
+hib-letters.c:159:27: missed: not vectorized: control flow in loop.
+hib-letters.c:155:7: note: vectorized 0 loops in function.
+hib-letters.c:158:24: missed: statement clobbers memory: buf_15 = malloc (1048576);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:215:10: missed: statement clobbers memory: _35 = __fread_chk (_2, _43, 1, _4, stdin.28_5);
+hib-letters.c:163:26: missed: statement clobbers memory: buf_24 = realloc (buf_9, cap_22);
+hib-letters.c:163:45: missed: statement clobbers memory: __assert_fail ("buf != NULL", "hib-letters.c", 163, &__PRETTY_FUNCTION__);
+hib-letters.c:158:37: missed: statement clobbers memory: __assert_fail ("buf != NULL", "hib-letters.c", 158, &__PRETTY_FUNCTION__);
+hib-letters.c:155:7: note: ***** Analysis failed with vector mode V2DI
+hib-letters.c:155:7: note: ***** The result for vector mode V16QI would be the same
+hib-letters.c:155:7: note: ***** Re-trying analysis with vector mode V8QI
+hib-letters.c:155:7: note: ***** Analysis failed with vector mode V8QI
+hib-letters.c:155:7: note: ***** The result for vector mode V4HI would be the same
+hib-letters.c:155:7: note: ***** The result for vector mode V2SI would be the same
+hib-letters.c:210:24: optimized: loop vectorized using 16 byte vectors
+hib-letters.c:179:5: note: vectorized 1 loops in function.
+hib-letters.c:183:5: missed: statement clobbers memory: MPI_Init_thread (0B, 0B, 1, &previsao);
+hib-letters.c:186:9: missed: statement clobbers memory: MPI_Abort (&ompi_mpi_comm_world, 1);
+hib-letters.c:192:5: missed: statement clobbers memory: MPI_Comm_rank (&ompi_mpi_comm_world, &rank);
+hib-letters.c:197:25: missed: statement clobbers memory: text_27 = read_all (&len);
+hib-letters.c:200:22: missed: statement clobbers memory: nlet_29 = make_hist (text_13, prephitmp_31, &hist, &tempos);
+hib-letters.c:202:5: missed: statement clobbers memory: MPI_Finalize ();
+hib-letters.c:205:9: missed: statement clobbers memory: print_hist (&hist);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.33_5, 2, "Execution time %.6f s\n", _6);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.34_7, 2, "Phases %.6f %.6f %.6f s\n", _8, _9, _10);
+hib-letters.c:213:9: missed: statement clobbers memory: free (text_13);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.35_12, 2, "ERRO: make_hist() devolveu %d letras, mas o histograma soma %d\n", nlet_29, soma_51);
+hib-letters.c:179:5: note: ***** Analysis failed with vector mode V4SI
+hib-letters.c:179:5: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V4SI
+
+[gcc] $ make -B hib-letters CC=gcc MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O3 -mcpu=native -ffast-math -fopt-info-vec-all'
+mpicc -fopenmp -std=c99 -O3 -mcpu=native -ffast-math -fopt-info-vec-all hib-letters.c -o hib-letters
+
+hib-letters.c:98:39: optimized: loop vectorized using 16 byte vectors
+hib-letters.c:98:39: optimized: loop vectorized using 8 byte vectors
+hib-letters.c:100:37: missed: couldn't vectorize loop
+hib-letters.c:100:37: missed: not vectorized: control flow in loop.
+hib-letters.c:98:13: note: vectorized 1 loops in function.
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_memset (&aux_hist.19, 0, 104);
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_GOMP_atomic_start ();
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_GOMP_atomic_end ();
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V2DI
+hib-letters.c:98:13: note: ***** The result for vector mode V16QI would be the same
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V8QI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V8QI
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V4HI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V4HI
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V2SI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V2SI
+hib-letters.c:85:20: missed: couldn't vectorize loop
+hib-letters.c:87:19: missed: not vectorized: unsupported use in stmt.
+hib-letters.c:62:5: note: vectorized 0 loops in function.
+hib-letters.c:63:1: missed: statement clobbers memory: saved_stack.17_30 = __builtin_stack_save ();
+hib-letters.c:70:17: missed: statement clobbers memory: __builtin_memset (hist_64(D), 0, 104);
+hib-letters.c:72:5: missed: statement clobbers memory: MPI_Barrier (&ompi_mpi_comm_world);
+hib-letters.c:73:17: missed: statement clobbers memory: t0_35 = MPI_Wtime ();
+hib-letters.c:75:5: missed: statement clobbers memory: MPI_Comm_rank (&ompi_mpi_comm_world, &rank);
+hib-letters.c:76:5: missed: statement clobbers memory: MPI_Comm_size (&ompi_mpi_comm_world, &size);
+hib-letters.c:78:5: missed: statement clobbers memory: MPI_Bcast (&n, 1, &ompi_mpi_unsigned_long, 0, &ompi_mpi_comm_world);
+hib-letters.c:82:9: missed: statement clobbers memory: tamanho.3_41 = __builtin_alloca_with_align (_8, 32);
+hib-letters.c:82:24: missed: statement clobbers memory: passos.5_43 = __builtin_alloca_with_align (_8, 32);
+hib-letters.c:91:24: missed: statement clobbers memory: char_local_45 = malloc (_17);
+hib-letters.c:94:5: missed: statement clobbers memory: MPI_Scatterv (text_46(D), tamanho.3_41, passos.5_43, &ompi_mpi_char, char_local_45, _15, &ompi_mpi_char, 0, &ompi_mpi_comm_world);
+hib-letters.c:95:17: missed: statement clobbers memory: t1_49 = MPI_Wtime ();
+hib-letters.c:62:5: missed: statement clobbers memory: __builtin_GOMP_parallel (make_hist._omp_fn.0, &.omp_data_o.22, 0, 0);
+hib-letters.c:107:17: missed: statement clobbers memory: t2_61 = MPI_Wtime ();
+hib-letters.c:111:5: missed: statement clobbers memory: MPI_Reduce (&inteiro_local, &nlet, 1, &ompi_mpi_int, &ompi_mpi_op_sum, 0, &ompi_mpi_comm_world);
+hib-letters.c:112:5: missed: statement clobbers memory: MPI_Reduce (&aux_hist, hist_64(D), 26, &ompi_mpi_int, &ompi_mpi_op_sum, 0, &ompi_mpi_comm_world);
+hib-letters.c:114:17: missed: statement clobbers memory: t3_67 = MPI_Wtime ();
+hib-letters.c:117:5: missed: statement clobbers memory: MPI_Reduce (&meu, tempos_72(D), 4, &ompi_mpi_double, &ompi_mpi_op_max, 0, &ompi_mpi_comm_world);
+hib-letters.c:119:5: missed: statement clobbers memory: free (char_local_45);
+hib-letters.c:62:5: missed: statement clobbers memory: __builtin_stack_restore (saved_stack.17_30);
+hib-letters.c:92:5: missed: statement clobbers memory: __assert_fail ("char_local != NULL", "hib-letters.c", 92, &__PRETTY_FUNCTION__);
+hib-letters.c:116:12: note: ***** Analysis succeeded with vector mode V4SI
+hib-letters.c:116:12: note: SLPing BB part
+hib-letters.c:116:12: note: Costing subgraph: 
+hib-letters.c:116:12: note: node 0xcc049d0 (max_nunits=2, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: op template: meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 0 meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 1 meu[1] = _20;
+hib-letters.c:116:12: note: 	stmt 2 meu[2] = _21;
+hib-letters.c:116:12: note: 	stmt 3 meu[3] = _22;
+hib-letters.c:116:12: note: 	children 0xcc04c78
+hib-letters.c:116:12: note: node (external) 0xcc04c78 (max_nunits=1, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: 	{ _19, _20, _21, _22 }
+hib-letters.c:116:12: note: Cost model analysis: 
+hib-letters.c:116:12: note: Cost model analysis for part in loop 0:
+  Vector cost: 12
+  Scalar cost: 4
+hib-letters.c:116:12: missed: not vectorized: vectorization is not profitable.
+hib-letters.c:116:12: note: ***** The result for vector mode V16QI would be the same
+hib-letters.c:116:12: note: ***** The result for vector mode V8QI would be the same
+hib-letters.c:116:12: note: ***** The result for vector mode V4HI would be the same
+hib-letters.c:116:12: note: ***** Re-trying analysis with vector mode V2SI
+hib-letters.c:116:12: note: ***** Analysis succeeded with vector mode V2SI
+hib-letters.c:116:12: note: SLPing BB part
+hib-letters.c:116:12: note: Costing subgraph: 
+hib-letters.c:116:12: note: node 0xcc04c78 (max_nunits=2, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: op template: meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 0 meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 1 meu[1] = _20;
+hib-letters.c:116:12: note: 	stmt 2 meu[2] = _21;
+hib-letters.c:116:12: note: 	stmt 3 meu[3] = _22;
+hib-letters.c:116:12: note: 	children 0xcc04b68
+hib-letters.c:116:12: note: node (external) 0xcc04b68 (max_nunits=1, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: 	{ _19, _20, _21, _22 }
+hib-letters.c:116:12: note: Cost model analysis: 
+hib-letters.c:116:12: note: Cost model analysis for part in loop 0:
+  Vector cost: 12
+  Scalar cost: 4
+hib-letters.c:116:12: missed: not vectorized: vectorization is not profitable.
+hib-letters.c:129:20: missed: couldn't vectorize loop
+hib-letters.c:129:20: missed: not vectorized: number of iterations cannot be computed.
+hib-letters.c:127:6: note: vectorized 0 loops in function.
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "#");
+hib-letters.c:132:1: note: ***** Analysis failed with vector mode VOID
+hib-letters.c:143:20: missed: couldn't vectorize loop
+hib-letters.c:143:20: missed: not vectorized: control flow in loop.
+hib-letters.c:129:20: missed: couldn't vectorize loop
+hib-letters.c:129:20: missed: not vectorized: number of iterations cannot be computed.
+hib-letters.c:140:20: optimized: loop vectorized using 16 byte vectors
+hib-letters.c:137:6: note: vectorized 1 loops in function.
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "%c : %8d (%6.2f%%) ", _70, pretmp_73, 0.0);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "%c : %8d (%6.2f%%) ", _70, pretmp_73, _18);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "#");
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "\n");
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "    %8d total\n", nlet_34);
+hib-letters.c:150:1: note: ***** Analysis failed with vector mode V4SI
+hib-letters.c:150:1: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V4SI
+hib-letters.c:159:27: missed: couldn't vectorize loop
+hib-letters.c:159:27: missed: not vectorized: control flow in loop.
+hib-letters.c:155:7: note: vectorized 0 loops in function.
+hib-letters.c:158:24: missed: statement clobbers memory: buf_15 = malloc (1048576);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:215:10: missed: statement clobbers memory: _35 = __fread_chk (_2, _43, 1, _4, stdin.28_5);
+hib-letters.c:163:26: missed: statement clobbers memory: buf_24 = realloc (buf_9, cap_22);
+hib-letters.c:163:45: missed: statement clobbers memory: __assert_fail ("buf != NULL", "hib-letters.c", 163, &__PRETTY_FUNCTION__);
+hib-letters.c:158:37: missed: statement clobbers memory: __assert_fail ("buf != NULL", "hib-letters.c", 158, &__PRETTY_FUNCTION__);
+hib-letters.c:155:7: note: ***** Analysis failed with vector mode V2DI
+hib-letters.c:155:7: note: ***** The result for vector mode V16QI would be the same
+hib-letters.c:155:7: note: ***** Re-trying analysis with vector mode V8QI
+hib-letters.c:155:7: note: ***** Analysis failed with vector mode V8QI
+hib-letters.c:155:7: note: ***** The result for vector mode V4HI would be the same
+hib-letters.c:155:7: note: ***** The result for vector mode V2SI would be the same
+hib-letters.c:210:24: optimized: loop vectorized using 16 byte vectors
+hib-letters.c:179:5: note: vectorized 1 loops in function.
+hib-letters.c:183:5: missed: statement clobbers memory: MPI_Init_thread (0B, 0B, 1, &previsao);
+hib-letters.c:186:9: missed: statement clobbers memory: MPI_Abort (&ompi_mpi_comm_world, 1);
+hib-letters.c:192:5: missed: statement clobbers memory: MPI_Comm_rank (&ompi_mpi_comm_world, &rank);
+hib-letters.c:197:25: missed: statement clobbers memory: text_27 = read_all (&len);
+hib-letters.c:200:22: missed: statement clobbers memory: nlet_29 = make_hist (text_13, prephitmp_31, &hist, &tempos);
+hib-letters.c:202:5: missed: statement clobbers memory: MPI_Finalize ();
+hib-letters.c:205:9: missed: statement clobbers memory: print_hist (&hist);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.33_5, 2, "Execution time %.6f s\n", _6);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.34_7, 2, "Phases %.6f %.6f %.6f s\n", _8, _9, _10);
+hib-letters.c:213:9: missed: statement clobbers memory: free (text_13);
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.35_12, 2, "ERRO: make_hist() devolveu %d letras, mas o histograma soma %d\n", nlet_29, soma_51);
+hib-letters.c:179:5: note: ***** Analysis failed with vector mode V4SI
+hib-letters.c:179:5: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V4SI
+
+[llvm] $ make -B hib-letters CC=clang MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O2 -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize'
+mpicc -fopenmp -std=c99 -O2 -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize hib-letters.c -o hib-letters
+
+hib-letters.c:85:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+   85 |     for(int j=0; j < size; j++){
+      |     ^
+hib-letters.c:85:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:98:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+   98 |     #pragma omp parallel for reduction(+:nlet, aux_hist[:ALPHA_LEN])
+      |     ^
+hib-letters.c:104:13: remark: loop not vectorized: cannot identify array bounds [-Rpass-analysis=loop-vectorize]
+  104 |             aux_hist[idx]++;
+      |             ^
+hib-letters.c:98:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+   98 |     #pragma omp parallel for reduction(+:nlet, aux_hist[:ALPHA_LEN])
+      |     ^
+hib-letters.c:130:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+  130 |         printf("#");
+      |         ^
+hib-letters.c:129:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+  129 |     for (int i=0; i<len*freq/100; i++) {
+      |     ^
+hib-letters.c:129:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:130:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+  130 |         printf("#");
+      |         ^
+hib-letters.c:129:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+  129 |     for (int i=0; i<len*freq/100; i++) {
+      |     ^
+hib-letters.c:129:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:163:45: remark: loop not vectorized: control flow cannot be substituted for a select [-Rpass-analysis=loop-vectorize]
+  163 |             buf = (char*)realloc(buf, cap); assert(buf != NULL);
+      |                                             ^
+hib-letters.c:159:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+  159 |     while ((r = fread(buf + n, 1, cap - n - 1, stdin)) > 0) {
+      |     ^
+hib-letters.c:159:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+hib-letters.c:159:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+
+[llvm] $ make -B hib-letters CC=clang MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O3 -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize'
+mpicc -fopenmp -std=c99 -O3 -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize hib-letters.c -o hib-letters
+
+hib-letters.c:85:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+   85 |     for(int j=0; j < size; j++){
+      |     ^
+hib-letters.c:85:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:98:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+   98 |     #pragma omp parallel for reduction(+:nlet, aux_hist[:ALPHA_LEN])
+      |     ^
+hib-letters.c:104:13: remark: loop not vectorized: cannot identify array bounds [-Rpass-analysis=loop-vectorize]
+  104 |             aux_hist[idx]++;
+      |             ^
+hib-letters.c:98:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+   98 |     #pragma omp parallel for reduction(+:nlet, aux_hist[:ALPHA_LEN])
+      |     ^
+hib-letters.c:130:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+  130 |         printf("#");
+      |         ^
+hib-letters.c:129:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+  129 |     for (int i=0; i<len*freq/100; i++) {
+      |     ^
+hib-letters.c:129:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:130:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+  130 |         printf("#");
+      |         ^
+hib-letters.c:129:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+  129 |     for (int i=0; i<len*freq/100; i++) {
+      |     ^
+hib-letters.c:129:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:163:45: remark: loop not vectorized: control flow cannot be substituted for a select [-Rpass-analysis=loop-vectorize]
+  163 |             buf = (char*)realloc(buf, cap); assert(buf != NULL);
+      |                                             ^
+hib-letters.c:159:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+  159 |     while ((r = fread(buf + n, 1, cap - n - 1, stdin)) > 0) {
+      |     ^
+hib-letters.c:159:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+hib-letters.c:159:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+
+[llvm] $ make -B hib-letters CC=clang MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O3 -mcpu=native -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize'
+mpicc -fopenmp -std=c99 -O3 -mcpu=native -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize hib-letters.c -o hib-letters
+
+hib-letters.c:85:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+   85 |     for(int j=0; j < size; j++){
+      |     ^
+hib-letters.c:85:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:98:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+   98 |     #pragma omp parallel for reduction(+:nlet, aux_hist[:ALPHA_LEN])
+      |     ^
+hib-letters.c:104:13: remark: loop not vectorized: cannot identify array bounds [-Rpass-analysis=loop-vectorize]
+  104 |             aux_hist[idx]++;
+      |             ^
+hib-letters.c:98:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+   98 |     #pragma omp parallel for reduction(+:nlet, aux_hist[:ALPHA_LEN])
+      |     ^
+hib-letters.c:130:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+  130 |         printf("#");
+      |         ^
+hib-letters.c:129:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+  129 |     for (int i=0; i<len*freq/100; i++) {
+      |     ^
+hib-letters.c:129:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:130:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+  130 |         printf("#");
+      |         ^
+hib-letters.c:129:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+  129 |     for (int i=0; i<len*freq/100; i++) {
+      |     ^
+hib-letters.c:129:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:163:45: remark: loop not vectorized: control flow cannot be substituted for a select [-Rpass-analysis=loop-vectorize]
+  163 |             buf = (char*)realloc(buf, cap); assert(buf != NULL);
+      |                                             ^
+hib-letters.c:159:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+  159 |     while ((r = fread(buf + n, 1, cap - n - 1, stdin)) > 0) {
+      |     ^
+hib-letters.c:159:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+hib-letters.c:159:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+
+[llvm] $ make -B hib-letters CC=clang MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O3 -mcpu=native -ffast-math -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize'
+mpicc -fopenmp -std=c99 -O3 -mcpu=native -ffast-math -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize hib-letters.c -o hib-letters
+
+hib-letters.c:85:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+   85 |     for(int j=0; j < size; j++){
+      |     ^
+hib-letters.c:85:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:98:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+   98 |     #pragma omp parallel for reduction(+:nlet, aux_hist[:ALPHA_LEN])
+      |     ^
+hib-letters.c:104:13: remark: loop not vectorized: cannot identify array bounds [-Rpass-analysis=loop-vectorize]
+  104 |             aux_hist[idx]++;
+      |             ^
+hib-letters.c:98:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+   98 |     #pragma omp parallel for reduction(+:nlet, aux_hist[:ALPHA_LEN])
+      |     ^
+hib-letters.c:130:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+  130 |         printf("#");
+      |         ^
+hib-letters.c:129:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+  129 |     for (int i=0; i<len*freq/100; i++) {
+      |     ^
+hib-letters.c:129:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:130:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+  130 |         printf("#");
+      |         ^
+hib-letters.c:129:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+  129 |     for (int i=0; i<len*freq/100; i++) {
+      |     ^
+hib-letters.c:129:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:163:45: remark: loop not vectorized: control flow cannot be substituted for a select [-Rpass-analysis=loop-vectorize]
+  163 |             buf = (char*)realloc(buf, cap); assert(buf != NULL);
+      |                                             ^
+hib-letters.c:159:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+  159 |     while ((r = fread(buf + n, 1, cap - n - 1, stdin)) > 0) {
+      |     ^
+hib-letters.c:159:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+hib-letters.c:159:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+
+[nvidia] $ make -B hib-letters CC=nvc MPICC=mpicc OMPFLAGS=-mp 'CFLAGS=-c99 -O2 -Minfo=vect'
+mpicc -mp -c99 -O2 -Minfo=vect hib-letters.c -o hib-letters
+
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+make_hist:
+     85, Loop not vectorized: recurrence
+     99, Loop not vectorized/parallelized: contains call
+         Loop not vectorized/parallelized: not countable
+    106, Loop not vectorized/parallelized: not countable
+bar:
+    129, Loop not vectorized/parallelized: contains call
+print_hist:
+    140, Generated vector simd code for the loop containing reductions
+         129, Loop not vectorized/parallelized: contains call
+read_all:
+    159, Loop not vectorized/parallelized: contains call
+main:
+         158, Loop not vectorized/parallelized: contains call
+         140, Generated vector simd code for the loop containing reductions
+         146, Loop not vectorized/parallelized: contains call
+    210, Generated vector simd code for the loop containing reductions
+
+[nvidia] $ make -B hib-letters CC=nvc MPICC=mpicc OMPFLAGS=-mp 'CFLAGS=-c99 -O3 -Minfo=vect'
+mpicc -mp -c99 -O3 -Minfo=vect hib-letters.c -o hib-letters
+
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+make_hist:
+     85, Loop not vectorized: recurrence
+     99, Loop not vectorized/parallelized: contains call
+         Loop not vectorized/parallelized: not countable
+    106, Loop not vectorized/parallelized: not countable
+bar:
+    129, Loop not vectorized/parallelized: contains call
+print_hist:
+    140, Generated vector simd code for the loop containing reductions
+         129, Loop not vectorized/parallelized: contains call
+read_all:
+    159, Loop not vectorized/parallelized: contains call
+main:
+         158, Loop not vectorized/parallelized: contains call
+         140, Generated vector simd code for the loop containing reductions
+         146, Loop not vectorized/parallelized: contains call
+    210, Generated vector simd code for the loop containing reductions
+
+[nvidia] $ make -B hib-letters CC=nvc MPICC=mpicc OMPFLAGS=-mp 'CFLAGS=-c99 -O3 -tp=native -Minfo=vect'
+mpicc -mp -c99 -O3 -tp=native -Minfo=vect hib-letters.c -o hib-letters
+
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+make_hist:
+     85, Loop not vectorized: recurrence
+     99, Loop not vectorized/parallelized: contains call
+         Loop not vectorized/parallelized: not countable
+    106, Loop not vectorized/parallelized: not countable
+bar:
+    129, Loop not vectorized/parallelized: contains call
+print_hist:
+    140, Generated vector simd code for the loop containing reductions
+         129, Loop not vectorized/parallelized: contains call
+read_all:
+    159, Loop not vectorized/parallelized: contains call
+main:
+         158, Loop not vectorized/parallelized: contains call
+         140, Generated vector simd code for the loop containing reductions
+         146, Loop not vectorized/parallelized: contains call
+    210, Generated vector simd code for the loop containing reductions
+
+[nvidia] $ make -B hib-letters CC=nvc MPICC=mpicc OMPFLAGS=-mp 'CFLAGS=-c99 -fast -tp=native -Minfo=vect'
+mpicc -mp -c99 -fast -tp=native -Minfo=vect hib-letters.c -o hib-letters
+
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+make_hist:
+     85, Loop not vectorized: recurrence
+     99, Loop not vectorized/parallelized: contains call
+         Loop not vectorized/parallelized: not countable
+    106, Loop not vectorized/parallelized: not countable
+bar:
+    129, Loop not vectorized/parallelized: contains call
+print_hist:
+    140, Generated vector simd code for the loop containing reductions
+         129, Loop not vectorized/parallelized: contains call
+read_all:
+    159, Loop not vectorized/parallelized: contains call
+main:
+         158, Loop not vectorized/parallelized: contains call
+         140, Generated vector simd code for the loop containing reductions
+         146, Loop not vectorized/parallelized: contains call
+    210, Generated vector simd code for the loop containing reductions
+

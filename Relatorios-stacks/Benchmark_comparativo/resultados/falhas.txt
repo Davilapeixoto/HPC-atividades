@@ -1,0 +1,14 @@
+intel native grande serial: Código 1: /usr/bin/apptainer exec --cleanenv --bind /tmp/hpc-bench-a92aetmb:/tmp/hpc-bench-a92aetmb --pwd /tmp/hpc-bench-a92aetmb /home/facul/programacao/HPC-atividades/ATV-stacks/desafio-stacks/intel.sif bash -c 'export LC_ALL=C OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 I_MPI_PIN=0 OMP_DYNAMIC=FALSE; unset KMP_AFFINITY GOMP_CPU_AFFINITY OMP_PLACES OMP_PROC_BIND; . /opt/intel/oneapi/setvars.sh >/dev/null || exit $?;timeout 300s taskset -c 0 ./letters < entradas/grande.txt'
+
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+
+This executable is built with target processor feature specified, it can only be run on Intel(R) processors.
+
+intel fast grande serial: Código 1: /usr/bin/apptainer exec --cleanenv --bind /tmp/hpc-bench-a92aetmb:/tmp/hpc-bench-a92aetmb --pwd /tmp/hpc-bench-a92aetmb /home/facul/programacao/HPC-atividades/ATV-stacks/desafio-stacks/intel.sif bash -c 'export LC_ALL=C OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 I_MPI_PIN=0 OMP_DYNAMIC=FALSE; unset KMP_AFFINITY GOMP_CPU_AFFINITY OMP_PLACES OMP_PROC_BIND; . /opt/intel/oneapi/setvars.sh >/dev/null || exit $?;timeout 300s taskset -c 0 ./letters < entradas/grande.txt'
+
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+
+This executable is built with target processor feature specified, it can only be run on Intel(R) processors.
+
+Stack nvidia: Build nvidia.sif falhou (ver ambiente.txt).
+

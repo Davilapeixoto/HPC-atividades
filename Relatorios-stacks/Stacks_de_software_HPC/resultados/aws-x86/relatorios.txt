@@ -1,0 +1,2770 @@
+[gcc] $ make -B hib-letters CC=gcc MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O2 -fopt-info-vec-all'
+mpicc -fopenmp -std=c99 -O2 -fopt-info-vec-all hib-letters.c -o hib-letters
+
+hib-letters.c:98:39: optimized: loop vectorized using 8 byte vectors
+hib-letters.c:100:37: missed: couldn't vectorize loop
+hib-letters.c:100:37: missed: not vectorized: control flow in loop.
+hib-letters.c:98:13: note: vectorized 1 loops in function.
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_memset (&aux_hist.19, 0, 104);
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_GOMP_atomic_start ();
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_GOMP_atomic_end ();
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V2DI
+hib-letters.c:98:13: note: ***** The result for vector mode V16QI would be the same
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V8QI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V8QI
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V4QI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V4QI
+hib-letters.c:85:20: missed: couldn't vectorize loop
+hib-letters.c:87:19: missed: not vectorized: unsupported use in stmt.
+hib-letters.c:62:5: note: vectorized 0 loops in function.
+hib-letters.c:63:1: missed: statement clobbers memory: saved_stack.17_30 = __builtin_stack_save ();
+hib-letters.c:70:17: missed: statement clobbers memory: __builtin_memset (hist_64(D), 0, 104);
+hib-letters.c:72:5: missed: statement clobbers memory: MPI_Barrier (&ompi_mpi_comm_world);
+hib-letters.c:73:17: missed: statement clobbers memory: t0_35 = MPI_Wtime ();
+hib-letters.c:75:5: missed: statement clobbers memory: MPI_Comm_rank (&ompi_mpi_comm_world, &rank);
+hib-letters.c:76:5: missed: statement clobbers memory: MPI_Comm_size (&ompi_mpi_comm_world, &size);
+hib-letters.c:78:5: missed: statement clobbers memory: MPI_Bcast (&n, 1, &ompi_mpi_unsigned_long, 0, &ompi_mpi_comm_world);
+hib-letters.c:82:9: missed: statement clobbers memory: tamanho.3_41 = __builtin_alloca_with_align (_8, 32);
+hib-letters.c:82:24: missed: statement clobbers memory: passos.5_43 = __builtin_alloca_with_align (_8, 32);
+hib-letters.c:91:24: missed: statement clobbers memory: char_local_45 = malloc (_17);
+hib-letters.c:94:5: missed: statement clobbers memory: MPI_Scatterv (text_46(D), tamanho.3_41, passos.5_43, &ompi_mpi_char, char_local_45, _15, &ompi_mpi_char, 0, &ompi_mpi_comm_world);
+hib-letters.c:95:17: missed: statement clobbers memory: t1_49 = MPI_Wtime ();
+hib-letters.c:62:5: missed: statement clobbers memory: __builtin_GOMP_parallel (make_hist._omp_fn.0, &.omp_data_o.22, 0, 0);
+hib-letters.c:107:17: missed: statement clobbers memory: t2_61 = MPI_Wtime ();
+hib-letters.c:111:5: missed: statement clobbers memory: MPI_Reduce (&inteiro_local, &nlet, 1, &ompi_mpi_int, &ompi_mpi_op_sum, 0, &ompi_mpi_comm_world);
+hib-letters.c:112:5: missed: statement clobbers memory: MPI_Reduce (&aux_hist, hist_64(D), 26, &ompi_mpi_int, &ompi_mpi_op_sum, 0, &ompi_mpi_comm_world);
+hib-letters.c:114:17: missed: statement clobbers memory: t3_67 = MPI_Wtime ();
+hib-letters.c:117:5: missed: statement clobbers memory: MPI_Reduce (&meu, tempos_72(D), 4, &ompi_mpi_double, &ompi_mpi_op_max, 0, &ompi_mpi_comm_world);
+hib-letters.c:119:5: missed: statement clobbers memory: free (char_local_45);
+hib-letters.c:62:5: missed: statement clobbers memory: __builtin_stack_restore (saved_stack.17_30);
+hib-letters.c:92:5: missed: statement clobbers memory: __assert_fail ("char_local != NULL", "hib-letters.c", 92, &__PRETTY_FUNCTION__);
+hib-letters.c:116:12: note: ***** Analysis succeeded with vector mode V4SI
+hib-letters.c:116:12: note: SLPing BB part
+hib-letters.c:116:12: note: Costing subgraph: 
+hib-letters.c:116:12: note: node 0xf62d338 (max_nunits=2, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: op template: meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 0 meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 1 meu[1] = _20;
+hib-letters.c:116:12: note: 	stmt 2 meu[2] = _21;
+hib-letters.c:116:12: note: 	stmt 3 meu[3] = _22;
+hib-letters.c:116:12: note: 	children 0xf62d5b8
+hib-letters.c:116:12: note: node (external) 0xf62d5b8 (max_nunits=1, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: 	{ _19, _20, _21, _22 }
+hib-letters.c:116:12: note: Cost model analysis: 
+hib-letters.c:116:12: note: Cost model analysis for part in loop 0:
+  Vector cost: 32
+  Scalar cost: 48
+hib-letters.c:116:12: note: Basic block will be vectorized using SLP
+hib-letters.c:116:12: note: Vectorizing SLP tree:
+hib-letters.c:116:12: note: node 0xf62d338 (max_nunits=2, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: op template: meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 0 meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 1 meu[1] = _20;
+hib-letters.c:116:12: note: 	stmt 2 meu[2] = _21;
+hib-letters.c:116:12: note: 	stmt 3 meu[3] = _22;
+hib-letters.c:116:12: note: 	children 0xf62d5b8
+hib-letters.c:116:12: note: node (external) 0xf62d5b8 (max_nunits=1, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: 	{ _19, _20, _21, _22 }
+hib-letters.c:116:12: note: ------>vectorizing SLP node starting from: meu[0] = _19;
+hib-letters.c:116:12: note: vect_is_simple_use: operand t2_61 - t1_49, type of def: internal
+hib-letters.c:116:12: note: vect_is_simple_use: operand t3_67 - t2_61, type of def: internal
+hib-letters.c:116:12: note: vect_is_simple_use: operand t3_67 - t0_35, type of def: internal
+hib-letters.c:116:12: note: transform store. ncopies = 1
+hib-letters.c:116:12: note: create vector_type-pointer variable to type: vector(2) double  vectorizing a pointer ref: meu[0]
+hib-letters.c:116:12: note: created &meu[0]
+hib-letters.c:116:12: note: add new stmt: MEM <vector(2) double> [(double *)&meu] = _95;
+hib-letters.c:116:12: note: add new stmt: MEM <vector(2) double> [(double *)&meu + 16B] = _98;
+hib-letters.c:116:12: note: vectorizing stmts using SLP.
+hib-letters.c:116:12: optimized: basic block part vectorized using 16 byte vectors
+hib-letters.c:116:12: note: ***** The result for vector mode V16QI would be the same
+hib-letters.c:129:20: missed: couldn't vectorize loop
+hib-letters.c:129:20: missed: not vectorized: number of iterations cannot be computed.
+hib-letters.c:127:6: note: vectorized 0 loops in function.
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "#");
+hib-letters.c:132:1: note: ***** Analysis failed with vector mode VOID
+hib-letters.c:143:20: missed: couldn't vectorize loop
+hib-letters.c:143:20: missed: not vectorized: control flow in loop.
+hib-letters.c:129:20: missed: couldn't vectorize loop
+hib-letters.c:129:20: missed: not vectorized: number of iterations cannot be computed.
+hib-letters.c:140:20: missed: couldn't vectorize loop
+hib-letters.c:140:20: missed: not vectorized: unsupported data-type
+hib-letters.c:137:6: note: vectorized 0 loops in function.
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "%c : %8d (%6.2f%%) ", _54, pretmp_58, 0.0);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "%c : %8d (%6.2f%%) ", _54, pretmp_58, _13);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "#");
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "\n");
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "    %8d total\n", nlet_50);
+hib-letters.c:150:1: note: ***** Analysis failed with vector mode V4SI
+hib-letters.c:150:1: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V4SI
+hib-letters.c:159:17: missed: couldn't vectorize loop
+hib-letters.c:159:17: missed: not vectorized: control flow in loop.
+hib-letters.c:155:7: note: vectorized 0 loops in function.
+hib-letters.c:158:24: missed: statement clobbers memory: buf_15 = malloc (1048576);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:215:10: missed: statement clobbers memory: _35 = __fread_chk (_5, _43, 1, _4, stdin.28_2);
+hib-letters.c:163:26: missed: statement clobbers memory: buf_24 = realloc (buf_9, cap_22);
+hib-letters.c:163:45: missed: statement clobbers memory: __assert_fail ("buf != NULL", "hib-letters.c", 163, &__PRETTY_FUNCTION__);
+hib-letters.c:158:37: missed: statement clobbers memory: __assert_fail ("buf != NULL", "hib-letters.c", 158, &__PRETTY_FUNCTION__);
+hib-letters.c:155:7: note: ***** Analysis failed with vector mode V2DI
+hib-letters.c:155:7: note: ***** The result for vector mode V16QI would be the same
+hib-letters.c:155:7: note: ***** Re-trying analysis with vector mode V8QI
+hib-letters.c:160:11: note: ***** Analysis failed with vector mode V8QI
+hib-letters.c:160:11: note: ***** Re-trying analysis with vector mode V4QI
+hib-letters.c:160:11: note: ***** Analysis failed with vector mode V4QI
+hib-letters.c:210:24: missed: couldn't vectorize loop
+hib-letters.c:210:24: missed: not vectorized: unsupported data-type
+hib-letters.c:179:5: note: vectorized 0 loops in function.
+hib-letters.c:183:5: missed: statement clobbers memory: MPI_Init_thread (0B, 0B, 1, &previsao);
+hib-letters.c:186:9: missed: statement clobbers memory: MPI_Abort (&ompi_mpi_comm_world, 1);
+hib-letters.c:192:5: missed: statement clobbers memory: MPI_Comm_rank (&ompi_mpi_comm_world, &rank);
+hib-letters.c:197:25: missed: statement clobbers memory: text_27 = read_all (&len);
+hib-letters.c:200:22: missed: statement clobbers memory: nlet_29 = make_hist (text_13, prephitmp_31, &hist, &tempos);
+hib-letters.c:202:5: missed: statement clobbers memory: MPI_Finalize ();
+hib-letters.c:205:9: missed: statement clobbers memory: print_hist (&hist);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.33_6, 2, "Execution time %.6f s\n", _5);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.34_10, 2, "Phases %.6f %.6f %.6f s\n", _9, _8, _7);
+hib-letters.c:213:9: missed: statement clobbers memory: free (text_13);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.35_12, 2, "ERRO: make_hist() devolveu %d letras, mas o histograma soma %d\n", nlet_29, soma_45);
+hib-letters.c:179:5: note: ***** Analysis failed with vector mode V4SI
+hib-letters.c:179:5: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V4SI
+
+[gcc] $ make -B hib-letters CC=gcc MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O3 -fopt-info-vec-all'
+mpicc -fopenmp -std=c99 -O3 -fopt-info-vec-all hib-letters.c -o hib-letters
+
+hib-letters.c:98:39: optimized: loop vectorized using 16 byte vectors
+hib-letters.c:98:39: optimized: loop vectorized using 8 byte vectors
+hib-letters.c:100:37: missed: couldn't vectorize loop
+hib-letters.c:100:37: missed: not vectorized: control flow in loop.
+hib-letters.c:98:13: note: vectorized 1 loops in function.
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_memset (&aux_hist.19, 0, 104);
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_GOMP_atomic_start ();
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_GOMP_atomic_end ();
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V2DI
+hib-letters.c:98:13: note: ***** The result for vector mode V16QI would be the same
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V8QI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V8QI
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V4QI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V4QI
+hib-letters.c:85:20: missed: couldn't vectorize loop
+hib-letters.c:87:19: missed: not vectorized: unsupported use in stmt.
+hib-letters.c:62:5: note: vectorized 0 loops in function.
+hib-letters.c:63:1: missed: statement clobbers memory: saved_stack.17_30 = __builtin_stack_save ();
+hib-letters.c:70:17: missed: statement clobbers memory: __builtin_memset (hist_64(D), 0, 104);
+hib-letters.c:72:5: missed: statement clobbers memory: MPI_Barrier (&ompi_mpi_comm_world);
+hib-letters.c:73:17: missed: statement clobbers memory: t0_35 = MPI_Wtime ();
+hib-letters.c:75:5: missed: statement clobbers memory: MPI_Comm_rank (&ompi_mpi_comm_world, &rank);
+hib-letters.c:76:5: missed: statement clobbers memory: MPI_Comm_size (&ompi_mpi_comm_world, &size);
+hib-letters.c:78:5: missed: statement clobbers memory: MPI_Bcast (&n, 1, &ompi_mpi_unsigned_long, 0, &ompi_mpi_comm_world);
+hib-letters.c:82:9: missed: statement clobbers memory: tamanho.3_41 = __builtin_alloca_with_align (_8, 32);
+hib-letters.c:82:24: missed: statement clobbers memory: passos.5_43 = __builtin_alloca_with_align (_8, 32);
+hib-letters.c:91:24: missed: statement clobbers memory: char_local_45 = malloc (_17);
+hib-letters.c:94:5: missed: statement clobbers memory: MPI_Scatterv (text_46(D), tamanho.3_41, passos.5_43, &ompi_mpi_char, char_local_45, _15, &ompi_mpi_char, 0, &ompi_mpi_comm_world);
+hib-letters.c:95:17: missed: statement clobbers memory: t1_49 = MPI_Wtime ();
+hib-letters.c:62:5: missed: statement clobbers memory: __builtin_GOMP_parallel (make_hist._omp_fn.0, &.omp_data_o.22, 0, 0);
+hib-letters.c:107:17: missed: statement clobbers memory: t2_61 = MPI_Wtime ();
+hib-letters.c:111:5: missed: statement clobbers memory: MPI_Reduce (&inteiro_local, &nlet, 1, &ompi_mpi_int, &ompi_mpi_op_sum, 0, &ompi_mpi_comm_world);
+hib-letters.c:112:5: missed: statement clobbers memory: MPI_Reduce (&aux_hist, hist_64(D), 26, &ompi_mpi_int, &ompi_mpi_op_sum, 0, &ompi_mpi_comm_world);
+hib-letters.c:114:17: missed: statement clobbers memory: t3_67 = MPI_Wtime ();
+hib-letters.c:117:5: missed: statement clobbers memory: MPI_Reduce (&meu, tempos_72(D), 4, &ompi_mpi_double, &ompi_mpi_op_max, 0, &ompi_mpi_comm_world);
+hib-letters.c:119:5: missed: statement clobbers memory: free (char_local_45);
+hib-letters.c:62:5: missed: statement clobbers memory: __builtin_stack_restore (saved_stack.17_30);
+hib-letters.c:92:5: missed: statement clobbers memory: __assert_fail ("char_local != NULL", "hib-letters.c", 92, &__PRETTY_FUNCTION__);
+hib-letters.c:116:12: note: ***** Analysis succeeded with vector mode V4SI
+hib-letters.c:116:12: note: SLPing BB part
+hib-letters.c:116:12: note: Costing subgraph: 
+hib-letters.c:116:12: note: node 0xa0f55c8 (max_nunits=2, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: op template: meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 0 meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 1 meu[1] = _20;
+hib-letters.c:116:12: note: 	stmt 2 meu[2] = _21;
+hib-letters.c:116:12: note: 	stmt 3 meu[3] = _22;
+hib-letters.c:116:12: note: 	children 0xa0f5848
+hib-letters.c:116:12: note: node (external) 0xa0f5848 (max_nunits=1, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: 	{ _19, _20, _21, _22 }
+hib-letters.c:116:12: note: Cost model analysis: 
+hib-letters.c:116:12: note: Cost model analysis for part in loop 0:
+  Vector cost: 32
+  Scalar cost: 48
+hib-letters.c:116:12: note: Basic block will be vectorized using SLP
+hib-letters.c:116:12: note: Vectorizing SLP tree:
+hib-letters.c:116:12: note: node 0xa0f55c8 (max_nunits=2, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: op template: meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 0 meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 1 meu[1] = _20;
+hib-letters.c:116:12: note: 	stmt 2 meu[2] = _21;
+hib-letters.c:116:12: note: 	stmt 3 meu[3] = _22;
+hib-letters.c:116:12: note: 	children 0xa0f5848
+hib-letters.c:116:12: note: node (external) 0xa0f5848 (max_nunits=1, refcnt=1) vector(2) double
+hib-letters.c:116:12: note: 	{ _19, _20, _21, _22 }
+hib-letters.c:116:12: note: ------>vectorizing SLP node starting from: meu[0] = _19;
+hib-letters.c:116:12: note: vect_is_simple_use: operand t2_61 - t1_49, type of def: internal
+hib-letters.c:116:12: note: vect_is_simple_use: operand t3_67 - t2_61, type of def: internal
+hib-letters.c:116:12: note: vect_is_simple_use: operand t3_67 - t0_35, type of def: internal
+hib-letters.c:116:12: note: transform store. ncopies = 1
+hib-letters.c:116:12: note: create vector_type-pointer variable to type: vector(2) double  vectorizing a pointer ref: meu[0]
+hib-letters.c:116:12: note: created &meu[0]
+hib-letters.c:116:12: note: add new stmt: MEM <vector(2) double> [(double *)&meu] = _95;
+hib-letters.c:116:12: note: add new stmt: MEM <vector(2) double> [(double *)&meu + 16B] = _98;
+hib-letters.c:116:12: note: vectorizing stmts using SLP.
+hib-letters.c:116:12: optimized: basic block part vectorized using 16 byte vectors
+hib-letters.c:116:12: note: ***** The result for vector mode V16QI would be the same
+hib-letters.c:129:20: missed: couldn't vectorize loop
+hib-letters.c:129:20: missed: not vectorized: number of iterations cannot be computed.
+hib-letters.c:127:6: note: vectorized 0 loops in function.
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "#");
+hib-letters.c:132:1: note: ***** Analysis failed with vector mode VOID
+hib-letters.c:143:20: missed: couldn't vectorize loop
+hib-letters.c:143:20: missed: not vectorized: control flow in loop.
+hib-letters.c:129:20: missed: couldn't vectorize loop
+hib-letters.c:129:20: missed: not vectorized: number of iterations cannot be computed.
+hib-letters.c:140:20: optimized: loop vectorized using 16 byte vectors
+hib-letters.c:140:20: optimized: loop vectorized using 8 byte vectors
+hib-letters.c:137:6: note: vectorized 1 loops in function.
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "%c : %8d (%6.2f%%) ", _66, pretmp_70, 0.0);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "%c : %8d (%6.2f%%) ", _66, pretmp_70, _13);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "#");
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "\n");
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "    %8d total\n", _88);
+hib-letters.c:150:1: note: ***** Analysis failed with vector mode V4SI
+hib-letters.c:150:1: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V4SI
+hib-letters.c:159:17: missed: couldn't vectorize loop
+hib-letters.c:159:17: missed: not vectorized: control flow in loop.
+hib-letters.c:155:7: note: vectorized 0 loops in function.
+hib-letters.c:158:24: missed: statement clobbers memory: buf_15 = malloc (1048576);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:215:10: missed: statement clobbers memory: _35 = __fread_chk (_5, _43, 1, _4, stdin.28_2);
+hib-letters.c:163:26: missed: statement clobbers memory: buf_24 = realloc (buf_9, cap_22);
+hib-letters.c:163:45: missed: statement clobbers memory: __assert_fail ("buf != NULL", "hib-letters.c", 163, &__PRETTY_FUNCTION__);
+hib-letters.c:158:37: missed: statement clobbers memory: __assert_fail ("buf != NULL", "hib-letters.c", 158, &__PRETTY_FUNCTION__);
+hib-letters.c:155:7: note: ***** Analysis failed with vector mode V2DI
+hib-letters.c:155:7: note: ***** The result for vector mode V16QI would be the same
+hib-letters.c:155:7: note: ***** Re-trying analysis with vector mode V8QI
+hib-letters.c:160:11: note: ***** Analysis failed with vector mode V8QI
+hib-letters.c:160:11: note: ***** Re-trying analysis with vector mode V4QI
+hib-letters.c:160:11: note: ***** Analysis failed with vector mode V4QI
+hib-letters.c:210:24: optimized: loop vectorized using 16 byte vectors
+hib-letters.c:210:24: optimized: loop vectorized using 8 byte vectors
+hib-letters.c:179:5: note: vectorized 1 loops in function.
+hib-letters.c:183:5: missed: statement clobbers memory: MPI_Init_thread (0B, 0B, 1, &previsao);
+hib-letters.c:186:9: missed: statement clobbers memory: MPI_Abort (&ompi_mpi_comm_world, 1);
+hib-letters.c:192:5: missed: statement clobbers memory: MPI_Comm_rank (&ompi_mpi_comm_world, &rank);
+hib-letters.c:197:25: missed: statement clobbers memory: text_27 = read_all (&len);
+hib-letters.c:200:22: missed: statement clobbers memory: nlet_29 = make_hist (text_13, prephitmp_31, &hist, &tempos);
+hib-letters.c:202:5: missed: statement clobbers memory: MPI_Finalize ();
+hib-letters.c:205:9: missed: statement clobbers memory: print_hist (&hist);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.33_6, 2, "Execution time %.6f s\n", _5);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.34_10, 2, "Phases %.6f %.6f %.6f s\n", _9, _8, _7);
+hib-letters.c:213:9: missed: statement clobbers memory: free (text_13);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.35_12, 2, "ERRO: make_hist() devolveu %d letras, mas o histograma soma %d\n", nlet_29, _83);
+hib-letters.c:179:5: note: ***** Analysis failed with vector mode V4SI
+hib-letters.c:179:5: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V4SI
+
+[gcc] $ make -B hib-letters CC=gcc MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O3 -march=native -fopt-info-vec-all'
+mpicc -fopenmp -std=c99 -O3 -march=native -fopt-info-vec-all hib-letters.c -o hib-letters
+
+hib-letters.c:98:39: optimized: loop vectorized using 32 byte vectors
+hib-letters.c:100:37: missed: couldn't vectorize loop
+hib-letters.c:100:37: missed: not vectorized: control flow in loop.
+hib-letters.c:98:13: note: vectorized 1 loops in function.
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_memset (&aux_hist.19, 0, 104);
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_GOMP_atomic_start ();
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_GOMP_atomic_end ();
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V4DI
+hib-letters.c:98:13: note: ***** The result for vector mode V32QI would be the same
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V16QI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V16QI
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V8QI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V8QI
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V4QI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V4QI
+hib-letters.c:85:20: missed: couldn't vectorize loop
+hib-letters.c:87:19: missed: not vectorized: unsupported use in stmt.
+hib-letters.c:62:5: note: vectorized 0 loops in function.
+hib-letters.c:63:1: missed: statement clobbers memory: saved_stack.17_30 = __builtin_stack_save ();
+hib-letters.c:70:17: missed: statement clobbers memory: __builtin_memset (hist_64(D), 0, 104);
+hib-letters.c:72:5: missed: statement clobbers memory: MPI_Barrier (&ompi_mpi_comm_world);
+hib-letters.c:73:17: missed: statement clobbers memory: t0_35 = MPI_Wtime ();
+hib-letters.c:75:5: missed: statement clobbers memory: MPI_Comm_rank (&ompi_mpi_comm_world, &rank);
+hib-letters.c:76:5: missed: statement clobbers memory: MPI_Comm_size (&ompi_mpi_comm_world, &size);
+hib-letters.c:78:5: missed: statement clobbers memory: MPI_Bcast (&n, 1, &ompi_mpi_unsigned_long, 0, &ompi_mpi_comm_world);
+hib-letters.c:82:9: missed: statement clobbers memory: tamanho.3_41 = __builtin_alloca_with_align (_8, 32);
+hib-letters.c:82:24: missed: statement clobbers memory: passos.5_43 = __builtin_alloca_with_align (_8, 32);
+hib-letters.c:91:24: missed: statement clobbers memory: char_local_45 = malloc (_17);
+hib-letters.c:94:5: missed: statement clobbers memory: MPI_Scatterv (text_46(D), tamanho.3_41, passos.5_43, &ompi_mpi_char, char_local_45, _15, &ompi_mpi_char, 0, &ompi_mpi_comm_world);
+hib-letters.c:95:17: missed: statement clobbers memory: t1_49 = MPI_Wtime ();
+hib-letters.c:62:5: missed: statement clobbers memory: __builtin_GOMP_parallel (make_hist._omp_fn.0, &.omp_data_o.22, 0, 0);
+hib-letters.c:107:17: missed: statement clobbers memory: t2_61 = MPI_Wtime ();
+hib-letters.c:111:5: missed: statement clobbers memory: MPI_Reduce (&inteiro_local, &nlet, 1, &ompi_mpi_int, &ompi_mpi_op_sum, 0, &ompi_mpi_comm_world);
+hib-letters.c:112:5: missed: statement clobbers memory: MPI_Reduce (&aux_hist, hist_64(D), 26, &ompi_mpi_int, &ompi_mpi_op_sum, 0, &ompi_mpi_comm_world);
+hib-letters.c:114:17: missed: statement clobbers memory: t3_67 = MPI_Wtime ();
+hib-letters.c:117:5: missed: statement clobbers memory: MPI_Reduce (&meu, tempos_72(D), 4, &ompi_mpi_double, &ompi_mpi_op_max, 0, &ompi_mpi_comm_world);
+hib-letters.c:119:5: missed: statement clobbers memory: free (char_local_45);
+hib-letters.c:62:5: missed: statement clobbers memory: __builtin_stack_restore (saved_stack.17_30);
+hib-letters.c:92:5: missed: statement clobbers memory: __assert_fail ("char_local != NULL", "hib-letters.c", 92, &__PRETTY_FUNCTION__);
+hib-letters.c:116:12: note: ***** Analysis succeeded with vector mode V8SI
+hib-letters.c:116:12: note: SLPing BB part
+hib-letters.c:116:12: note: Costing subgraph: 
+hib-letters.c:116:12: note: node 0x179af278 (max_nunits=4, refcnt=1) vector(4) double
+hib-letters.c:116:12: note: op template: meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 0 meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 1 meu[1] = _20;
+hib-letters.c:116:12: note: 	stmt 2 meu[2] = _21;
+hib-letters.c:116:12: note: 	stmt 3 meu[3] = _22;
+hib-letters.c:116:12: note: 	children 0x179af4f8
+hib-letters.c:116:12: note: node (external) 0x179af4f8 (max_nunits=1, refcnt=1) vector(4) double
+hib-letters.c:116:12: note: 	{ _19, _20, _21, _22 }
+hib-letters.c:116:12: note: Cost model analysis: 
+hib-letters.c:116:12: note: Cost model analysis for part in loop 0:
+  Vector cost: 40
+  Scalar cost: 64
+hib-letters.c:116:12: note: Basic block will be vectorized using SLP
+hib-letters.c:116:12: note: Vectorizing SLP tree:
+hib-letters.c:116:12: note: node 0x179af278 (max_nunits=4, refcnt=1) vector(4) double
+hib-letters.c:116:12: note: op template: meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 0 meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 1 meu[1] = _20;
+hib-letters.c:116:12: note: 	stmt 2 meu[2] = _21;
+hib-letters.c:116:12: note: 	stmt 3 meu[3] = _22;
+hib-letters.c:116:12: note: 	children 0x179af4f8
+hib-letters.c:116:12: note: node (external) 0x179af4f8 (max_nunits=1, refcnt=1) vector(4) double
+hib-letters.c:116:12: note: 	{ _19, _20, _21, _22 }
+hib-letters.c:116:12: note: ------>vectorizing SLP node starting from: meu[0] = _19;
+hib-letters.c:116:12: note: vect_is_simple_use: operand t2_61 - t1_49, type of def: internal
+hib-letters.c:116:12: note: vect_is_simple_use: operand t3_67 - t2_61, type of def: internal
+hib-letters.c:116:12: note: vect_is_simple_use: operand t3_67 - t0_35, type of def: internal
+hib-letters.c:116:12: note: transform store. ncopies = 1
+hib-letters.c:116:12: note: create vector_type-pointer variable to type: vector(4) double  vectorizing a pointer ref: meu[0]
+hib-letters.c:116:12: note: created &meu[0]
+hib-letters.c:116:12: note: add new stmt: MEM <vector(4) double> [(double *)&meu] = _1;
+hib-letters.c:116:12: note: vectorizing stmts using SLP.
+hib-letters.c:116:12: optimized: basic block part vectorized using 32 byte vectors
+hib-letters.c:116:12: note: ***** The result for vector mode V32QI would be the same
+hib-letters.c:129:20: missed: couldn't vectorize loop
+hib-letters.c:129:20: missed: not vectorized: number of iterations cannot be computed.
+hib-letters.c:127:6: note: vectorized 0 loops in function.
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "#");
+hib-letters.c:132:1: note: ***** Analysis failed with vector mode VOID
+hib-letters.c:143:20: missed: couldn't vectorize loop
+hib-letters.c:143:20: missed: not vectorized: control flow in loop.
+hib-letters.c:129:20: missed: couldn't vectorize loop
+hib-letters.c:129:20: missed: not vectorized: number of iterations cannot be computed.
+hib-letters.c:140:20: optimized: loop vectorized using 32 byte vectors
+hib-letters.c:137:6: note: vectorized 1 loops in function.
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "%c : %8d (%6.2f%%) ", _66, pretmp_70, 0.0);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "%c : %8d (%6.2f%%) ", _66, pretmp_70, _13);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "#");
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "\n");
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "    %8d total\n", nlet_21);
+hib-letters.c:150:1: note: ***** Analysis failed with vector mode V8SI
+hib-letters.c:150:1: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V8SI
+hib-letters.c:159:17: missed: couldn't vectorize loop
+hib-letters.c:159:17: missed: not vectorized: control flow in loop.
+hib-letters.c:155:7: note: vectorized 0 loops in function.
+hib-letters.c:158:24: missed: statement clobbers memory: buf_15 = malloc (1048576);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:215:10: missed: statement clobbers memory: _35 = __fread_chk (_5, _43, 1, _4, stdin.28_2);
+hib-letters.c:163:26: missed: statement clobbers memory: buf_24 = realloc (buf_9, cap_22);
+hib-letters.c:163:45: missed: statement clobbers memory: __assert_fail ("buf != NULL", "hib-letters.c", 163, &__PRETTY_FUNCTION__);
+hib-letters.c:158:37: missed: statement clobbers memory: __assert_fail ("buf != NULL", "hib-letters.c", 158, &__PRETTY_FUNCTION__);
+hib-letters.c:155:7: note: ***** Analysis failed with vector mode V4DI
+hib-letters.c:155:7: note: ***** The result for vector mode V32QI would be the same
+hib-letters.c:155:7: note: ***** Re-trying analysis with vector mode V16QI
+hib-letters.c:155:7: note: ***** Analysis failed with vector mode V16QI
+hib-letters.c:155:7: note: ***** Re-trying analysis with vector mode V8QI
+hib-letters.c:160:11: note: ***** Analysis failed with vector mode V8QI
+hib-letters.c:160:11: note: ***** Re-trying analysis with vector mode V4QI
+hib-letters.c:160:11: note: ***** Analysis failed with vector mode V4QI
+hib-letters.c:210:24: optimized: loop vectorized using 32 byte vectors
+hib-letters.c:179:5: note: vectorized 1 loops in function.
+hib-letters.c:183:5: missed: statement clobbers memory: MPI_Init_thread (0B, 0B, 1, &previsao);
+hib-letters.c:186:9: missed: statement clobbers memory: MPI_Abort (&ompi_mpi_comm_world, 1);
+hib-letters.c:192:5: missed: statement clobbers memory: MPI_Comm_rank (&ompi_mpi_comm_world, &rank);
+hib-letters.c:197:25: missed: statement clobbers memory: text_27 = read_all (&len);
+hib-letters.c:200:22: missed: statement clobbers memory: nlet_29 = make_hist (text_13, prephitmp_31, &hist, &tempos);
+hib-letters.c:202:5: missed: statement clobbers memory: MPI_Finalize ();
+hib-letters.c:205:9: missed: statement clobbers memory: print_hist (&hist);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.33_6, 2, "Execution time %.6f s\n", _5);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.34_10, 2, "Phases %.6f %.6f %.6f s\n", _9, _8, _7);
+hib-letters.c:213:9: missed: statement clobbers memory: free (text_13);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.35_12, 2, "ERRO: make_hist() devolveu %d letras, mas o histograma soma %d\n", nlet_29, soma_51);
+hib-letters.c:179:5: note: ***** Analysis failed with vector mode V8SI
+hib-letters.c:179:5: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V8SI
+
+[gcc] $ make -B hib-letters CC=gcc MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O3 -march=native -ffast-math -fopt-info-vec-all'
+mpicc -fopenmp -std=c99 -O3 -march=native -ffast-math -fopt-info-vec-all hib-letters.c -o hib-letters
+
+hib-letters.c:98:39: optimized: loop vectorized using 32 byte vectors
+hib-letters.c:100:37: missed: couldn't vectorize loop
+hib-letters.c:100:37: missed: not vectorized: control flow in loop.
+hib-letters.c:98:13: note: vectorized 1 loops in function.
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_memset (&aux_hist.19, 0, 104);
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_GOMP_atomic_start ();
+hib-letters.c:98:13: missed: statement clobbers memory: __builtin_GOMP_atomic_end ();
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V4DI
+hib-letters.c:98:13: note: ***** The result for vector mode V32QI would be the same
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V16QI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V16QI
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V8QI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V8QI
+hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V4QI
+hib-letters.c:98:13: note: ***** Analysis failed with vector mode V4QI
+hib-letters.c:85:20: missed: couldn't vectorize loop
+hib-letters.c:87:19: missed: not vectorized: unsupported use in stmt.
+hib-letters.c:62:5: note: vectorized 0 loops in function.
+hib-letters.c:63:1: missed: statement clobbers memory: saved_stack.17_30 = __builtin_stack_save ();
+hib-letters.c:70:17: missed: statement clobbers memory: __builtin_memset (hist_64(D), 0, 104);
+hib-letters.c:72:5: missed: statement clobbers memory: MPI_Barrier (&ompi_mpi_comm_world);
+hib-letters.c:73:17: missed: statement clobbers memory: t0_35 = MPI_Wtime ();
+hib-letters.c:75:5: missed: statement clobbers memory: MPI_Comm_rank (&ompi_mpi_comm_world, &rank);
+hib-letters.c:76:5: missed: statement clobbers memory: MPI_Comm_size (&ompi_mpi_comm_world, &size);
+hib-letters.c:78:5: missed: statement clobbers memory: MPI_Bcast (&n, 1, &ompi_mpi_unsigned_long, 0, &ompi_mpi_comm_world);
+hib-letters.c:82:9: missed: statement clobbers memory: tamanho.3_41 = __builtin_alloca_with_align (_8, 32);
+hib-letters.c:82:24: missed: statement clobbers memory: passos.5_43 = __builtin_alloca_with_align (_8, 32);
+hib-letters.c:91:24: missed: statement clobbers memory: char_local_45 = malloc (_17);
+hib-letters.c:94:5: missed: statement clobbers memory: MPI_Scatterv (text_46(D), tamanho.3_41, passos.5_43, &ompi_mpi_char, char_local_45, _15, &ompi_mpi_char, 0, &ompi_mpi_comm_world);
+hib-letters.c:95:17: missed: statement clobbers memory: t1_49 = MPI_Wtime ();
+hib-letters.c:62:5: missed: statement clobbers memory: __builtin_GOMP_parallel (make_hist._omp_fn.0, &.omp_data_o.22, 0, 0);
+hib-letters.c:107:17: missed: statement clobbers memory: t2_61 = MPI_Wtime ();
+hib-letters.c:111:5: missed: statement clobbers memory: MPI_Reduce (&inteiro_local, &nlet, 1, &ompi_mpi_int, &ompi_mpi_op_sum, 0, &ompi_mpi_comm_world);
+hib-letters.c:112:5: missed: statement clobbers memory: MPI_Reduce (&aux_hist, hist_64(D), 26, &ompi_mpi_int, &ompi_mpi_op_sum, 0, &ompi_mpi_comm_world);
+hib-letters.c:114:17: missed: statement clobbers memory: t3_67 = MPI_Wtime ();
+hib-letters.c:117:5: missed: statement clobbers memory: MPI_Reduce (&meu, tempos_72(D), 4, &ompi_mpi_double, &ompi_mpi_op_max, 0, &ompi_mpi_comm_world);
+hib-letters.c:119:5: missed: statement clobbers memory: free (char_local_45);
+hib-letters.c:62:5: missed: statement clobbers memory: __builtin_stack_restore (saved_stack.17_30);
+hib-letters.c:92:5: missed: statement clobbers memory: __assert_fail ("char_local != NULL", "hib-letters.c", 92, &__PRETTY_FUNCTION__);
+hib-letters.c:116:12: note: ***** Analysis succeeded with vector mode V8SI
+hib-letters.c:116:12: note: SLPing BB part
+hib-letters.c:116:12: note: Costing subgraph: 
+hib-letters.c:116:12: note: node 0x28fe3808 (max_nunits=4, refcnt=1) vector(4) double
+hib-letters.c:116:12: note: op template: meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 0 meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 1 meu[1] = _20;
+hib-letters.c:116:12: note: 	stmt 2 meu[2] = _21;
+hib-letters.c:116:12: note: 	stmt 3 meu[3] = _22;
+hib-letters.c:116:12: note: 	children 0x28fe3a88
+hib-letters.c:116:12: note: node (external) 0x28fe3a88 (max_nunits=1, refcnt=1) vector(4) double
+hib-letters.c:116:12: note: 	{ _19, _20, _21, _22 }
+hib-letters.c:116:12: note: Cost model analysis: 
+hib-letters.c:116:12: note: Cost model analysis for part in loop 0:
+  Vector cost: 40
+  Scalar cost: 64
+hib-letters.c:116:12: note: Basic block will be vectorized using SLP
+hib-letters.c:116:12: note: Vectorizing SLP tree:
+hib-letters.c:116:12: note: node 0x28fe3808 (max_nunits=4, refcnt=1) vector(4) double
+hib-letters.c:116:12: note: op template: meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 0 meu[0] = _19;
+hib-letters.c:116:12: note: 	stmt 1 meu[1] = _20;
+hib-letters.c:116:12: note: 	stmt 2 meu[2] = _21;
+hib-letters.c:116:12: note: 	stmt 3 meu[3] = _22;
+hib-letters.c:116:12: note: 	children 0x28fe3a88
+hib-letters.c:116:12: note: node (external) 0x28fe3a88 (max_nunits=1, refcnt=1) vector(4) double
+hib-letters.c:116:12: note: 	{ _19, _20, _21, _22 }
+hib-letters.c:116:12: note: ------>vectorizing SLP node starting from: meu[0] = _19;
+hib-letters.c:116:12: note: vect_is_simple_use: operand t2_61 - t1_49, type of def: internal
+hib-letters.c:116:12: note: vect_is_simple_use: operand t3_67 - t2_61, type of def: internal
+hib-letters.c:116:12: note: vect_is_simple_use: operand t3_67 - t0_35, type of def: internal
+hib-letters.c:116:12: note: transform store. ncopies = 1
+hib-letters.c:116:12: note: create vector_type-pointer variable to type: vector(4) double  vectorizing a pointer ref: meu[0]
+hib-letters.c:116:12: note: created &meu[0]
+hib-letters.c:116:12: note: add new stmt: MEM <vector(4) double> [(double *)&meu] = _1;
+hib-letters.c:116:12: note: vectorizing stmts using SLP.
+hib-letters.c:116:12: optimized: basic block part vectorized using 32 byte vectors
+hib-letters.c:116:12: note: ***** The result for vector mode V32QI would be the same
+hib-letters.c:129:20: missed: couldn't vectorize loop
+hib-letters.c:129:20: missed: not vectorized: number of iterations cannot be computed.
+hib-letters.c:127:6: note: vectorized 0 loops in function.
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "#");
+hib-letters.c:132:1: note: ***** Analysis failed with vector mode VOID
+hib-letters.c:143:20: missed: couldn't vectorize loop
+hib-letters.c:143:20: missed: not vectorized: control flow in loop.
+hib-letters.c:129:20: missed: couldn't vectorize loop
+hib-letters.c:129:20: missed: not vectorized: number of iterations cannot be computed.
+hib-letters.c:140:20: optimized: loop vectorized using 32 byte vectors
+hib-letters.c:137:6: note: vectorized 1 loops in function.
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "%c : %8d (%6.2f%%) ", _69, pretmp_73, 0.0);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "%c : %8d (%6.2f%%) ", _69, pretmp_73, _13);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "#");
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "\n");
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "    %8d total\n", nlet_24);
+hib-letters.c:150:1: note: ***** Analysis failed with vector mode V8SI
+hib-letters.c:150:1: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V8SI
+hib-letters.c:159:17: missed: couldn't vectorize loop
+hib-letters.c:159:17: missed: not vectorized: control flow in loop.
+hib-letters.c:155:7: note: vectorized 0 loops in function.
+hib-letters.c:158:24: missed: statement clobbers memory: buf_15 = malloc (1048576);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:215:10: missed: statement clobbers memory: _35 = __fread_chk (_5, _43, 1, _4, stdin.28_2);
+hib-letters.c:163:26: missed: statement clobbers memory: buf_24 = realloc (buf_9, cap_22);
+hib-letters.c:163:45: missed: statement clobbers memory: __assert_fail ("buf != NULL", "hib-letters.c", 163, &__PRETTY_FUNCTION__);
+hib-letters.c:158:37: missed: statement clobbers memory: __assert_fail ("buf != NULL", "hib-letters.c", 158, &__PRETTY_FUNCTION__);
+hib-letters.c:155:7: note: ***** Analysis failed with vector mode V4DI
+hib-letters.c:155:7: note: ***** The result for vector mode V32QI would be the same
+hib-letters.c:155:7: note: ***** Re-trying analysis with vector mode V16QI
+hib-letters.c:155:7: note: ***** Analysis failed with vector mode V16QI
+hib-letters.c:155:7: note: ***** Re-trying analysis with vector mode V8QI
+hib-letters.c:160:11: note: ***** Analysis failed with vector mode V8QI
+hib-letters.c:160:11: note: ***** Re-trying analysis with vector mode V4QI
+hib-letters.c:160:11: note: ***** Analysis failed with vector mode V4QI
+hib-letters.c:210:24: optimized: loop vectorized using 32 byte vectors
+hib-letters.c:179:5: note: vectorized 1 loops in function.
+hib-letters.c:183:5: missed: statement clobbers memory: MPI_Init_thread (0B, 0B, 1, &previsao);
+hib-letters.c:186:9: missed: statement clobbers memory: MPI_Abort (&ompi_mpi_comm_world, 1);
+hib-letters.c:192:5: missed: statement clobbers memory: MPI_Comm_rank (&ompi_mpi_comm_world, &rank);
+hib-letters.c:197:25: missed: statement clobbers memory: text_27 = read_all (&len);
+hib-letters.c:200:22: missed: statement clobbers memory: nlet_29 = make_hist (text_13, prephitmp_31, &hist, &tempos);
+hib-letters.c:202:5: missed: statement clobbers memory: MPI_Finalize ();
+hib-letters.c:205:9: missed: statement clobbers memory: print_hist (&hist);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.33_6, 2, "Execution time %.6f s\n", _5);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.34_10, 2, "Phases %.6f %.6f %.6f s\n", _9, _8, _7);
+hib-letters.c:213:9: missed: statement clobbers memory: free (text_13);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.35_12, 2, "ERRO: make_hist() devolveu %d letras, mas o histograma soma %d\n", nlet_29, soma_51);
+hib-letters.c:179:5: note: ***** Analysis failed with vector mode V8SI
+hib-letters.c:179:5: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V8SI
+
+[llvm] $ make -B hib-letters CC=clang MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O2 -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize'
+mpicc -fopenmp -std=c99 -O2 -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize hib-letters.c -o hib-letters
+
+hib-letters.c:85:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+   85 |     for(int j=0; j < size; j++){
+      |     ^
+hib-letters.c:85:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:98:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+   98 |     #pragma omp parallel for reduction(+:nlet, aux_hist[:ALPHA_LEN])
+      |     ^
+hib-letters.c:104:13: remark: loop not vectorized: cannot identify array bounds [-Rpass-analysis=loop-vectorize]
+  104 |             aux_hist[idx]++;
+      |             ^
+hib-letters.c:98:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+   98 |     #pragma omp parallel for reduction(+:nlet, aux_hist[:ALPHA_LEN])
+      |     ^
+hib-letters.c:130:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+  130 |         printf("#");
+      |         ^
+hib-letters.c:129:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+  129 |     for (int i=0; i<len*freq/100; i++) {
+      |     ^
+hib-letters.c:129:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:130:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+  130 |         printf("#");
+      |         ^
+hib-letters.c:129:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+  129 |     for (int i=0; i<len*freq/100; i++) {
+      |     ^
+hib-letters.c:129:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:163:45: remark: loop not vectorized: control flow cannot be substituted for a select [-Rpass-analysis=loop-vectorize]
+  163 |             buf = (char*)realloc(buf, cap); assert(buf != NULL);
+      |                                             ^
+hib-letters.c:159:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+  159 |     while ((r = fread(buf + n, 1, cap - n - 1, stdin)) > 0) {
+      |     ^
+hib-letters.c:159:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+hib-letters.c:159:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+
+[llvm] $ make -B hib-letters CC=clang MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O3 -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize'
+mpicc -fopenmp -std=c99 -O3 -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize hib-letters.c -o hib-letters
+
+hib-letters.c:85:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+   85 |     for(int j=0; j < size; j++){
+      |     ^
+hib-letters.c:85:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:98:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+   98 |     #pragma omp parallel for reduction(+:nlet, aux_hist[:ALPHA_LEN])
+      |     ^
+hib-letters.c:104:13: remark: loop not vectorized: cannot identify array bounds [-Rpass-analysis=loop-vectorize]
+  104 |             aux_hist[idx]++;
+      |             ^
+hib-letters.c:98:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+   98 |     #pragma omp parallel for reduction(+:nlet, aux_hist[:ALPHA_LEN])
+      |     ^
+hib-letters.c:130:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+  130 |         printf("#");
+      |         ^
+hib-letters.c:129:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+  129 |     for (int i=0; i<len*freq/100; i++) {
+      |     ^
+hib-letters.c:129:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:130:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+  130 |         printf("#");
+      |         ^
+hib-letters.c:129:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+  129 |     for (int i=0; i<len*freq/100; i++) {
+      |     ^
+hib-letters.c:129:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:163:45: remark: loop not vectorized: control flow cannot be substituted for a select [-Rpass-analysis=loop-vectorize]
+  163 |             buf = (char*)realloc(buf, cap); assert(buf != NULL);
+      |                                             ^
+hib-letters.c:159:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+  159 |     while ((r = fread(buf + n, 1, cap - n - 1, stdin)) > 0) {
+      |     ^
+hib-letters.c:159:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+hib-letters.c:159:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+
+[llvm] $ make -B hib-letters CC=clang MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O3 -march=native -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize'
+mpicc -fopenmp -std=c99 -O3 -march=native -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize hib-letters.c -o hib-letters
+
+hib-letters.c:85:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+   85 |     for(int j=0; j < size; j++){
+      |     ^
+hib-letters.c:85:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:98:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+   98 |     #pragma omp parallel for reduction(+:nlet, aux_hist[:ALPHA_LEN])
+      |     ^
+hib-letters.c:104:13: remark: loop not vectorized: cannot identify array bounds [-Rpass-analysis=loop-vectorize]
+  104 |             aux_hist[idx]++;
+      |             ^
+hib-letters.c:98:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+   98 |     #pragma omp parallel for reduction(+:nlet, aux_hist[:ALPHA_LEN])
+      |     ^
+hib-letters.c:130:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+  130 |         printf("#");
+      |         ^
+hib-letters.c:129:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+  129 |     for (int i=0; i<len*freq/100; i++) {
+      |     ^
+hib-letters.c:129:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:130:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+  130 |         printf("#");
+      |         ^
+hib-letters.c:129:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+  129 |     for (int i=0; i<len*freq/100; i++) {
+      |     ^
+hib-letters.c:129:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:163:45: remark: loop not vectorized: control flow cannot be substituted for a select [-Rpass-analysis=loop-vectorize]
+  163 |             buf = (char*)realloc(buf, cap); assert(buf != NULL);
+      |                                             ^
+hib-letters.c:159:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+  159 |     while ((r = fread(buf + n, 1, cap - n - 1, stdin)) > 0) {
+      |     ^
+hib-letters.c:159:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+hib-letters.c:159:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+
+[llvm] $ make -B hib-letters CC=clang MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O3 -march=native -ffast-math -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize'
+mpicc -fopenmp -std=c99 -O3 -march=native -ffast-math -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize hib-letters.c -o hib-letters
+
+hib-letters.c:85:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+   85 |     for(int j=0; j < size; j++){
+      |     ^
+hib-letters.c:85:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:98:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+   98 |     #pragma omp parallel for reduction(+:nlet, aux_hist[:ALPHA_LEN])
+      |     ^
+hib-letters.c:104:13: remark: loop not vectorized: cannot identify array bounds [-Rpass-analysis=loop-vectorize]
+  104 |             aux_hist[idx]++;
+      |             ^
+hib-letters.c:98:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+   98 |     #pragma omp parallel for reduction(+:nlet, aux_hist[:ALPHA_LEN])
+      |     ^
+hib-letters.c:130:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+  130 |         printf("#");
+      |         ^
+hib-letters.c:129:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+  129 |     for (int i=0; i<len*freq/100; i++) {
+      |     ^
+hib-letters.c:129:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:130:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+  130 |         printf("#");
+      |         ^
+hib-letters.c:129:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+  129 |     for (int i=0; i<len*freq/100; i++) {
+      |     ^
+hib-letters.c:129:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+hib-letters.c:163:45: remark: loop not vectorized: control flow cannot be substituted for a select [-Rpass-analysis=loop-vectorize]
+  163 |             buf = (char*)realloc(buf, cap); assert(buf != NULL);
+      |                                             ^
+hib-letters.c:159:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+  159 |     while ((r = fread(buf + n, 1, cap - n - 1, stdin)) > 0) {
+      |     ^
+hib-letters.c:159:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+hib-letters.c:159:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+
+[intel] $ make -B hib-letters CC=icx MPICC=mpiicx OMPFLAGS=-qopenmp 'CFLAGS=-std=c99 -O2 -fp-model=precise -qopt-report=3'
+mpiicx -qopenmp -std=c99 -O2 -fp-model=precise -qopt-report=3 hib-letters.c -o hib-letters
+
+=== hib-letters.optrpt ===
+Begin optimization report for: make_hist
+
+FUNCTION REPORT BEGIN
+    remark #15619: SLP vectorization performed on 2 operation groups in function
+FUNCTION REPORT END
+
+LOOP BEGIN at hib-letters.c (69, 5)
+    remark #25408: 1 memset generated
+    remark #25409: Loop was replaced by memset
+LOOP END
+
+LOOP BEGIN at hib-letters.c (85, 5)
+    remark #15344: Loop was not vectorized: vector dependence prevents vectorization
+    remark #15346: vector dependence: assumed FLOW dependence between [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (88, 22) ] and [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (87, 19) ] 
+    remark #15346: vector dependence: assumed FLOW dependence between [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (88, 22) ] and [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (88, 22) ] 
+    remark #25439: Loop unrolled with remainder by 8
+LOOP END
+
+LOOP BEGIN at hib-letters.c (85, 5)
+<Remainder loop>
+LOOP END
+
+OMP PARALLEL FOR BEGIN at hib-letters.c (98, 5)
+    remark #30017: Construct outlined to make_hist.extracted
+OMP PARALLEL FOR END
+=================================================================
+
+Begin optimization report for: make_hist.extracted
+
+FUNCTION REPORT BEGIN
+    remark #15619: SLP vectorization performed on 48 operation groups in function
+FUNCTION REPORT END
+
+LOOP BEGIN
+    remark #25436: Loop completely unrolled by 26
+LOOP END
+
+OMP PARALLEL FOR BEGIN at hib-letters.c (98, 5)
+    remark #30037: OpenMP: Tree-like reduction strategy is used for: nlet, aux_hist[:26]
+    remark #30008: parallel for construct transformed
+
+    LOOP BEGIN at hib-letters.c (98, 5)
+        remark #30000: OpenMP: Outlined parallel loop
+        remark #15335: loop was not vectorized: vectorization possible but seems inefficient. Use vector always directive or -vec-threshold0 to override 
+        remark #25439: Loop unrolled with remainder by 2
+    LOOP END
+
+    LOOP BEGIN at hib-letters.c (98, 5)
+    <Remainder loop>
+        remark #25261: Single iteration loop optimized away
+    LOOP END
+
+    LOOP BEGIN
+        remark #25436: Loop completely unrolled by 26
+    LOOP END
+
+    LOOP BEGIN
+        remark #25436: Loop completely unrolled by 26
+    LOOP END
+OMP PARALLEL FOR END
+=================================================================
+
+Begin optimization report for: bar
+
+LOOP BEGIN at hib-letters.c (129, 5)
+    remark #15521: Loop was not vectorized: loop control variable was not identified. Explicitly compute the iteration count before executing the loop or try using canonical loop form from OpenMP specification
+LOOP END
+=================================================================
+
+Begin optimization report for: print_hist
+
+FUNCTION REPORT BEGIN
+    remark #15621: SLP vectorization created 1 horizontal reductions in function
+FUNCTION REPORT END
+
+LOOP BEGIN at hib-letters.c (140, 5)
+    remark #15335: loop was not vectorized: vectorization possible but seems inefficient. Use vector always directive or -vec-threshold0 to override 
+    remark #25436: Loop completely unrolled by 26
+LOOP END
+
+LOOP BEGIN at hib-letters.c (143, 5)
+
+    LOOP BEGIN at hib-letters.c (129, 5)
+        remark #15521: Loop was not vectorized: loop control variable was not identified. Explicitly compute the iteration count before executing the loop or try using canonical loop form from OpenMP specification
+    LOOP END
+LOOP END
+=================================================================
+
+Begin optimization report for: read_all
+
+LOOP BEGIN at hib-letters.c (159, 5)
+LOOP END
+=================================================================
+
+Begin optimization report for: main
+
+FUNCTION REPORT BEGIN
+    remark #15621: SLP vectorization created 1 horizontal reductions in function
+FUNCTION REPORT END
+
+LOOP BEGIN at hib-letters.c (210, 9)
+    remark #15335: loop was not vectorized: vectorization possible but seems inefficient. Use vector always directive or -vec-threshold0 to override 
+    remark #25436: Loop completely unrolled by 26
+LOOP END
+=================================================================
+
+Begin optimization report for: make_hist_tree_reduce_7
+
+FUNCTION REPORT BEGIN
+    remark #15619: SLP vectorization performed on 28 operation groups in function
+FUNCTION REPORT END
+
+LOOP BEGIN
+<Multiversioned v1>
+    remark #25228: Loop multiversioned for Data Dependence
+    remark #25436: Loop completely unrolled by 26
+LOOP END
+
+LOOP BEGIN
+<Multiversioned v2>
+LOOP END
+=================================================================
+
+---- Begin Inlining Report ----
+Option Values:
+  inline-threshold: 225
+  inlinehint-threshold: 325
+  inlinecold-threshold: 45
+  inlineoptsize-threshold: 15
+
+DEAD STATIC FUNC: llvm.directive.region.entry
+
+DEAD STATIC FUNC: llvm.directive.region.exit
+
+DEAD STATIC FUNC: llvm.ssa.copy.i32
+
+DEAD STATIC FUNC: llvm.ssa.copy.i64
+
+DEAD STATIC FUNC: llvm.ssa.copy.p0
+
+COMPILE FUNC: make_hist
+   -> llvm.memset.p0.i64 hib-letters.c(66,9)
+   -> EXTERN: MPI_Barrier hib-letters.c(72,5)
+   -> EXTERN: MPI_Wtime hib-letters.c(73,17)
+   -> EXTERN: MPI_Comm_rank hib-letters.c(75,5)
+   -> EXTERN: MPI_Comm_size hib-letters.c(76,5)
+   -> EXTERN: MPI_Bcast hib-letters.c(78,5)
+   -> llvm.stacksave.p0 hib-letters.c(82,5)
+   -> EXTERN: malloc hib-letters.c(91,24)
+   -> EXTERN: __assert_fail hib-letters.c(92,5)
+   -> EXTERN: MPI_Scatterv hib-letters.c(94,5)
+   -> EXTERN: MPI_Wtime hib-letters.c(95,17)
+   -> EXTERN: MPI_Wtime hib-letters.c(107,17)
+   -> EXTERN: MPI_Reduce hib-letters.c(111,5)
+   -> EXTERN: MPI_Reduce hib-letters.c(112,5)
+   -> EXTERN: MPI_Wtime hib-letters.c(114,17)
+   -> EXTERN: MPI_Reduce hib-letters.c(117,5)
+   -> EXTERN: free hib-letters.c(119,5)
+   -> llvm.stackrestore.p0 hib-letters.c(121,1)
+   -> BROKER: __kmpc_fork_call hib-letters.c(98,5)(make_hist.extracted)
+   -> DELETE: llvm.memset.p0.i64 hib-letters.c(70,9)
+   -> llvm.memset.p0.i64 hib-letters.c(70,9)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(69,33)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(85,29)
+
+COMPILE FUNC: bar
+   -> EXTERN: putchar hib-letters.c(130,9)
+
+COMPILE FUNC: print_hist
+   -> EXTERN: printf hib-letters.c(149,5)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> INLINE: bar hib-letters.c(146,9) (25<=225)
+      -> EXTERN: putchar hib-letters.c(130,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(140,33)
+
+COMPILE FUNC: read_all
+   -> EXTERN: malloc hib-letters.c(158,24)
+   -> EXTERN: __assert_fail hib-letters.c(158,37)
+   -> EXTERN: fread hib-letters.c(159,17)
+   -> EXTERN: realloc hib-letters.c(163,26)
+   -> EXTERN: __assert_fail hib-letters.c(163,45)
+   -> EXTERN: fread hib-letters.c(159,17)
+
+COMPILE FUNC: main
+   -> EXTERN: MPI_Init_thread hib-letters.c(183,5)
+   -> EXTERN: MPI_Abort hib-letters.c(186,9)
+   -> EXTERN: MPI_Comm_rank hib-letters.c(192,5)
+   -> read_all hib-letters.c(197,25) (330>225)
+   -> make_hist hib-letters.c(200,22) (-1>-1)
+   -> EXTERN: MPI_Finalize hib-letters.c(202,5)
+   -> print_hist hib-letters.c(205,9) (260>225)
+   -> EXTERN: fprintf hib-letters.c(206,9)
+   -> EXTERN: fprintf hib-letters.c(207,9)
+   -> EXTERN: free hib-letters.c(213,9)
+   -> EXTERN: fprintf hib-letters.c(215,13)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(210,37)
+
+COMPILE FUNC: make_hist.extracted
+   -> DELETE: llvm.directive.region.entry hib-letters.c(98,5)
+   -> EXTERN: __ctype_b_loc hib-letters.c(101,13)
+   -> DELETE: __ctype_tolower_loc hib-letters.c(102,29)
+   -> DELETE: llvm.directive.region.exit hib-letters.c(98,5)
+   -> EXTERN: __kmpc_for_static_init_8u hib-letters.c(98,5)
+   -> EXTERN: __kmpc_for_static_fini hib-letters.c(98,5)
+   -> EXTERN: __kmpc_reduce hib-letters.c(98,5)
+   -> EXTERN: __kmpc_end_reduce
+   -> EXTERN: __ctype_tolower_loc hib-letters.c(102,29)
+   -> EXTERN: __ctype_tolower_loc hib-letters.c(102,29)
+   -> EXTERN: __ctype_tolower_loc hib-letters.c(102,29)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.ssa.copy.i32
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(99,5)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.umax.i128
+   -> llvm.umax.i128 hib-letters.c(98,5)
+
+COMPILE FUNC: make_hist_tree_reduce_7
+   -> DELETE: llvm.ssa.copy.p0
+   -> DELETE: llvm.ssa.copy.p0
+
+---- End Inlining Report ------
+Register allocation report for: make_hist
+FUNCTION BEGIN
+ GPR: 3 reloads 3 spills
+ SIMD registers: 3 reloads 3 spills
+ LOOP1 BEGIN at (hib-letters.c:85:5)
+ LOOP1 END
+ LOOP1 BEGIN at (hib-letters.c:85:5)
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 3 [ rsp ssp mxcsr  ]
+ Available : 15 [ zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 5 [ rbx r12 r13 r14 r15  ]
+ Assigned : 20 [ eflags rax rbx rcx rdi rdx rsi r8 r9 r10 r11 r12 r13 r14 r15 zmm0 zmm1 zmm2 zmm3 zmm4  ]
+
+Routine stack 
+ Variables : 216 Bytes
+   Read Count : 14
+   Write Count : 19
+ Spills : 64 Bytes
+   Read Count : 6
+   Write Count : 6
+
+FUNCTION END
+Register allocation report for: bar
+FUNCTION BEGIN
+ SIMD registers: 1 spills
+ LOOP1 BEGIN at (hib-letters.c:129:5)
+  SIMD registers: 1 reloads 
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 4 [ mxcsr rip rsp ssp  ]
+ Available : 30 [ rbp rcx rdx rsi r8 r9 r10 r11 r12 r13 r14 r15 zmm2 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 0 [  ]
+ Assigned : 6 [ eflags rax rbx rdi zmm0 zmm1  ]
+
+Routine stack 
+ Variables : 4 Bytes
+   Read Count : 1
+   Write Count : 1
+ Spills : 4 Bytes
+   Read Count : 1
+   Write Count : 1
+
+FUNCTION END
+Register allocation report for: print_hist
+FUNCTION BEGIN
+ SIMD registers: 1 spills
+ LOOP1 BEGIN at (hib-letters.c:143:5)
+  SIMD registers: 3 reloads 2 spills
+  LOOP2 BEGIN at (hib-letters.c:129:5 @[ hib-letters.c:146:9 ])
+   SIMD registers: 1 reloads 
+  LOOP2 END
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 4 [ rsp ssp rip mxcsr  ]
+ Available : 25 [ rcx r8 r9 r10 r11 r12 r13 zmm2 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 2 [ r14 r15  ]
+ Assigned : 11 [ eflags rax rbp rbx rdi rdx rsi r14 r15 zmm0 zmm1  ]
+
+Routine stack 
+ Variables : 12 Bytes
+   Read Count : 4
+   Write Count : 3
+ Spills : 16 Bytes
+   Read Count : 4
+   Write Count : 3
+
+FUNCTION END
+Register allocation report for: read_all
+FUNCTION BEGIN
+ LOOP1 BEGIN at (hib-letters.c:159:5)
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 3 [ rsp ssp rip  ]
+ Available : 24 [ r8 r9 r10 r11 zmm0 zmm1 zmm2 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 6 [ rbp rbx r12 r13 r14 r15  ]
+ Assigned : 12 [ eflags rax rbp rbx rcx rdi rdx rsi r12 r13 r14 r15  ]
+
+Routine stack 
+ Variables : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+ Spills : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+
+FUNCTION END
+Register allocation report for: main
+FUNCTION BEGIN
+
+Hardware registers used
+ Reserved : 3 [ rsp ssp rip  ]
+ Available : 23 [ r8 r9 r10 r11 r12 r13 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 2 [ rbx r14  ]
+ Assigned : 13 [ eflags rax rbp rbx rcx rdi rdx rsi r14 r15 zmm0 zmm1 zmm2  ]
+
+Routine stack 
+ Variables : 152 Bytes
+   Read Count : 34
+   Write Count : 1
+ Spills : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+
+FUNCTION END
+Register allocation report for: make_hist_tree_reduce_7
+FUNCTION BEGIN
+ LOOP1 BEGIN at ()
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 0 [  ]
+ Available : 27 [ rbp rbx rdx r8 r9 r10 r11 r12 r13 r14 r15 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 0 [  ]
+ Assigned : 9 [ eflags rax rcx rdi rsi zmm0 zmm1 zmm2 zmm3  ]
+
+Routine stack 
+ Variables : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+ Spills : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+
+FUNCTION END
+Register allocation report for: make_hist.extracted
+FUNCTION BEGIN
+ GPR: 12 reloads 6 spills
+ LOOP1 BEGIN at (hib-letters.c:98:5)
+  GPR: 1 reloads 
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 3 [ rsp ssp rip  ]
+ Available : 18 [ r10 r11 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 6 [ rbp rbx r12 r13 r14 r15  ]
+ Assigned : 18 [ eflags rax rbp rbx rcx rdi rdx rsi r8 r9 r12 r13 r14 r15 zmm0 zmm1 zmm2 zmm3  ]
+
+Routine stack 
+ Variables : 292 Bytes
+   Read Count : 34
+   Write Count : 28
+ Spills : 44 Bytes
+   Read Count : 13
+   Write Count : 6
+
+FUNCTION END
+
+[intel] $ make -B hib-letters CC=icx MPICC=mpiicx OMPFLAGS=-qopenmp 'CFLAGS=-std=c99 -O3 -fp-model=precise -qopt-report=3'
+mpiicx -qopenmp -std=c99 -O3 -fp-model=precise -qopt-report=3 hib-letters.c -o hib-letters
+
+=== hib-letters.optrpt ===
+Begin optimization report for: make_hist
+
+FUNCTION REPORT BEGIN
+    remark #15619: SLP vectorization performed on 2 operation groups in function
+FUNCTION REPORT END
+
+LOOP BEGIN at hib-letters.c (69, 5)
+    remark #25408: 1 memset generated
+    remark #25409: Loop was replaced by memset
+LOOP END
+
+LOOP BEGIN at hib-letters.c (85, 5)
+    remark #15344: Loop was not vectorized: vector dependence prevents vectorization
+    remark #15346: vector dependence: assumed FLOW dependence between [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (88, 22) ] and [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (87, 19) ] 
+    remark #15346: vector dependence: assumed FLOW dependence between [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (88, 22) ] and [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (88, 22) ] 
+    remark #25439: Loop unrolled with remainder by 8
+LOOP END
+
+LOOP BEGIN at hib-letters.c (85, 5)
+<Remainder loop>
+LOOP END
+
+OMP PARALLEL FOR BEGIN at hib-letters.c (98, 5)
+    remark #30017: Construct outlined to make_hist.extracted
+OMP PARALLEL FOR END
+=================================================================
+
+Begin optimization report for: make_hist.extracted
+
+FUNCTION REPORT BEGIN
+    remark #15619: SLP vectorization performed on 48 operation groups in function
+FUNCTION REPORT END
+
+LOOP BEGIN
+    remark #25436: Loop completely unrolled by 26
+LOOP END
+
+OMP PARALLEL FOR BEGIN at hib-letters.c (98, 5)
+    remark #30037: OpenMP: Tree-like reduction strategy is used for: nlet, aux_hist[:26]
+    remark #30008: parallel for construct transformed
+
+    LOOP BEGIN at hib-letters.c (98, 5)
+        remark #30000: OpenMP: Outlined parallel loop
+        remark #15335: loop was not vectorized: vectorization possible but seems inefficient. Use vector always directive or -vec-threshold0 to override 
+        remark #25439: Loop unrolled with remainder by 2
+    LOOP END
+
+    LOOP BEGIN at hib-letters.c (98, 5)
+    <Remainder loop>
+        remark #25261: Single iteration loop optimized away
+    LOOP END
+
+    LOOP BEGIN
+        remark #25436: Loop completely unrolled by 26
+    LOOP END
+
+    LOOP BEGIN
+        remark #25436: Loop completely unrolled by 26
+    LOOP END
+OMP PARALLEL FOR END
+=================================================================
+
+Begin optimization report for: bar
+
+LOOP BEGIN at hib-letters.c (129, 5)
+    remark #15521: Loop was not vectorized: loop control variable was not identified. Explicitly compute the iteration count before executing the loop or try using canonical loop form from OpenMP specification
+LOOP END
+=================================================================
+
+Begin optimization report for: print_hist
+
+LOOP BEGIN at hib-letters.c (140, 5)
+    remark #15335: loop was not vectorized: vectorization possible but seems inefficient. Use vector always directive or -vec-threshold0 to override 
+    remark #25436: Loop completely unrolled by 26
+LOOP END
+
+LOOP BEGIN at hib-letters.c (143, 5)
+<Predicate Optimized v1>
+    remark #25422: Invariant Condition at line 144 hoisted out of this loop
+    remark #15527: Loop was not vectorized: function call to  cannot be vectorized
+    remark #25436: Loop completely unrolled by 26
+LOOP END
+
+LOOP BEGIN at hib-letters.c (143, 5)
+<Predicate Optimized v2, split from line 144>
+
+    LOOP BEGIN at hib-letters.c (129, 5)
+        remark #15521: Loop was not vectorized: loop control variable was not identified. Explicitly compute the iteration count before executing the loop or try using canonical loop form from OpenMP specification
+    LOOP END
+LOOP END
+=================================================================
+
+Begin optimization report for: read_all
+
+LOOP BEGIN at hib-letters.c (159, 5)
+    remark #15521: Loop was not vectorized: loop control variable was not identified. Explicitly compute the iteration count before executing the loop or try using canonical loop form from OpenMP specification
+LOOP END
+=================================================================
+
+Begin optimization report for: main
+
+FUNCTION REPORT BEGIN
+    remark #15621: SLP vectorization created 1 horizontal reductions in function
+FUNCTION REPORT END
+
+LOOP BEGIN at hib-letters.c (210, 9)
+    remark #15335: loop was not vectorized: vectorization possible but seems inefficient. Use vector always directive or -vec-threshold0 to override 
+    remark #25436: Loop completely unrolled by 26
+LOOP END
+=================================================================
+
+Begin optimization report for: make_hist_tree_reduce_7
+
+FUNCTION REPORT BEGIN
+    remark #15619: SLP vectorization performed on 28 operation groups in function
+FUNCTION REPORT END
+
+LOOP BEGIN
+<Multiversioned v1>
+    remark #25228: Loop multiversioned for Data Dependence
+    remark #25436: Loop completely unrolled by 26
+LOOP END
+
+LOOP BEGIN
+<Multiversioned v2>
+LOOP END
+=================================================================
+
+---- Begin Inlining Report ----
+Option Values:
+  inline-threshold: 225
+  inlinehint-threshold: 325
+  inlinecold-threshold: 45
+  inlineoptsize-threshold: 15
+
+DEAD STATIC FUNC: llvm.directive.region.entry
+
+DEAD STATIC FUNC: llvm.directive.region.exit
+
+DEAD STATIC FUNC: llvm.ssa.copy.i32
+
+DEAD STATIC FUNC: llvm.ssa.copy.i64
+
+DEAD STATIC FUNC: llvm.ssa.copy.p0
+
+COMPILE FUNC: make_hist
+   -> llvm.memset.p0.i64 hib-letters.c(66,9)
+   -> EXTERN: MPI_Barrier hib-letters.c(72,5)
+   -> EXTERN: MPI_Wtime hib-letters.c(73,17)
+   -> EXTERN: MPI_Comm_rank hib-letters.c(75,5)
+   -> EXTERN: MPI_Comm_size hib-letters.c(76,5)
+   -> EXTERN: MPI_Bcast hib-letters.c(78,5)
+   -> llvm.stacksave.p0 hib-letters.c(82,5)
+   -> EXTERN: malloc hib-letters.c(91,24)
+   -> EXTERN: __assert_fail hib-letters.c(92,5)
+   -> EXTERN: MPI_Scatterv hib-letters.c(94,5)
+   -> EXTERN: MPI_Wtime hib-letters.c(95,17)
+   -> EXTERN: MPI_Wtime hib-letters.c(107,17)
+   -> EXTERN: MPI_Reduce hib-letters.c(111,5)
+   -> EXTERN: MPI_Reduce hib-letters.c(112,5)
+   -> EXTERN: MPI_Wtime hib-letters.c(114,17)
+   -> EXTERN: MPI_Reduce hib-letters.c(117,5)
+   -> EXTERN: free hib-letters.c(119,5)
+   -> llvm.stackrestore.p0 hib-letters.c(121,1)
+   -> BROKER: __kmpc_fork_call hib-letters.c(98,5)(make_hist.extracted)
+   -> DELETE: llvm.memset.p0.i64 hib-letters.c(70,9)
+   -> llvm.memset.p0.i64 hib-letters.c(70,9)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(69,33)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(85,29)
+
+COMPILE FUNC: bar
+   -> EXTERN: putchar hib-letters.c(130,9)
+
+COMPILE FUNC: print_hist
+   -> EXTERN: printf hib-letters.c(149,5)
+   -> DELETE: printf hib-letters.c(145,9)
+   -> INLINE: bar hib-letters.c(146,9) (25<=250)
+      -> DELETE: putchar hib-letters.c(130,9)
+   -> DELETE: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(140,33)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(143,33)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: putchar hib-letters.c(130,9)
+
+COMPILE FUNC: read_all
+   -> EXTERN: malloc hib-letters.c(158,24)
+   -> EXTERN: __assert_fail hib-letters.c(158,37)
+   -> EXTERN: fread hib-letters.c(159,17)
+   -> EXTERN: realloc hib-letters.c(163,26)
+   -> EXTERN: __assert_fail hib-letters.c(163,45)
+   -> EXTERN: fread hib-letters.c(159,17)
+
+COMPILE FUNC: main
+   -> EXTERN: MPI_Init_thread hib-letters.c(183,5)
+   -> EXTERN: MPI_Abort hib-letters.c(186,9)
+   -> EXTERN: MPI_Comm_rank hib-letters.c(192,5)
+   -> read_all hib-letters.c(197,25) (330>250)
+   -> make_hist hib-letters.c(200,22) (-1>-1)
+   -> EXTERN: MPI_Finalize hib-letters.c(202,5)
+   -> print_hist hib-letters.c(205,9) (365>250)
+   -> EXTERN: fprintf hib-letters.c(206,9)
+   -> EXTERN: fprintf hib-letters.c(207,9)
+   -> EXTERN: free hib-letters.c(213,9)
+   -> EXTERN: fprintf hib-letters.c(215,13)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(210,37)
+
+COMPILE FUNC: make_hist.extracted
+   -> DELETE: llvm.directive.region.entry hib-letters.c(98,5)
+   -> EXTERN: __ctype_b_loc hib-letters.c(101,13)
+   -> DELETE: __ctype_tolower_loc hib-letters.c(102,29)
+   -> DELETE: llvm.directive.region.exit hib-letters.c(98,5)
+   -> EXTERN: __kmpc_for_static_init_8u hib-letters.c(98,5)
+   -> EXTERN: __kmpc_for_static_fini hib-letters.c(98,5)
+   -> EXTERN: __kmpc_reduce hib-letters.c(98,5)
+   -> EXTERN: __kmpc_end_reduce
+   -> EXTERN: __ctype_tolower_loc hib-letters.c(102,29)
+   -> EXTERN: __ctype_tolower_loc hib-letters.c(102,29)
+   -> EXTERN: __ctype_tolower_loc hib-letters.c(102,29)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.ssa.copy.i32
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(99,5)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.umax.i128
+   -> llvm.umax.i128 hib-letters.c(98,5)
+
+COMPILE FUNC: make_hist_tree_reduce_7
+   -> DELETE: llvm.ssa.copy.p0
+   -> DELETE: llvm.ssa.copy.p0
+
+---- End Inlining Report ------
+Register allocation report for: make_hist
+FUNCTION BEGIN
+ GPR: 3 reloads 3 spills
+ SIMD registers: 3 reloads 3 spills
+ LOOP1 BEGIN at (hib-letters.c:85:5)
+ LOOP1 END
+ LOOP1 BEGIN at (hib-letters.c:85:5)
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 3 [ rsp ssp mxcsr  ]
+ Available : 15 [ zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 5 [ rbx r12 r13 r14 r15  ]
+ Assigned : 20 [ eflags rax rbx rcx rdi rdx rsi r8 r9 r10 r11 r12 r13 r14 r15 zmm0 zmm1 zmm2 zmm3 zmm4  ]
+
+Routine stack 
+ Variables : 216 Bytes
+   Read Count : 14
+   Write Count : 19
+ Spills : 64 Bytes
+   Read Count : 6
+   Write Count : 6
+
+FUNCTION END
+Register allocation report for: bar
+FUNCTION BEGIN
+ SIMD registers: 1 spills
+ LOOP1 BEGIN at (hib-letters.c:129:5)
+  SIMD registers: 1 reloads 
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 4 [ mxcsr rip rsp ssp  ]
+ Available : 30 [ rbp rcx rdx rsi r8 r9 r10 r11 r12 r13 r14 r15 zmm2 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 0 [  ]
+ Assigned : 6 [ eflags rax rbx rdi zmm0 zmm1  ]
+
+Routine stack 
+ Variables : 4 Bytes
+   Read Count : 1
+   Write Count : 1
+ Spills : 4 Bytes
+   Read Count : 1
+   Write Count : 1
+
+FUNCTION END
+Register allocation report for: print_hist
+FUNCTION BEGIN
+ GPR: 20 reloads 20 spills
+ SIMD registers: 1 spills
+ LOOP1 BEGIN at (hib-letters.c:143:5)
+  SIMD registers: 2 reloads 2 spills
+  LOOP2 BEGIN at (hib-letters.c:129:5 @[ hib-letters.c:146:9 ])
+   SIMD registers: 1 reloads 
+  LOOP2 END
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 4 [ rip mxcsr rsp ssp  ]
+ Available : 18 [ zmm2 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 4 [ r13 rbp r12 r14  ]
+ Assigned : 18 [ eflags rax rbp rbx rcx rdi rdx rsi r8 r9 r10 r11 r12 r13 r14 r15 zmm0 zmm1  ]
+
+Routine stack 
+ Variables : 96 Bytes
+   Read Count : 23
+   Write Count : 23
+ Spills : 112 Bytes
+   Read Count : 23
+   Write Count : 23
+
+FUNCTION END
+Register allocation report for: read_all
+FUNCTION BEGIN
+ LOOP1 BEGIN at (hib-letters.c:159:5)
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 3 [ rsp ssp rip  ]
+ Available : 24 [ r8 r9 r10 r11 zmm0 zmm1 zmm2 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 6 [ rbp rbx r12 r13 r14 r15  ]
+ Assigned : 12 [ eflags rax rbp rbx rcx rdi rdx rsi r12 r13 r14 r15  ]
+
+Routine stack 
+ Variables : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+ Spills : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+
+FUNCTION END
+Register allocation report for: main
+FUNCTION BEGIN
+
+Hardware registers used
+ Reserved : 3 [ rsp ssp rip  ]
+ Available : 23 [ r8 r9 r10 r11 r12 r13 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 2 [ rbx r14  ]
+ Assigned : 13 [ eflags rax rbp rbx rcx rdi rdx rsi r14 r15 zmm0 zmm1 zmm2  ]
+
+Routine stack 
+ Variables : 152 Bytes
+   Read Count : 34
+   Write Count : 1
+ Spills : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+
+FUNCTION END
+Register allocation report for: make_hist_tree_reduce_7
+FUNCTION BEGIN
+ LOOP1 BEGIN at ()
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 0 [  ]
+ Available : 27 [ rbp rbx rdx r8 r9 r10 r11 r12 r13 r14 r15 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 0 [  ]
+ Assigned : 9 [ eflags rax rcx rdi rsi zmm0 zmm1 zmm2 zmm3  ]
+
+Routine stack 
+ Variables : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+ Spills : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+
+FUNCTION END
+Register allocation report for: make_hist.extracted
+FUNCTION BEGIN
+ GPR: 13 reloads 6 spills
+ LOOP1 BEGIN at (hib-letters.c:98:5)
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 3 [ rsp ssp rip  ]
+ Available : 15 [ r10 r11 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 6 [ rbp rbx r12 r13 r14 r15  ]
+ Assigned : 21 [ eflags rax rbp rbx rcx rdi rdx rsi r8 r9 r12 r13 r14 r15 zmm0 zmm1 zmm2 zmm3 zmm4 zmm5 zmm6  ]
+
+Routine stack 
+ Variables : 292 Bytes
+   Read Count : 34
+   Write Count : 28
+ Spills : 44 Bytes
+   Read Count : 13
+   Write Count : 6
+
+FUNCTION END
+
+[intel] $ make -B hib-letters CC=icx MPICC=mpiicx OMPFLAGS=-qopenmp 'CFLAGS=-std=c99 -O3 -xHost -fp-model=precise -qopt-report=3'
+mpiicx -qopenmp -std=c99 -O3 -xHost -fp-model=precise -qopt-report=3 hib-letters.c -o hib-letters
+
+=== hib-letters.optrpt ===
+Begin optimization report for: make_hist
+
+LOOP BEGIN at hib-letters.c (69, 5)
+    remark #25408: 1 memset generated
+    remark #25409: Loop was replaced by memset
+LOOP END
+
+LOOP BEGIN at hib-letters.c (85, 5)
+<Distributed chunk1>
+<Multiversioned v1>
+<Loop stripmined by 64>
+    remark #25561: Loop has been multiversioned for large trip count
+    remark #15541: loop was not vectorized: outer loop is not an auto-vectorization candidate.
+
+    LOOP BEGIN at hib-letters.c (85, 5)
+    <Distributed chunk1>
+        remark #25427: Loop distributed (2 way) for enabling vectorization on some chunks
+        remark #15300: LOOP WAS VECTORIZED
+        remark #15305: vectorization support: vector length 2
+        remark #15329: vectorization support: unmasked scatter store: [dbg info n/a]
+        remark #15388: vectorization support: unmasked aligned unit stride store: [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (86, 9) ] 
+        remark #15475: --- begin vector loop cost summary ---
+        remark #15476: scalar cost: 9.000000 
+        remark #15477: vector cost: 7.000000 
+        remark #15478: estimated potential speedup: 1.265625 
+        remark #15309: vectorization support: normalized vectorization overhead 0.281250
+        remark #15488: --- end vector loop cost summary ---
+        remark #15447: --- begin vector loop memory reference summary ---
+        remark #15449: unmasked aligned unit stride stores: 1 
+        remark #15463: unmasked indexed (or scatter) stores: 1 
+        remark #15568: Scatters are generated due to non-unit stride index of the corresponding stores.
+        remark #15474: --- end vector loop memory reference summary ---
+    LOOP END
+
+    LOOP BEGIN at hib-letters.c (85, 5)
+    <Distributed chunk1>
+    <Remainder loop for vectorization>
+    LOOP END
+
+    LOOP BEGIN at hib-letters.c (85, 5)
+    <Distributed chunk2>
+        remark #15344: Loop was not vectorized: vector dependence prevents vectorization
+        remark #15346: vector dependence: assumed FLOW dependence between [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (88, 22) ] and [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (87, 19) ] 
+        remark #15346: vector dependence: assumed FLOW dependence between [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (88, 22) ] and [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (88, 22) ] 
+        remark #25439: Loop unrolled with remainder by 8
+    LOOP END
+
+    LOOP BEGIN at hib-letters.c (85, 5)
+    <Distributed chunk2>
+    <Remainder loop>
+    LOOP END
+LOOP END
+
+LOOP BEGIN at hib-letters.c (85, 5)
+<Multiversioned v2>
+    remark #25562: Fallback multiversioned loop has small trip count
+    remark #15344: Loop was not vectorized: vector dependence prevents vectorization
+    remark #15346: vector dependence: assumed FLOW dependence between [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (88, 22) ] and [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (87, 19) ] 
+    remark #15346: vector dependence: assumed FLOW dependence between [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (88, 22) ] and [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (88, 22) ] 
+    remark #25439: Loop unrolled with remainder by 8
+LOOP END
+
+LOOP BEGIN at hib-letters.c (85, 5)
+<Multiversioned v2>
+<Remainder loop>
+LOOP END
+
+OMP PARALLEL FOR BEGIN at hib-letters.c (98, 5)
+    remark #30017: Construct outlined to make_hist.extracted
+OMP PARALLEL FOR END
+=================================================================
+
+Begin optimization report for: make_hist.extracted
+
+FUNCTION REPORT BEGIN
+    remark #15619: SLP vectorization performed on 28 operation groups in function
+FUNCTION REPORT END
+
+LOOP BEGIN
+    remark #25436: Loop completely unrolled by 26
+LOOP END
+
+OMP PARALLEL FOR BEGIN at hib-letters.c (98, 5)
+    remark #30037: OpenMP: Tree-like reduction strategy is used for: nlet, aux_hist[:26]
+    remark #30008: parallel for construct transformed
+
+    LOOP BEGIN at hib-letters.c (98, 5)
+        remark #30000: OpenMP: Outlined parallel loop
+        remark #15300: LOOP WAS VECTORIZED
+        remark #15305: vectorization support: vector length 4
+        remark #15389: vectorization support: unmasked unaligned unit stride load: [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (100, 27) ] 
+        remark #15328: vectorization support: unmasked gather load: [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (101, 13) ] 
+        remark #15328: vectorization support: masked gather load: [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (102, 29) ] 
+        remark #15328: vectorization support: masked gather load: [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (102, 29) ] 
+        remark #15328: vectorization support: masked gather load: [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (104, 26) ] 
+        remark #15329: vectorization support: masked scatter store: [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (104, 13) ] 
+        remark #15475: --- begin vector loop cost summary ---
+        remark #15476: scalar cost: 122.000000 
+        remark #15477: vector cost: 116.000000 
+        remark #15478: estimated potential speedup: 1.046875 
+        remark #15309: vectorization support: normalized vectorization overhead 0.046875
+        remark #15485: serialized function calls: 1
+        remark #15558: Call to function '__ctype_tolower_loc' was serialized due to no suitable vector variants were found.
+        remark #15488: --- end vector loop cost summary ---
+        remark #15447: --- begin vector loop memory reference summary ---
+        remark #15450: unmasked unaligned unit stride loads: 1 
+        remark #15458: masked indexed (or gather) loads: 3 
+        remark #15459: masked indexed (or scatter) stores: 1 
+        remark #15462: unmasked indexed (or gather) loads: 1 
+        remark #15567: Gathers are generated due to non-unit stride index of the corresponding loads.
+        remark #15568: Scatters are generated due to non-unit stride index of the corresponding stores.
+        remark #15474: --- end vector loop memory reference summary ---
+        remark #25587: Loop has reduction
+        remark #15590: vectorization support: add reduction with value type int32_t [hib-letters.c:103:17]
+    LOOP END
+
+    LOOP BEGIN at hib-letters.c (98, 5)
+    <Remainder loop for vectorization>
+    LOOP END
+
+    LOOP BEGIN
+        remark #25436: Loop completely unrolled by 26
+    LOOP END
+
+    LOOP BEGIN
+        remark #25436: Loop completely unrolled by 26
+    LOOP END
+OMP PARALLEL FOR END
+=================================================================
+
+Begin optimization report for: bar
+
+LOOP BEGIN at hib-letters.c (129, 5)
+    remark #15521: Loop was not vectorized: loop control variable was not identified. Explicitly compute the iteration count before executing the loop or try using canonical loop form from OpenMP specification
+LOOP END
+=================================================================
+
+Begin optimization report for: print_hist
+
+LOOP BEGIN at hib-letters.c (140, 5)
+    remark #15300: LOOP WAS VECTORIZED
+    remark #15305: vectorization support: vector length 8
+    remark #15389: vectorization support: unmasked unaligned unit stride load: [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (141, 17) ] 
+    remark #15475: --- begin vector loop cost summary ---
+    remark #15476: scalar cost: 4.000000 
+    remark #15477: vector cost: 0.765625 
+    remark #15478: estimated potential speedup: 3.078125 
+    remark #15309: vectorization support: normalized vectorization overhead 9.140625
+    remark #15570: using scalar loop trip count: 26
+    remark #15488: --- end vector loop cost summary ---
+    remark #15447: --- begin vector loop memory reference summary ---
+    remark #15450: unmasked unaligned unit stride loads: 1 
+    remark #15474: --- end vector loop memory reference summary ---
+    remark #25587: Loop has reduction
+    remark #15590: vectorization support: add reduction with value type int32_t [hib-letters.c:141:14]
+    remark #25436: Loop completely unrolled by 3
+LOOP END
+
+LOOP BEGIN at hib-letters.c (140, 5)
+<Remainder loop for vectorization>
+    remark #25436: Loop completely unrolled by 2
+LOOP END
+
+LOOP BEGIN at hib-letters.c (143, 5)
+<Predicate Optimized v1>
+    remark #25422: Invariant Condition at line 144 hoisted out of this loop
+    remark #15527: Loop was not vectorized: function call to  cannot be vectorized
+    remark #25436: Loop completely unrolled by 26
+LOOP END
+
+LOOP BEGIN at hib-letters.c (143, 5)
+<Predicate Optimized v2, split from line 144>
+
+    LOOP BEGIN at hib-letters.c (129, 5)
+        remark #15521: Loop was not vectorized: loop control variable was not identified. Explicitly compute the iteration count before executing the loop or try using canonical loop form from OpenMP specification
+    LOOP END
+LOOP END
+=================================================================
+
+Begin optimization report for: read_all
+
+LOOP BEGIN at hib-letters.c (159, 5)
+    remark #15521: Loop was not vectorized: loop control variable was not identified. Explicitly compute the iteration count before executing the loop or try using canonical loop form from OpenMP specification
+LOOP END
+=================================================================
+
+Begin optimization report for: main
+
+LOOP BEGIN at hib-letters.c (210, 9)
+    remark #15300: LOOP WAS VECTORIZED
+    remark #15305: vectorization support: vector length 8
+    remark #15389: vectorization support: unmasked unaligned unit stride load: [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (211, 21) ] 
+    remark #15475: --- begin vector loop cost summary ---
+    remark #15476: scalar cost: 4.000000 
+    remark #15477: vector cost: 0.765625 
+    remark #15478: estimated potential speedup: 3.078125 
+    remark #15309: vectorization support: normalized vectorization overhead 9.140625
+    remark #15570: using scalar loop trip count: 26
+    remark #15488: --- end vector loop cost summary ---
+    remark #15447: --- begin vector loop memory reference summary ---
+    remark #15450: unmasked unaligned unit stride loads: 1 
+    remark #15474: --- end vector loop memory reference summary ---
+    remark #25587: Loop has reduction
+    remark #15590: vectorization support: add reduction with value type int32_t [hib-letters.c:211:18]
+    remark #25436: Loop completely unrolled by 3
+LOOP END
+
+LOOP BEGIN at hib-letters.c (210, 9)
+<Remainder loop for vectorization>
+    remark #25436: Loop completely unrolled by 2
+LOOP END
+=================================================================
+
+Begin optimization report for: make_hist_tree_reduce_7
+
+FUNCTION REPORT BEGIN
+    remark #15619: SLP vectorization performed on 16 operation groups in function
+FUNCTION REPORT END
+
+LOOP BEGIN
+<Multiversioned v1>
+    remark #25228: Loop multiversioned for Data Dependence
+    remark #25436: Loop completely unrolled by 26
+LOOP END
+
+LOOP BEGIN
+<Multiversioned v2>
+LOOP END
+=================================================================
+
+---- Begin Inlining Report ----
+Option Values:
+  inline-threshold: 225
+  inlinehint-threshold: 325
+  inlinecold-threshold: 45
+  inlineoptsize-threshold: 15
+
+DEAD STATIC FUNC: llvm.directive.region.entry
+
+DEAD STATIC FUNC: llvm.directive.region.exit
+
+DEAD STATIC FUNC: llvm.ssa.copy.i32
+
+DEAD STATIC FUNC: llvm.ssa.copy.i64
+
+DEAD STATIC FUNC: llvm.ssa.copy.p0
+
+COMPILE FUNC: make_hist
+   -> llvm.memset.p0.i64 hib-letters.c(66,9)
+   -> EXTERN: MPI_Barrier hib-letters.c(72,5)
+   -> EXTERN: MPI_Wtime hib-letters.c(73,17)
+   -> EXTERN: MPI_Comm_rank hib-letters.c(75,5)
+   -> EXTERN: MPI_Comm_size hib-letters.c(76,5)
+   -> EXTERN: MPI_Bcast hib-letters.c(78,5)
+   -> llvm.stacksave.p0 hib-letters.c(82,5)
+   -> EXTERN: malloc hib-letters.c(91,24)
+   -> EXTERN: __assert_fail hib-letters.c(92,5)
+   -> EXTERN: MPI_Scatterv hib-letters.c(94,5)
+   -> EXTERN: MPI_Wtime hib-letters.c(95,17)
+   -> EXTERN: MPI_Wtime hib-letters.c(107,17)
+   -> EXTERN: MPI_Reduce hib-letters.c(111,5)
+   -> EXTERN: MPI_Reduce hib-letters.c(112,5)
+   -> EXTERN: MPI_Wtime hib-letters.c(114,17)
+   -> EXTERN: MPI_Reduce hib-letters.c(117,5)
+   -> EXTERN: free hib-letters.c(119,5)
+   -> llvm.stackrestore.p0 hib-letters.c(121,1)
+   -> BROKER: __kmpc_fork_call hib-letters.c(98,5)(make_hist.extracted)
+   -> DELETE: llvm.memset.p0.i64 hib-letters.c(70,9)
+   -> llvm.memset.p0.i64 hib-letters.c(70,9)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(69,33)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(85,29)
+   -> llvm.umin.i64 hib-letters.c(69,5)
+   -> llvm.masked.scatter.v2i1.v2p0
+
+COMPILE FUNC: bar
+   -> EXTERN: putchar hib-letters.c(130,9)
+
+COMPILE FUNC: print_hist
+   -> EXTERN: printf hib-letters.c(149,5)
+   -> DELETE: printf hib-letters.c(145,9)
+   -> INLINE: bar hib-letters.c(146,9) (25<=250)
+      -> DELETE: putchar hib-letters.c(130,9)
+   -> DELETE: putchar hib-letters.c(147,9)
+   -> DELETE: llvm.vector.reduce.add.v8i32 hib-letters.c(141,14)
+   -> llvm.vector.reduce.add.v8i32 hib-letters.c(141,14)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(140,33)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(143,33)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: putchar hib-letters.c(130,9)
+
+COMPILE FUNC: read_all
+   -> EXTERN: malloc hib-letters.c(158,24)
+   -> EXTERN: __assert_fail hib-letters.c(158,37)
+   -> EXTERN: fread hib-letters.c(159,17)
+   -> EXTERN: realloc hib-letters.c(163,26)
+   -> EXTERN: __assert_fail hib-letters.c(163,45)
+   -> EXTERN: fread hib-letters.c(159,17)
+
+COMPILE FUNC: main
+   -> EXTERN: MPI_Init_thread hib-letters.c(183,5)
+   -> EXTERN: MPI_Abort hib-letters.c(186,9)
+   -> EXTERN: MPI_Comm_rank hib-letters.c(192,5)
+   -> read_all hib-letters.c(197,25) (330>250)
+   -> make_hist hib-letters.c(200,22) (-1>-1)
+   -> EXTERN: MPI_Finalize hib-letters.c(202,5)
+   -> print_hist hib-letters.c(205,9) (365>250)
+   -> EXTERN: fprintf hib-letters.c(206,9)
+   -> EXTERN: fprintf hib-letters.c(207,9)
+   -> EXTERN: free hib-letters.c(213,9)
+   -> EXTERN: fprintf hib-letters.c(215,13)
+   -> DELETE: llvm.vector.reduce.add.v8i32 hib-letters.c(211,18)
+   -> llvm.vector.reduce.add.v8i32 hib-letters.c(211,18)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(210,37)
+
+COMPILE FUNC: make_hist.extracted
+   -> DELETE: llvm.directive.region.entry hib-letters.c(98,5)
+   -> EXTERN: __ctype_b_loc hib-letters.c(101,13)
+   -> DELETE: __ctype_tolower_loc hib-letters.c(102,29)
+   -> DELETE: llvm.directive.region.exit hib-letters.c(98,5)
+   -> EXTERN: __kmpc_for_static_init_8u hib-letters.c(98,5)
+   -> EXTERN: __kmpc_for_static_fini hib-letters.c(98,5)
+   -> EXTERN: __kmpc_reduce hib-letters.c(98,5)
+   -> EXTERN: __kmpc_end_reduce
+   -> DELETE: __ctype_tolower_loc hib-letters.c(102,29)
+   -> EXTERN: __ctype_tolower_loc hib-letters.c(102,29)
+   -> DELETE: __ctype_tolower_loc hib-letters.c(102,29)
+   -> EXTERN: __ctype_tolower_loc hib-letters.c(102,29)
+   -> DELETE: __ctype_tolower_loc hib-letters.c(102,29)
+   -> EXTERN: __ctype_tolower_loc hib-letters.c(102,29)
+   -> DELETE: __ctype_tolower_loc hib-letters.c(102,29)
+   -> EXTERN: __ctype_tolower_loc hib-letters.c(102,29)
+   -> DELETE: llvm.vector.reduce.add.v4i32 hib-letters.c(103,17)
+   -> llvm.vector.reduce.add.v4i32 hib-letters.c(103,17)
+   -> EXTERN: __ctype_tolower_loc hib-letters.c(102,29)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.ssa.copy.i32
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(99,5)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.umax.i128 hib-letters.c(99,5)
+   -> DELETE: llvm.umax.i128 hib-letters.c(99,5)
+   -> DELETE: llvm.umax.i128
+   -> DELETE: llvm.umax.i128 hib-letters.c(98,5)
+   -> llvm.umax.i128 hib-letters.c(99,5)
+   -> llvm.masked.gather.v4i16.v4p0 hib-letters.c(101,13)
+   -> llvm.masked.gather.v4p0.v4p0 hib-letters.c(102,29)
+   -> llvm.masked.gather.v4i32.v4p0 hib-letters.c(102,29)
+   -> llvm.masked.gather.v4i32.v4p0 hib-letters.c(104,26)
+   -> llvm.masked.scatter.v4i32.v4p0 hib-letters.c(104,26)
+
+COMPILE FUNC: make_hist_tree_reduce_7
+   -> DELETE: llvm.ssa.copy.p0
+   -> DELETE: llvm.ssa.copy.p0
+
+---- End Inlining Report ------
+Register allocation report for: make_hist
+FUNCTION BEGIN
+ GPR: 10 reloads 8 spills
+ SIMD registers: 3 reloads 3 spills
+ LOOP1 BEGIN at (hib-letters.c:85:5)
+  GPR: 6 reloads 3 spills
+  LOOP2 BEGIN at (hib-letters.c:85:5)
+  LOOP2 END
+  LOOP2 BEGIN at (hib-letters.c:85:5)
+  LOOP2 END
+  LOOP2 BEGIN at (hib-letters.c:85:5)
+  LOOP2 END
+  LOOP2 BEGIN at (hib-letters.c:85:5)
+  LOOP2 END
+ LOOP1 END
+ LOOP1 BEGIN at (hib-letters.c:85:5)
+  GPR: 2 reloads 
+ LOOP1 END
+ LOOP1 BEGIN at (hib-letters.c:85:5)
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 4 [ rsp ssp mxcsr rip  ]
+ Available : 30 [ zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 zmm16 zmm17 zmm18 zmm19 zmm20 zmm21 zmm22 zmm23 zmm24 zmm25 zmm26 zmm27 zmm28 zmm29 zmm30 zmm31 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 5 [ rbx r12 r13 r14 r15  ]
+ Assigned : 21 [ eflags rax rbx rcx rdi rdx rsi r8 r9 r10 r11 r12 r13 r14 r15 zmm0 zmm1 zmm2 zmm3 zmm4 k0_k1  ]
+
+Routine stack 
+ Variables : 320 Bytes
+   Read Count : 38
+   Write Count : 28
+ Spills : 112 Bytes
+   Read Count : 21
+   Write Count : 14
+
+FUNCTION END
+Register allocation report for: bar
+FUNCTION BEGIN
+ SIMD registers: 1 spills
+ LOOP1 BEGIN at (hib-letters.c:129:5)
+  SIMD registers: 1 reloads 
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 4 [ mxcsr rip rsp ssp  ]
+ Available : 46 [ rbp rcx rdx rsi r8 r9 r10 r11 r12 r13 r14 r15 zmm2 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 zmm16 zmm17 zmm18 zmm19 zmm20 zmm21 zmm22 zmm23 zmm24 zmm25 zmm26 zmm27 zmm28 zmm29 zmm30 zmm31 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 0 [  ]
+ Assigned : 6 [ eflags rax rbx rdi zmm0 zmm1  ]
+
+Routine stack 
+ Variables : 4 Bytes
+   Read Count : 1
+   Write Count : 1
+ Spills : 4 Bytes
+   Read Count : 1
+   Write Count : 1
+
+FUNCTION END
+Register allocation report for: print_hist
+FUNCTION BEGIN
+ SIMD registers: 1 spills
+ LOOP1 BEGIN at (hib-letters.c:143:5)
+  SIMD registers: 2 reloads 2 spills
+  LOOP2 BEGIN at (hib-letters.c:129:5 @[ hib-letters.c:146:9 ])
+   SIMD registers: 1 reloads 
+  LOOP2 END
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 4 [ rip mxcsr rsp ssp  ]
+ Available : 40 [ rcx r8 r9 r10 r11 r13 zmm2 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 zmm16 zmm17 zmm18 zmm19 zmm20 zmm21 zmm22 zmm23 zmm24 zmm25 zmm26 zmm27 zmm28 zmm29 zmm30 zmm31 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 3 [ r14 r12 r15  ]
+ Assigned : 12 [ eflags rax rbp rbx rdi rdx rsi r12 r14 r15 zmm0 zmm1  ]
+
+Routine stack 
+ Variables : 12 Bytes
+   Read Count : 3
+   Write Count : 3
+ Spills : 16 Bytes
+   Read Count : 3
+   Write Count : 3
+
+FUNCTION END
+Register allocation report for: read_all
+FUNCTION BEGIN
+ LOOP1 BEGIN at (hib-letters.c:159:5)
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 3 [ rsp ssp rip  ]
+ Available : 40 [ r8 r9 r10 r11 zmm0 zmm1 zmm2 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 zmm16 zmm17 zmm18 zmm19 zmm20 zmm21 zmm22 zmm23 zmm24 zmm25 zmm26 zmm27 zmm28 zmm29 zmm30 zmm31 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 6 [ rbp rbx r12 r13 r14 r15  ]
+ Assigned : 12 [ eflags rax rbp rbx rcx rdi rdx rsi r12 r13 r14 r15  ]
+
+Routine stack 
+ Variables : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+ Spills : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+
+FUNCTION END
+Register allocation report for: main
+FUNCTION BEGIN
+
+Hardware registers used
+ Reserved : 3 [ rsp ssp rip  ]
+ Available : 39 [ r8 r9 r10 r11 r12 r13 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 zmm16 zmm17 zmm18 zmm19 zmm20 zmm21 zmm22 zmm23 zmm24 zmm25 zmm26 zmm27 zmm28 zmm29 zmm30 zmm31 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 2 [ rbx r14  ]
+ Assigned : 13 [ eflags rax rbp rbx rcx rdi rdx rsi r14 r15 zmm0 zmm1 zmm2  ]
+
+Routine stack 
+ Variables : 152 Bytes
+   Read Count : 13
+   Write Count : 1
+ Spills : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+
+FUNCTION END
+Register allocation report for: make_hist_tree_reduce_7
+FUNCTION BEGIN
+ LOOP1 BEGIN at ()
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 0 [  ]
+ Available : 43 [ rbp rbx r9 r10 r11 r12 r13 r14 r15 zmm2 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 zmm16 zmm17 zmm18 zmm19 zmm20 zmm21 zmm22 zmm23 zmm24 zmm25 zmm26 zmm27 zmm28 zmm29 zmm30 zmm31 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 0 [  ]
+ Assigned : 9 [ eflags rax rcx rdi rdx rsi r8 zmm0 zmm1  ]
+
+Routine stack 
+ Variables : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+ Spills : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+
+FUNCTION END
+Register allocation report for: make_hist.extracted
+FUNCTION BEGIN
+ GPR: 5 reloads 6 spills
+ SIMD registers: 1 reloads 1 spills
+ LOOP1 BEGIN at (hib-letters.c:98:5)
+ LOOP1 END
+ LOOP1 BEGIN at (hib-letters.c:98:5)
+  GPR: 1 reloads 
+  SIMD registers: 11 reloads 7 spills
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 3 [ rsp ssp rip  ]
+ Available : 31 [ r10 r11 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 zmm16 zmm17 zmm18 zmm19 zmm20 zmm21 zmm22 zmm23 zmm24 zmm25 zmm26 zmm27 zmm28 zmm29 zmm30 zmm31 k4_k5 k6_k7  ]
+ Callee Saved : 6 [ rbp rbx r12 r13 r14 r15  ]
+ Assigned : 21 [ eflags rax rbp rbx rcx rdi rdx rsi r8 r9 r12 r13 r14 r15 zmm0 zmm1 zmm2 zmm3 zmm4 k0_k1 k2_k3  ]
+
+Routine stack 
+ Variables : 390 Bytes
+   Read Count : 35
+   Write Count : 29
+ Spills : 222 Bytes
+   Read Count : 18
+   Write Count : 14
+
+FUNCTION END
+
+[intel] $ make -B hib-letters CC=icx MPICC=mpiicx OMPFLAGS=-qopenmp 'CFLAGS=-std=c99 -O3 -xHost -fp-model=fast -qopt-report=3'
+mpiicx -qopenmp -std=c99 -O3 -xHost -fp-model=fast -qopt-report=3 hib-letters.c -o hib-letters
+
+=== hib-letters.optrpt ===
+Begin optimization report for: make_hist
+
+LOOP BEGIN at hib-letters.c (69, 5)
+    remark #25408: 1 memset generated
+    remark #25409: Loop was replaced by memset
+LOOP END
+
+LOOP BEGIN at hib-letters.c (85, 5)
+<Distributed chunk1>
+<Multiversioned v1>
+<Loop stripmined by 64>
+    remark #25561: Loop has been multiversioned for large trip count
+    remark #15541: loop was not vectorized: outer loop is not an auto-vectorization candidate.
+
+    LOOP BEGIN at hib-letters.c (85, 5)
+    <Distributed chunk1>
+        remark #25427: Loop distributed (2 way) for enabling vectorization on some chunks
+        remark #15300: LOOP WAS VECTORIZED
+        remark #15305: vectorization support: vector length 2
+        remark #15329: vectorization support: unmasked scatter store: [dbg info n/a]
+        remark #15388: vectorization support: unmasked aligned unit stride store: [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (86, 9) ] 
+        remark #15475: --- begin vector loop cost summary ---
+        remark #15476: scalar cost: 9.000000 
+        remark #15477: vector cost: 7.000000 
+        remark #15478: estimated potential speedup: 1.265625 
+        remark #15309: vectorization support: normalized vectorization overhead 0.281250
+        remark #15488: --- end vector loop cost summary ---
+        remark #15447: --- begin vector loop memory reference summary ---
+        remark #15449: unmasked aligned unit stride stores: 1 
+        remark #15463: unmasked indexed (or scatter) stores: 1 
+        remark #15568: Scatters are generated due to non-unit stride index of the corresponding stores.
+        remark #15474: --- end vector loop memory reference summary ---
+    LOOP END
+
+    LOOP BEGIN at hib-letters.c (85, 5)
+    <Distributed chunk1>
+    <Remainder loop for vectorization>
+    LOOP END
+
+    LOOP BEGIN at hib-letters.c (85, 5)
+    <Distributed chunk2>
+        remark #15344: Loop was not vectorized: vector dependence prevents vectorization
+        remark #15346: vector dependence: assumed FLOW dependence between [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (88, 22) ] and [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (87, 19) ] 
+        remark #15346: vector dependence: assumed FLOW dependence between [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (88, 22) ] and [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (88, 22) ] 
+        remark #25439: Loop unrolled with remainder by 8
+    LOOP END
+
+    LOOP BEGIN at hib-letters.c (85, 5)
+    <Distributed chunk2>
+    <Remainder loop>
+    LOOP END
+LOOP END
+
+LOOP BEGIN at hib-letters.c (85, 5)
+<Multiversioned v2>
+    remark #25562: Fallback multiversioned loop has small trip count
+    remark #15344: Loop was not vectorized: vector dependence prevents vectorization
+    remark #15346: vector dependence: assumed FLOW dependence between [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (88, 22) ] and [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (87, 19) ] 
+    remark #15346: vector dependence: assumed FLOW dependence between [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (88, 22) ] and [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (88, 22) ] 
+    remark #25439: Loop unrolled with remainder by 8
+LOOP END
+
+LOOP BEGIN at hib-letters.c (85, 5)
+<Multiversioned v2>
+<Remainder loop>
+LOOP END
+
+OMP PARALLEL FOR BEGIN at hib-letters.c (98, 5)
+    remark #30017: Construct outlined to make_hist.extracted
+OMP PARALLEL FOR END
+=================================================================
+
+Begin optimization report for: make_hist.extracted
+
+FUNCTION REPORT BEGIN
+    remark #15619: SLP vectorization performed on 28 operation groups in function
+FUNCTION REPORT END
+
+LOOP BEGIN
+    remark #25436: Loop completely unrolled by 26
+LOOP END
+
+OMP PARALLEL FOR BEGIN at hib-letters.c (98, 5)
+    remark #30037: OpenMP: Tree-like reduction strategy is used for: nlet, aux_hist[:26]
+    remark #30008: parallel for construct transformed
+
+    LOOP BEGIN at hib-letters.c (98, 5)
+        remark #30000: OpenMP: Outlined parallel loop
+        remark #15300: LOOP WAS VECTORIZED
+        remark #15305: vectorization support: vector length 4
+        remark #15389: vectorization support: unmasked unaligned unit stride load: [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (100, 27) ] 
+        remark #15328: vectorization support: unmasked gather load: [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (101, 13) ] 
+        remark #15328: vectorization support: masked gather load: [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (102, 29) ] 
+        remark #15328: vectorization support: masked gather load: [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (102, 29) ] 
+        remark #15328: vectorization support: masked gather load: [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (104, 26) ] 
+        remark #15329: vectorization support: masked scatter store: [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (104, 13) ] 
+        remark #15475: --- begin vector loop cost summary ---
+        remark #15476: scalar cost: 122.000000 
+        remark #15477: vector cost: 116.000000 
+        remark #15478: estimated potential speedup: 1.046875 
+        remark #15309: vectorization support: normalized vectorization overhead 0.046875
+        remark #15485: serialized function calls: 1
+        remark #15558: Call to function '__ctype_tolower_loc' was serialized due to no suitable vector variants were found.
+        remark #15488: --- end vector loop cost summary ---
+        remark #15447: --- begin vector loop memory reference summary ---
+        remark #15450: unmasked unaligned unit stride loads: 1 
+        remark #15458: masked indexed (or gather) loads: 3 
+        remark #15459: masked indexed (or scatter) stores: 1 
+        remark #15462: unmasked indexed (or gather) loads: 1 
+        remark #15567: Gathers are generated due to non-unit stride index of the corresponding loads.
+        remark #15568: Scatters are generated due to non-unit stride index of the corresponding stores.
+        remark #15474: --- end vector loop memory reference summary ---
+        remark #25587: Loop has reduction
+        remark #15590: vectorization support: add reduction with value type int32_t [hib-letters.c:103:17]
+    LOOP END
+
+    LOOP BEGIN at hib-letters.c (98, 5)
+    <Remainder loop for vectorization>
+    LOOP END
+
+    LOOP BEGIN
+        remark #25436: Loop completely unrolled by 26
+    LOOP END
+
+    LOOP BEGIN
+        remark #25436: Loop completely unrolled by 26
+    LOOP END
+OMP PARALLEL FOR END
+=================================================================
+
+Begin optimization report for: bar
+
+LOOP BEGIN at hib-letters.c (129, 5)
+    remark #15521: Loop was not vectorized: loop control variable was not identified. Explicitly compute the iteration count before executing the loop or try using canonical loop form from OpenMP specification
+LOOP END
+=================================================================
+
+Begin optimization report for: print_hist
+
+LOOP BEGIN at hib-letters.c (140, 5)
+    remark #15300: LOOP WAS VECTORIZED
+    remark #15305: vectorization support: vector length 8
+    remark #15389: vectorization support: unmasked unaligned unit stride load: [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (141, 17) ] 
+    remark #15475: --- begin vector loop cost summary ---
+    remark #15476: scalar cost: 4.000000 
+    remark #15477: vector cost: 0.765625 
+    remark #15478: estimated potential speedup: 3.078125 
+    remark #15309: vectorization support: normalized vectorization overhead 9.140625
+    remark #15570: using scalar loop trip count: 26
+    remark #15488: --- end vector loop cost summary ---
+    remark #15447: --- begin vector loop memory reference summary ---
+    remark #15450: unmasked unaligned unit stride loads: 1 
+    remark #15474: --- end vector loop memory reference summary ---
+    remark #25587: Loop has reduction
+    remark #15590: vectorization support: add reduction with value type int32_t [hib-letters.c:141:14]
+    remark #25436: Loop completely unrolled by 3
+LOOP END
+
+LOOP BEGIN at hib-letters.c (140, 5)
+<Remainder loop for vectorization>
+    remark #25436: Loop completely unrolled by 2
+LOOP END
+
+LOOP BEGIN at hib-letters.c (143, 5)
+<Predicate Optimized v1>
+    remark #25422: Invariant Condition at line 144 hoisted out of this loop
+    remark #15527: Loop was not vectorized: function call to  cannot be vectorized
+    remark #25436: Loop completely unrolled by 26
+LOOP END
+
+LOOP BEGIN at hib-letters.c (143, 5)
+<Predicate Optimized v2, split from line 144>
+
+    LOOP BEGIN at hib-letters.c (129, 5)
+        remark #15521: Loop was not vectorized: loop control variable was not identified. Explicitly compute the iteration count before executing the loop or try using canonical loop form from OpenMP specification
+    LOOP END
+LOOP END
+=================================================================
+
+Begin optimization report for: read_all
+
+LOOP BEGIN at hib-letters.c (159, 5)
+    remark #15521: Loop was not vectorized: loop control variable was not identified. Explicitly compute the iteration count before executing the loop or try using canonical loop form from OpenMP specification
+LOOP END
+=================================================================
+
+Begin optimization report for: main
+
+LOOP BEGIN at hib-letters.c (210, 9)
+    remark #15300: LOOP WAS VECTORIZED
+    remark #15305: vectorization support: vector length 8
+    remark #15389: vectorization support: unmasked unaligned unit stride load: [ /tmp/hpc-bench-te2rqfvm/hib-letters.c (211, 21) ] 
+    remark #15475: --- begin vector loop cost summary ---
+    remark #15476: scalar cost: 4.000000 
+    remark #15477: vector cost: 0.765625 
+    remark #15478: estimated potential speedup: 3.078125 
+    remark #15309: vectorization support: normalized vectorization overhead 9.140625
+    remark #15570: using scalar loop trip count: 26
+    remark #15488: --- end vector loop cost summary ---
+    remark #15447: --- begin vector loop memory reference summary ---
+    remark #15450: unmasked unaligned unit stride loads: 1 
+    remark #15474: --- end vector loop memory reference summary ---
+    remark #25587: Loop has reduction
+    remark #15590: vectorization support: add reduction with value type int32_t [hib-letters.c:211:18]
+    remark #25436: Loop completely unrolled by 3
+LOOP END
+
+LOOP BEGIN at hib-letters.c (210, 9)
+<Remainder loop for vectorization>
+    remark #25436: Loop completely unrolled by 2
+LOOP END
+=================================================================
+
+Begin optimization report for: make_hist_tree_reduce_7
+
+FUNCTION REPORT BEGIN
+    remark #15619: SLP vectorization performed on 16 operation groups in function
+FUNCTION REPORT END
+
+LOOP BEGIN
+<Multiversioned v1>
+    remark #25228: Loop multiversioned for Data Dependence
+    remark #25436: Loop completely unrolled by 26
+LOOP END
+
+LOOP BEGIN
+<Multiversioned v2>
+LOOP END
+=================================================================
+
+---- Begin Inlining Report ----
+Option Values:
+  inline-threshold: 225
+  inlinehint-threshold: 325
+  inlinecold-threshold: 45
+  inlineoptsize-threshold: 15
+
+DEAD STATIC FUNC: llvm.directive.region.entry
+
+DEAD STATIC FUNC: llvm.directive.region.exit
+
+DEAD STATIC FUNC: llvm.ssa.copy.i32
+
+DEAD STATIC FUNC: llvm.ssa.copy.i64
+
+DEAD STATIC FUNC: llvm.ssa.copy.p0
+
+COMPILE FUNC: make_hist
+   -> llvm.memset.p0.i64 hib-letters.c(66,9)
+   -> EXTERN: MPI_Barrier hib-letters.c(72,5)
+   -> EXTERN: MPI_Wtime hib-letters.c(73,17)
+   -> EXTERN: MPI_Comm_rank hib-letters.c(75,5)
+   -> EXTERN: MPI_Comm_size hib-letters.c(76,5)
+   -> EXTERN: MPI_Bcast hib-letters.c(78,5)
+   -> llvm.stacksave.p0 hib-letters.c(82,5)
+   -> EXTERN: malloc hib-letters.c(91,24)
+   -> EXTERN: __assert_fail hib-letters.c(92,5)
+   -> EXTERN: MPI_Scatterv hib-letters.c(94,5)
+   -> EXTERN: MPI_Wtime hib-letters.c(95,17)
+   -> EXTERN: MPI_Wtime hib-letters.c(107,17)
+   -> EXTERN: MPI_Reduce hib-letters.c(111,5)
+   -> EXTERN: MPI_Reduce hib-letters.c(112,5)
+   -> EXTERN: MPI_Wtime hib-letters.c(114,17)
+   -> EXTERN: MPI_Reduce hib-letters.c(117,5)
+   -> EXTERN: free hib-letters.c(119,5)
+   -> llvm.stackrestore.p0 hib-letters.c(121,1)
+   -> BROKER: __kmpc_fork_call hib-letters.c(98,5)(make_hist.extracted)
+   -> DELETE: llvm.memset.p0.i64 hib-letters.c(70,9)
+   -> llvm.memset.p0.i64 hib-letters.c(70,9)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(69,33)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(85,29)
+   -> llvm.umin.i64 hib-letters.c(69,5)
+   -> llvm.masked.scatter.v2i1.v2p0
+
+COMPILE FUNC: bar
+   -> EXTERN: putchar hib-letters.c(130,9)
+
+COMPILE FUNC: print_hist
+   -> EXTERN: printf hib-letters.c(149,5)
+   -> DELETE: printf hib-letters.c(145,9)
+   -> INLINE: bar hib-letters.c(146,9) (25<=250)
+      -> DELETE: putchar hib-letters.c(130,9)
+   -> DELETE: putchar hib-letters.c(147,9)
+   -> DELETE: llvm.vector.reduce.add.v8i32 hib-letters.c(141,14)
+   -> llvm.vector.reduce.add.v8i32 hib-letters.c(141,14)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(140,33)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(143,33)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> EXTERN: putchar hib-letters.c(130,9)
+
+COMPILE FUNC: read_all
+   -> EXTERN: malloc hib-letters.c(158,24)
+   -> EXTERN: __assert_fail hib-letters.c(158,37)
+   -> EXTERN: fread hib-letters.c(159,17)
+   -> EXTERN: realloc hib-letters.c(163,26)
+   -> EXTERN: __assert_fail hib-letters.c(163,45)
+   -> EXTERN: fread hib-letters.c(159,17)
+
+COMPILE FUNC: main
+   -> EXTERN: MPI_Init_thread hib-letters.c(183,5)
+   -> EXTERN: MPI_Abort hib-letters.c(186,9)
+   -> EXTERN: MPI_Comm_rank hib-letters.c(192,5)
+   -> read_all hib-letters.c(197,25) (330>250)
+   -> make_hist hib-letters.c(200,22) (-1>-1)
+   -> EXTERN: MPI_Finalize hib-letters.c(202,5)
+   -> print_hist hib-letters.c(205,9) (365>250)
+   -> EXTERN: fprintf hib-letters.c(206,9)
+   -> EXTERN: fprintf hib-letters.c(207,9)
+   -> EXTERN: free hib-letters.c(213,9)
+   -> EXTERN: fprintf hib-letters.c(215,13)
+   -> DELETE: llvm.vector.reduce.add.v8i32 hib-letters.c(211,18)
+   -> llvm.vector.reduce.add.v8i32 hib-letters.c(211,18)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(210,37)
+
+COMPILE FUNC: make_hist.extracted
+   -> DELETE: llvm.directive.region.entry hib-letters.c(98,5)
+   -> EXTERN: __ctype_b_loc hib-letters.c(101,13)
+   -> DELETE: __ctype_tolower_loc hib-letters.c(102,29)
+   -> DELETE: llvm.directive.region.exit hib-letters.c(98,5)
+   -> EXTERN: __kmpc_for_static_init_8u hib-letters.c(98,5)
+   -> EXTERN: __kmpc_for_static_fini hib-letters.c(98,5)
+   -> EXTERN: __kmpc_reduce hib-letters.c(98,5)
+   -> EXTERN: __kmpc_end_reduce
+   -> DELETE: __ctype_tolower_loc hib-letters.c(102,29)
+   -> EXTERN: __ctype_tolower_loc hib-letters.c(102,29)
+   -> DELETE: __ctype_tolower_loc hib-letters.c(102,29)
+   -> EXTERN: __ctype_tolower_loc hib-letters.c(102,29)
+   -> DELETE: __ctype_tolower_loc hib-letters.c(102,29)
+   -> EXTERN: __ctype_tolower_loc hib-letters.c(102,29)
+   -> DELETE: __ctype_tolower_loc hib-letters.c(102,29)
+   -> EXTERN: __ctype_tolower_loc hib-letters.c(102,29)
+   -> DELETE: llvm.vector.reduce.add.v4i32 hib-letters.c(103,17)
+   -> llvm.vector.reduce.add.v4i32 hib-letters.c(103,17)
+   -> EXTERN: __ctype_tolower_loc hib-letters.c(102,29)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.ssa.copy.i32
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(99,5)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.umax.i128 hib-letters.c(99,5)
+   -> DELETE: llvm.umax.i128 hib-letters.c(99,5)
+   -> DELETE: llvm.umax.i128
+   -> DELETE: llvm.umax.i128 hib-letters.c(98,5)
+   -> llvm.umax.i128 hib-letters.c(99,5)
+   -> llvm.masked.gather.v4i16.v4p0 hib-letters.c(101,13)
+   -> llvm.masked.gather.v4p0.v4p0 hib-letters.c(102,29)
+   -> llvm.masked.gather.v4i32.v4p0 hib-letters.c(102,29)
+   -> llvm.masked.gather.v4i32.v4p0 hib-letters.c(104,26)
+   -> llvm.masked.scatter.v4i32.v4p0 hib-letters.c(104,26)
+
+COMPILE FUNC: make_hist_tree_reduce_7
+   -> DELETE: llvm.ssa.copy.p0
+   -> DELETE: llvm.ssa.copy.p0
+
+---- End Inlining Report ------
+Register allocation report for: make_hist
+FUNCTION BEGIN
+ GPR: 10 reloads 8 spills
+ SIMD registers: 3 reloads 3 spills
+ LOOP1 BEGIN at (hib-letters.c:85:5)
+  GPR: 6 reloads 3 spills
+  LOOP2 BEGIN at (hib-letters.c:85:5)
+  LOOP2 END
+  LOOP2 BEGIN at (hib-letters.c:85:5)
+  LOOP2 END
+  LOOP2 BEGIN at (hib-letters.c:85:5)
+  LOOP2 END
+  LOOP2 BEGIN at (hib-letters.c:85:5)
+  LOOP2 END
+ LOOP1 END
+ LOOP1 BEGIN at (hib-letters.c:85:5)
+  GPR: 2 reloads 
+ LOOP1 END
+ LOOP1 BEGIN at (hib-letters.c:85:5)
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 4 [ rsp ssp mxcsr rip  ]
+ Available : 30 [ zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 zmm16 zmm17 zmm18 zmm19 zmm20 zmm21 zmm22 zmm23 zmm24 zmm25 zmm26 zmm27 zmm28 zmm29 zmm30 zmm31 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 5 [ rbx r12 r13 r14 r15  ]
+ Assigned : 21 [ eflags rax rbx rcx rdi rdx rsi r8 r9 r10 r11 r12 r13 r14 r15 zmm0 zmm1 zmm2 zmm3 zmm4 k0_k1  ]
+
+Routine stack 
+ Variables : 320 Bytes
+   Read Count : 38
+   Write Count : 28
+ Spills : 112 Bytes
+   Read Count : 21
+   Write Count : 14
+
+FUNCTION END
+Register allocation report for: bar
+FUNCTION BEGIN
+ SIMD registers: 1 spills
+ LOOP1 BEGIN at (hib-letters.c:129:5)
+  SIMD registers: 1 reloads 
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 4 [ mxcsr rip rsp ssp  ]
+ Available : 46 [ rbp rcx rdx rsi r8 r9 r10 r11 r12 r13 r14 r15 zmm2 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 zmm16 zmm17 zmm18 zmm19 zmm20 zmm21 zmm22 zmm23 zmm24 zmm25 zmm26 zmm27 zmm28 zmm29 zmm30 zmm31 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 0 [  ]
+ Assigned : 6 [ eflags rax rbx rdi zmm0 zmm1  ]
+
+Routine stack 
+ Variables : 4 Bytes
+   Read Count : 1
+   Write Count : 1
+ Spills : 4 Bytes
+   Read Count : 1
+   Write Count : 1
+
+FUNCTION END
+Register allocation report for: print_hist
+FUNCTION BEGIN
+ SIMD registers: 1 spills
+ LOOP1 BEGIN at (hib-letters.c:143:5)
+  SIMD registers: 2 reloads 2 spills
+  LOOP2 BEGIN at (hib-letters.c:129:5 @[ hib-letters.c:146:9 ])
+   SIMD registers: 1 reloads 
+  LOOP2 END
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 4 [ rip mxcsr rsp ssp  ]
+ Available : 40 [ rcx r8 r9 r10 r11 r13 zmm2 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 zmm16 zmm17 zmm18 zmm19 zmm20 zmm21 zmm22 zmm23 zmm24 zmm25 zmm26 zmm27 zmm28 zmm29 zmm30 zmm31 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 3 [ r14 r12 r15  ]
+ Assigned : 12 [ eflags rax rbp rbx rdi rdx rsi r12 r14 r15 zmm0 zmm1  ]
+
+Routine stack 
+ Variables : 12 Bytes
+   Read Count : 3
+   Write Count : 3
+ Spills : 16 Bytes
+   Read Count : 3
+   Write Count : 3
+
+FUNCTION END
+Register allocation report for: read_all
+FUNCTION BEGIN
+ LOOP1 BEGIN at (hib-letters.c:159:5)
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 3 [ rsp ssp rip  ]
+ Available : 40 [ r8 r9 r10 r11 zmm0 zmm1 zmm2 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 zmm16 zmm17 zmm18 zmm19 zmm20 zmm21 zmm22 zmm23 zmm24 zmm25 zmm26 zmm27 zmm28 zmm29 zmm30 zmm31 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 6 [ rbp rbx r12 r13 r14 r15  ]
+ Assigned : 12 [ eflags rax rbp rbx rcx rdi rdx rsi r12 r13 r14 r15  ]
+
+Routine stack 
+ Variables : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+ Spills : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+
+FUNCTION END
+Register allocation report for: main
+FUNCTION BEGIN
+
+Hardware registers used
+ Reserved : 3 [ rsp ssp rip  ]
+ Available : 39 [ r8 r9 r10 r11 r12 r13 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 zmm16 zmm17 zmm18 zmm19 zmm20 zmm21 zmm22 zmm23 zmm24 zmm25 zmm26 zmm27 zmm28 zmm29 zmm30 zmm31 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 2 [ rbx r14  ]
+ Assigned : 13 [ eflags rax rbp rbx rcx rdi rdx rsi r14 r15 zmm0 zmm1 zmm2  ]
+
+Routine stack 
+ Variables : 152 Bytes
+   Read Count : 13
+   Write Count : 1
+ Spills : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+
+FUNCTION END
+Register allocation report for: make_hist_tree_reduce_7
+FUNCTION BEGIN
+ LOOP1 BEGIN at ()
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 0 [  ]
+ Available : 43 [ rbp rbx r9 r10 r11 r12 r13 r14 r15 zmm2 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 zmm16 zmm17 zmm18 zmm19 zmm20 zmm21 zmm22 zmm23 zmm24 zmm25 zmm26 zmm27 zmm28 zmm29 zmm30 zmm31 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 0 [  ]
+ Assigned : 9 [ eflags rax rcx rdi rdx rsi r8 zmm0 zmm1  ]
+
+Routine stack 
+ Variables : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+ Spills : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+
+FUNCTION END
+Register allocation report for: make_hist.extracted
+FUNCTION BEGIN
+ GPR: 5 reloads 6 spills
+ SIMD registers: 1 reloads 1 spills
+ LOOP1 BEGIN at (hib-letters.c:98:5)
+ LOOP1 END
+ LOOP1 BEGIN at (hib-letters.c:98:5)
+  GPR: 1 reloads 
+  SIMD registers: 11 reloads 7 spills
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 3 [ rsp ssp rip  ]
+ Available : 31 [ r10 r11 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 zmm16 zmm17 zmm18 zmm19 zmm20 zmm21 zmm22 zmm23 zmm24 zmm25 zmm26 zmm27 zmm28 zmm29 zmm30 zmm31 k4_k5 k6_k7  ]
+ Callee Saved : 6 [ rbp rbx r12 r13 r14 r15  ]
+ Assigned : 21 [ eflags rax rbp rbx rcx rdi rdx rsi r8 r9 r12 r13 r14 r15 zmm0 zmm1 zmm2 zmm3 zmm4 k0_k1 k2_k3  ]
+
+Routine stack 
+ Variables : 390 Bytes
+   Read Count : 35
+   Write Count : 29
+ Spills : 222 Bytes
+   Read Count : 18
+   Write Count : 14
+
+FUNCTION END
+
+[nvidia] $ make -B hib-letters CC=nvc MPICC=mpicc OMPFLAGS=-mp 'CFLAGS=-c99 -O2 -Minfo=vect'
+mpicc -mp -c99 -O2 -Minfo=vect hib-letters.c -o hib-letters
+
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+make_hist:
+     85, Loop not vectorized: recurrence
+     99, Loop not vectorized/parallelized: contains call
+         Loop not vectorized/parallelized: not countable
+    106, Loop not vectorized/parallelized: not countable
+bar:
+    129, Loop not vectorized/parallelized: contains call
+print_hist:
+    140, Generated vector simd code for the loop containing reductions
+         129, Loop not vectorized/parallelized: contains call
+read_all:
+    159, Loop not vectorized/parallelized: contains call
+main:
+         158, Loop not vectorized/parallelized: contains call
+         140, Generated vector simd code for the loop containing reductions
+         146, Loop not vectorized/parallelized: contains call
+    210, Generated vector simd code for the loop containing reductions
+
+[nvidia] $ make -B hib-letters CC=nvc MPICC=mpicc OMPFLAGS=-mp 'CFLAGS=-c99 -O3 -Minfo=vect'
+mpicc -mp -c99 -O3 -Minfo=vect hib-letters.c -o hib-letters
+
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+make_hist:
+     85, Loop not vectorized: recurrence
+     99, Loop not vectorized/parallelized: contains call
+         Loop not vectorized/parallelized: not countable
+    106, Loop not vectorized/parallelized: not countable
+bar:
+    129, Loop not vectorized/parallelized: contains call
+print_hist:
+    140, Generated vector simd code for the loop containing reductions
+         129, Loop not vectorized/parallelized: contains call
+read_all:
+    159, Loop not vectorized/parallelized: contains call
+main:
+         158, Loop not vectorized/parallelized: contains call
+         140, Generated vector simd code for the loop containing reductions
+         146, Loop not vectorized/parallelized: contains call
+    210, Generated vector simd code for the loop containing reductions
+
+[nvidia] $ make -B hib-letters CC=nvc MPICC=mpicc OMPFLAGS=-mp 'CFLAGS=-c99 -O3 -tp=native -Minfo=vect'
+mpicc -mp -c99 -O3 -tp=native -Minfo=vect hib-letters.c -o hib-letters
+
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+make_hist:
+     85, Loop not vectorized: recurrence
+     99, Loop not vectorized/parallelized: contains call
+         Loop not vectorized/parallelized: not countable
+    106, Loop not vectorized/parallelized: not countable
+bar:
+    129, Loop not vectorized/parallelized: contains call
+print_hist:
+    140, Generated vector simd code for the loop containing reductions
+         129, Loop not vectorized/parallelized: contains call
+read_all:
+    159, Loop not vectorized/parallelized: contains call
+main:
+         158, Loop not vectorized/parallelized: contains call
+         140, Generated vector simd code for the loop containing reductions
+         146, Loop not vectorized/parallelized: contains call
+    210, Generated vector simd code for the loop containing reductions
+
+[nvidia] $ make -B hib-letters CC=nvc MPICC=mpicc OMPFLAGS=-mp 'CFLAGS=-c99 -fast -tp=native -Minfo=vect'
+mpicc -mp -c99 -fast -tp=native -Minfo=vect hib-letters.c -o hib-letters
+
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+make_hist:
+     85, Loop not vectorized: recurrence
+     99, Loop not vectorized/parallelized: contains call
+         Loop not vectorized/parallelized: not countable
+    106, Loop not vectorized/parallelized: not countable
+bar:
+    129, Loop not vectorized/parallelized: contains call
+print_hist:
+    140, Generated vector simd code for the loop containing reductions
+         129, Loop not vectorized/parallelized: contains call
+read_all:
+    159, Loop not vectorized/parallelized: contains call
+main:
+         158, Loop not vectorized/parallelized: contains call
+         140, Generated vector simd code for the loop containing reductions
+         146, Loop not vectorized/parallelized: contains call
+    210, Generated vector simd code for the loop containing reductions
+
