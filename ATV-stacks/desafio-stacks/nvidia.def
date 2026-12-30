@@ -1,0 +1,30 @@
+Bootstrap: docker
+From: ubuntu:24.04
+
+%post
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        build-essential \
+        gfortran \
+        curl \
+        gnupg \
+        ca-certificates
+
+    curl -fsSL https://developer.download.nvidia.com/hpc-sdk/ubuntu/DEB-GPG-KEY-NVIDIA-HPC-SDK \
+        | gpg --dearmor -o /usr/share/keyrings/nvidia-hpcsdk.gpg
+
+    echo "deb [signed-by=/usr/share/keyrings/nvidia-hpcsdk.gpg] https://developer.download.nvidia.com/hpc-sdk/ubuntu/$(dpkg --print-architecture) /" \
+        > /etc/apt/sources.list.d/nvhpc.list
+
+    apt-get update
+    apt-get install -y --no-install-recommends nvhpc-26-11
+
+    rm -rf /var/lib/apt/lists/*
+
+%environment
+    export NVHPC=/opt/nvidia/hpc_sdk/Linux_$(uname -m)/26.11
+    export PATH=$NVHPC/compilers/bin:$NVHPC/comm_libs/mpi/bin:$PATH
+
+%runscript
+    export OMPI_CC=nvc
+    make -B all hib-letters CC=nvc OMPFLAGS=-mp

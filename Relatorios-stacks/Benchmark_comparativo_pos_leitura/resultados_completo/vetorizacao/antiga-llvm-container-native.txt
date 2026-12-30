@@ -1,0 +1,35 @@
+../../hib-letters.c:85:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+   85 |     for(int j=0; j < size; j++){
+      |     ^
+../../hib-letters.c:85:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+../../hib-letters.c:98:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+   98 |     #pragma omp parallel for reduction(+:nlet, aux_hist[:ALPHA_LEN])
+      |     ^
+../../hib-letters.c:104:13: remark: loop not vectorized: cannot identify array bounds [-Rpass-analysis=loop-vectorize]
+  104 |             aux_hist[idx]++;
+      |             ^
+../../hib-letters.c:98:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+   98 |     #pragma omp parallel for reduction(+:nlet, aux_hist[:ALPHA_LEN])
+      |     ^
+../../hib-letters.c:130:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+  130 |         printf("#");
+      |         ^
+../../hib-letters.c:129:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+  129 |     for (int i=0; i<len*freq/100; i++) {
+      |     ^
+../../hib-letters.c:129:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+../../hib-letters.c:130:9: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+  130 |         printf("#");
+      |         ^
+../../hib-letters.c:129:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+  129 |     for (int i=0; i<len*freq/100; i++) {
+      |     ^
+../../hib-letters.c:129:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+../../hib-letters.c:163:45: remark: loop not vectorized: control flow cannot be substituted for a select [-Rpass-analysis=loop-vectorize]
+  163 |             buf = (char*)realloc(buf, cap); assert(buf != NULL);
+      |                                             ^
+../../hib-letters.c:159:5: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+  159 |     while ((r = fread(buf + n, 1, cap - n - 1, stdin)) > 0) {
+      |     ^
+../../hib-letters.c:159:5: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis=loop-vectorize]
+../../hib-letters.c:159:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]

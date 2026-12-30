@@ -1,0 +1,376 @@
+Begin optimization report for: make_hist
+
+FUNCTION REPORT BEGIN
+    remark #15619: SLP vectorization performed on 2 operation groups in function
+FUNCTION REPORT END
+
+LOOP BEGIN at ../../hib-letters.c (69, 5)
+    remark #25408: 1 memset generated
+    remark #25409: Loop was replaced by memset
+LOOP END
+
+LOOP BEGIN at ../../hib-letters.c (85, 5)
+    remark #15344: Loop was not vectorized: vector dependence prevents vectorization
+    remark #15346: vector dependence: assumed FLOW dependence between [ /home/dpr/hpc/HPC-atividades/ATV-stacks/desafio-stacks/resultados_completo/trabalho/rel/antiga-intel-nativo-O2/../../hib-letters.c (88, 22) ] and [ /home/dpr/hpc/HPC-atividades/ATV-stacks/desafio-stacks/resultados_completo/trabalho/rel/antiga-intel-nativo-O2/../../hib-letters.c (87, 19) ] 
+    remark #15346: vector dependence: assumed FLOW dependence between [ /home/dpr/hpc/HPC-atividades/ATV-stacks/desafio-stacks/resultados_completo/trabalho/rel/antiga-intel-nativo-O2/../../hib-letters.c (88, 22) ] and [ /home/dpr/hpc/HPC-atividades/ATV-stacks/desafio-stacks/resultados_completo/trabalho/rel/antiga-intel-nativo-O2/../../hib-letters.c (88, 22) ] 
+    remark #25439: Loop unrolled with remainder by 8
+LOOP END
+
+LOOP BEGIN at ../../hib-letters.c (85, 5)
+<Remainder loop>
+LOOP END
+
+OMP PARALLEL FOR BEGIN at ../../hib-letters.c (98, 5)
+    remark #30017: Construct outlined to make_hist.extracted
+OMP PARALLEL FOR END
+=================================================================
+
+Begin optimization report for: make_hist.extracted
+
+FUNCTION REPORT BEGIN
+    remark #15619: SLP vectorization performed on 48 operation groups in function
+FUNCTION REPORT END
+
+LOOP BEGIN
+    remark #25436: Loop completely unrolled by 26
+LOOP END
+
+OMP PARALLEL FOR BEGIN at ../../hib-letters.c (98, 5)
+    remark #30037: OpenMP: Tree-like reduction strategy is used for: nlet, aux_hist[:26]
+    remark #30008: parallel for construct transformed
+
+    LOOP BEGIN at ../../hib-letters.c (98, 5)
+        remark #30000: OpenMP: Outlined parallel loop
+        remark #15335: loop was not vectorized: vectorization possible but seems inefficient. Use vector always directive or -vec-threshold0 to override 
+        remark #25439: Loop unrolled with remainder by 2
+    LOOP END
+
+    LOOP BEGIN at ../../hib-letters.c (98, 5)
+    <Remainder loop>
+        remark #25261: Single iteration loop optimized away
+    LOOP END
+
+    LOOP BEGIN
+        remark #25436: Loop completely unrolled by 26
+    LOOP END
+
+    LOOP BEGIN
+        remark #25436: Loop completely unrolled by 26
+    LOOP END
+OMP PARALLEL FOR END
+=================================================================
+
+Begin optimization report for: bar
+
+LOOP BEGIN at ../../hib-letters.c (129, 5)
+    remark #15521: Loop was not vectorized: loop control variable was not identified. Explicitly compute the iteration count before executing the loop or try using canonical loop form from OpenMP specification
+LOOP END
+=================================================================
+
+Begin optimization report for: print_hist
+
+FUNCTION REPORT BEGIN
+    remark #15621: SLP vectorization created 1 horizontal reductions in function
+FUNCTION REPORT END
+
+LOOP BEGIN at ../../hib-letters.c (140, 5)
+    remark #15335: loop was not vectorized: vectorization possible but seems inefficient. Use vector always directive or -vec-threshold0 to override 
+    remark #25436: Loop completely unrolled by 26
+LOOP END
+
+LOOP BEGIN at ../../hib-letters.c (143, 5)
+
+    LOOP BEGIN at ../../hib-letters.c (129, 5)
+        remark #15521: Loop was not vectorized: loop control variable was not identified. Explicitly compute the iteration count before executing the loop or try using canonical loop form from OpenMP specification
+    LOOP END
+LOOP END
+=================================================================
+
+Begin optimization report for: read_all
+
+LOOP BEGIN at ../../hib-letters.c (159, 5)
+LOOP END
+=================================================================
+
+Begin optimization report for: main
+
+FUNCTION REPORT BEGIN
+    remark #15621: SLP vectorization created 1 horizontal reductions in function
+FUNCTION REPORT END
+
+LOOP BEGIN at ../../hib-letters.c (210, 9)
+    remark #15335: loop was not vectorized: vectorization possible but seems inefficient. Use vector always directive or -vec-threshold0 to override 
+    remark #25436: Loop completely unrolled by 26
+LOOP END
+=================================================================
+
+Begin optimization report for: make_hist_tree_reduce_7
+
+FUNCTION REPORT BEGIN
+    remark #15619: SLP vectorization performed on 28 operation groups in function
+FUNCTION REPORT END
+
+LOOP BEGIN
+<Multiversioned v1>
+    remark #25228: Loop multiversioned for Data Dependence
+    remark #25436: Loop completely unrolled by 26
+LOOP END
+
+LOOP BEGIN
+<Multiversioned v2>
+LOOP END
+=================================================================
+
+---- Begin Inlining Report ----
+Option Values:
+  inline-threshold: 225
+  inlinehint-threshold: 325
+  inlinecold-threshold: 45
+  inlineoptsize-threshold: 15
+
+DEAD STATIC FUNC: llvm.directive.region.entry
+
+DEAD STATIC FUNC: llvm.directive.region.exit
+
+DEAD STATIC FUNC: llvm.ssa.copy.i32
+
+DEAD STATIC FUNC: llvm.ssa.copy.i64
+
+DEAD STATIC FUNC: llvm.ssa.copy.p0
+
+COMPILE FUNC: make_hist
+   -> llvm.memset.p0.i64 hib-letters.c(66,9)
+   -> EXTERN: MPI_Barrier hib-letters.c(72,5)
+   -> EXTERN: MPI_Wtime hib-letters.c(73,17)
+   -> EXTERN: MPI_Comm_rank hib-letters.c(75,5)
+   -> EXTERN: MPI_Comm_size hib-letters.c(76,5)
+   -> EXTERN: MPI_Bcast hib-letters.c(78,5)
+   -> llvm.stacksave.p0 hib-letters.c(82,5)
+   -> EXTERN: malloc hib-letters.c(91,24)
+   -> EXTERN: __assert_fail hib-letters.c(92,5)
+   -> EXTERN: MPI_Scatterv hib-letters.c(94,5)
+   -> EXTERN: MPI_Wtime hib-letters.c(95,17)
+   -> EXTERN: MPI_Wtime hib-letters.c(107,17)
+   -> EXTERN: MPI_Reduce hib-letters.c(111,5)
+   -> EXTERN: MPI_Reduce hib-letters.c(112,5)
+   -> EXTERN: MPI_Wtime hib-letters.c(114,17)
+   -> EXTERN: MPI_Reduce hib-letters.c(117,5)
+   -> EXTERN: free hib-letters.c(119,5)
+   -> llvm.stackrestore.p0 hib-letters.c(121,1)
+   -> BROKER: __kmpc_fork_call hib-letters.c(98,5)(make_hist.extracted)
+   -> DELETE: llvm.memset.p0.i64 hib-letters.c(70,9)
+   -> llvm.memset.p0.i64 hib-letters.c(70,9)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(69,33)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(85,29)
+
+COMPILE FUNC: bar
+   -> EXTERN: putchar hib-letters.c(130,9)
+
+COMPILE FUNC: print_hist
+   -> EXTERN: printf hib-letters.c(149,5)
+   -> EXTERN: printf hib-letters.c(145,9)
+   -> INLINE: bar hib-letters.c(146,9) (25<=225)
+      -> EXTERN: putchar hib-letters.c(130,9)
+   -> EXTERN: putchar hib-letters.c(147,9)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(140,33)
+
+COMPILE FUNC: read_all
+   -> EXTERN: malloc hib-letters.c(158,24)
+   -> EXTERN: __assert_fail hib-letters.c(158,37)
+   -> EXTERN: fread hib-letters.c(159,17)
+   -> EXTERN: realloc hib-letters.c(163,26)
+   -> EXTERN: __assert_fail hib-letters.c(163,45)
+   -> EXTERN: fread hib-letters.c(159,17)
+
+COMPILE FUNC: main
+   -> EXTERN: MPI_Init_thread hib-letters.c(183,5)
+   -> EXTERN: MPI_Abort hib-letters.c(186,9)
+   -> EXTERN: MPI_Comm_rank hib-letters.c(192,5)
+   -> read_all hib-letters.c(197,25) (330>225)
+   -> make_hist hib-letters.c(200,22) (-1>-1)
+   -> EXTERN: MPI_Finalize hib-letters.c(202,5)
+   -> print_hist hib-letters.c(205,9) (260>225)
+   -> EXTERN: fprintf hib-letters.c(206,9)
+   -> EXTERN: fprintf hib-letters.c(207,9)
+   -> EXTERN: free hib-letters.c(213,9)
+   -> EXTERN: fprintf hib-letters.c(215,13)
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(210,37)
+
+COMPILE FUNC: make_hist.extracted
+   -> DELETE: llvm.directive.region.entry hib-letters.c(98,5)
+   -> EXTERN: __ctype_b_loc hib-letters.c(101,13)
+   -> DELETE: __ctype_tolower_loc hib-letters.c(102,29)
+   -> DELETE: llvm.directive.region.exit hib-letters.c(98,5)
+   -> EXTERN: __kmpc_for_static_init_8u hib-letters.c(98,5)
+   -> EXTERN: __kmpc_for_static_fini hib-letters.c(98,5)
+   -> EXTERN: __kmpc_reduce hib-letters.c(98,5)
+   -> EXTERN: __kmpc_end_reduce
+   -> EXTERN: __ctype_tolower_loc hib-letters.c(102,29)
+   -> EXTERN: __ctype_tolower_loc hib-letters.c(102,29)
+   -> EXTERN: __ctype_tolower_loc hib-letters.c(102,29)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.ssa.copy.i32
+   -> DELETE: llvm.ssa.copy.i64 hib-letters.c(99,5)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.ssa.copy.p0 hib-letters.c(98,5)
+   -> DELETE: llvm.umax.i128
+   -> llvm.umax.i128 hib-letters.c(98,5)
+
+COMPILE FUNC: make_hist_tree_reduce_7
+   -> DELETE: llvm.ssa.copy.p0
+   -> DELETE: llvm.ssa.copy.p0
+
+---- End Inlining Report ------
+Register allocation report for: make_hist
+FUNCTION BEGIN
+ GPR: 3 reloads 3 spills
+ SIMD registers: 3 reloads 3 spills
+ LOOP1 BEGIN at (../../hib-letters.c:85:5)
+ LOOP1 END
+ LOOP1 BEGIN at (../../hib-letters.c:85:5)
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 3 [ rsp ssp mxcsr  ]
+ Available : 15 [ zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 5 [ rbx r12 r13 r14 r15  ]
+ Assigned : 20 [ eflags rax rbx rcx rdi rdx rsi r8 r9 r10 r11 r12 r13 r14 r15 zmm0 zmm1 zmm2 zmm3 zmm4  ]
+
+Routine stack 
+ Variables : 216 Bytes
+   Read Count : 14
+   Write Count : 19
+ Spills : 64 Bytes
+   Read Count : 6
+   Write Count : 6
+
+FUNCTION END
+Register allocation report for: bar
+FUNCTION BEGIN
+ SIMD registers: 1 spills
+ LOOP1 BEGIN at (../../hib-letters.c:129:5)
+  SIMD registers: 1 reloads 
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 4 [ mxcsr rip rsp ssp  ]
+ Available : 30 [ rbp rcx rdx rsi r8 r9 r10 r11 r12 r13 r14 r15 zmm2 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 0 [  ]
+ Assigned : 6 [ eflags rax rbx rdi zmm0 zmm1  ]
+
+Routine stack 
+ Variables : 4 Bytes
+   Read Count : 1
+   Write Count : 1
+ Spills : 4 Bytes
+   Read Count : 1
+   Write Count : 1
+
+FUNCTION END
+Register allocation report for: print_hist
+FUNCTION BEGIN
+ SIMD registers: 1 spills
+ LOOP1 BEGIN at (../../hib-letters.c:143:5)
+  SIMD registers: 3 reloads 2 spills
+  LOOP2 BEGIN at (../../hib-letters.c:129:5 @[ ../../hib-letters.c:146:9 ])
+   SIMD registers: 1 reloads 
+  LOOP2 END
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 4 [ rsp ssp rip mxcsr  ]
+ Available : 25 [ rcx r8 r9 r10 r11 r12 r13 zmm2 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 2 [ r14 r15  ]
+ Assigned : 11 [ eflags rax rbp rbx rdi rdx rsi r14 r15 zmm0 zmm1  ]
+
+Routine stack 
+ Variables : 12 Bytes
+   Read Count : 4
+   Write Count : 3
+ Spills : 16 Bytes
+   Read Count : 4
+   Write Count : 3
+
+FUNCTION END
+Register allocation report for: read_all
+FUNCTION BEGIN
+ LOOP1 BEGIN at (../../hib-letters.c:159:5)
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 3 [ rsp ssp rip  ]
+ Available : 24 [ r8 r9 r10 r11 zmm0 zmm1 zmm2 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 6 [ rbp rbx r12 r13 r14 r15  ]
+ Assigned : 12 [ eflags rax rbp rbx rcx rdi rdx rsi r12 r13 r14 r15  ]
+
+Routine stack 
+ Variables : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+ Spills : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+
+FUNCTION END
+Register allocation report for: main
+FUNCTION BEGIN
+
+Hardware registers used
+ Reserved : 3 [ rsp ssp rip  ]
+ Available : 23 [ r8 r9 r10 r11 r12 r13 zmm3 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 2 [ rbx r14  ]
+ Assigned : 13 [ eflags rax rbp rbx rcx rdi rdx rsi r14 r15 zmm0 zmm1 zmm2  ]
+
+Routine stack 
+ Variables : 152 Bytes
+   Read Count : 34
+   Write Count : 1
+ Spills : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+
+FUNCTION END
+Register allocation report for: make_hist_tree_reduce_7
+FUNCTION BEGIN
+ LOOP1 BEGIN at ()
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 0 [  ]
+ Available : 27 [ rbp rbx rdx r8 r9 r10 r11 r12 r13 r14 r15 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 0 [  ]
+ Assigned : 9 [ eflags rax rcx rdi rsi zmm0 zmm1 zmm2 zmm3  ]
+
+Routine stack 
+ Variables : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+ Spills : 0 Bytes
+   Read Count : 0
+   Write Count : 0
+
+FUNCTION END
+Register allocation report for: make_hist.extracted
+FUNCTION BEGIN
+ GPR: 12 reloads 6 spills
+ LOOP1 BEGIN at (../../hib-letters.c:98:5)
+  GPR: 1 reloads 
+ LOOP1 END
+
+Hardware registers used
+ Reserved : 3 [ rsp ssp rip  ]
+ Available : 18 [ r10 r11 zmm4 zmm5 zmm6 zmm7 zmm8 zmm9 zmm10 zmm11 zmm12 zmm13 zmm14 zmm15 k0_k1 k2_k3 k4_k5 k6_k7  ]
+ Callee Saved : 6 [ rbp rbx r12 r13 r14 r15  ]
+ Assigned : 18 [ eflags rax rbp rbx rcx rdi rdx rsi r8 r9 r12 r13 r14 r15 zmm0 zmm1 zmm2 zmm3  ]
+
+Routine stack 
+ Variables : 292 Bytes
+   Read Count : 34
+   Write Count : 28
+ Spills : 44 Bytes
+   Read Count : 13
+   Write Count : 6
+
+FUNCTION END

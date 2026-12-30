@@ -1,0 +1,901 @@
+Arquitetura: aarch64
+CPUs selecionadas: [0, 1]
+Architecture:                            aarch64
+CPU op-mode(s):                          32-bit, 64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               ARM
+Model name:                              Neoverse-N1
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                r3p1
+BogoMIPS:                                243.75
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+L1d cache:                               128 KiB (2 instances)
+L1i cache:                               128 KiB (2 instances)
+L2 cache:                                2 MiB (2 instances)
+L3 cache:                                32 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; CSV2, BHB
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+
+apptainer version 1.6.0
+
+/sys/fs/cgroup/cpuset.cpus.effective: 0-1
+
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           918M     0  918M   0% /dev/shm
+
+Imagem gcc: gcc.sif, 169627648 bytes
+
+[gcc] $ make -B letters gerar_texto CC=gcc MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O2'
+gcc -std=c99 -O2 letters.c -o letters
+gcc -std=c99 -O2 gerar_texto.c -o gerar_texto
+
+Entradas: SHA-256
+mkdir -p entradas
+./gerar_texto 1M   > entradas/pequena.txt
+./gerar_texto 64M  > entradas/media.txt
+./gerar_texto 256M > entradas/grande.txt
+/usr/bin/sha256sum -c entradas.sha256
+entradas/pequena.txt: OK
+entradas/media.txt: OK
+entradas/grande.txt: OK
+
+Referências seriais GCC -O2 (mediana s): {"grande": 1.4573155}
+
+Imagem gcc: gcc.sif, 169627648 bytes
+
+[gcc] versões e wrapper
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+mpirun (Open MPI) 4.1.6
+
+Report bugs to http://www.open-mpi.org/community/help/
+/usr/bin/taskset
+gcc -I/usr/lib/aarch64-linux-gnu/openmpi/include -I/usr/lib/aarch64-linux-gnu/openmpi/include/openmpi -L/usr/lib/aarch64-linux-gnu/openmpi/lib -lmpi
+
+[gcc] $ make -B letters hib-letters onde CC=gcc MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O2'
+gcc -std=c99 -O2 letters.c -o letters
+mpicc -fopenmp -std=c99 -O2 hib-letters.c -o hib-letters
+mpicc -fopenmp -O2 -Wall onde.c -o onde
+
+[gcc preflight] ldd
+	linux-vdso.so.1 (0x0000e9145bc0c000)
+	libmpi.so.40 => /lib/aarch64-linux-gnu/libmpi.so.40 (0x0000e9145ba40000)
+	libgomp.so.1 => /lib/aarch64-linux-gnu/libgomp.so.1 (0x0000e9145b9c0000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000e9145b800000)
+	/lib/ld-linux-aarch64.so.1 (0x0000e9145bbd0000)
+	libopen-rte.so.40 => /lib/aarch64-linux-gnu/libopen-rte.so.40 (0x0000e9145b720000)
+	libopen-pal.so.40 => /lib/aarch64-linux-gnu/libopen-pal.so.40 (0x0000e9145b650000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000e9145b5a0000)
+	libhwloc.so.15 => /lib/aarch64-linux-gnu/libhwloc.so.15 (0x0000e9145b520000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000e9145b4e0000)
+	libevent_core-2.1.so.7 => /lib/aarch64-linux-gnu/libevent_core-2.1.so.7 (0x0000e9145b480000)
+	libevent_pthreads-2.1.so.7 => /lib/aarch64-linux-gnu/libevent_pthreads-2.1.so.7 (0x0000e9145b450000)
+	libudev.so.1 => /lib/aarch64-linux-gnu/libudev.so.1 (0x0000e9145b3f0000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000e9145b3c0000)
+	linux-vdso.so.1 (0x0000fa20c926e000)
+	libmpi.so.40 => /lib/aarch64-linux-gnu/libmpi.so.40 (0x0000fa20c9090000)
+	libgomp.so.1 => /lib/aarch64-linux-gnu/libgomp.so.1 (0x0000fa20c9010000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000fa20c8e50000)
+	/lib/ld-linux-aarch64.so.1 (0x0000fa20c9220000)
+	libopen-rte.so.40 => /lib/aarch64-linux-gnu/libopen-rte.so.40 (0x0000fa20c8d70000)
+	libopen-pal.so.40 => /lib/aarch64-linux-gnu/libopen-pal.so.40 (0x0000fa20c8ca0000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000fa20c8bf0000)
+	libhwloc.so.15 => /lib/aarch64-linux-gnu/libhwloc.so.15 (0x0000fa20c8b70000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000fa20c8b30000)
+	libevent_core-2.1.so.7 => /lib/aarch64-linux-gnu/libevent_core-2.1.so.7 (0x0000fa20c8ad0000)
+	libevent_pthreads-2.1.so.7 => /lib/aarch64-linux-gnu/libevent_pthreads-2.1.so.7 (0x0000fa20c8aa0000)
+	libudev.so.1 => /lib/aarch64-linux-gnu/libudev.so.1 (0x0000fa20c8a40000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000fa20c8a10000)
+	linux-vdso.so.1 (0x0000f7f40ed89000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000f7f40eb50000)
+	/lib/ld-linux-aarch64.so.1 (0x0000f7f40ed40000)
+
+[gcc 1x1] afinidade
+ip-172-31-7-174 rank 0 thread 0/1  cpu  0  pode {0}
+
+[gcc 1x2] afinidade
+ip-172-31-7-174 rank 0 thread 0/2  cpu  0  pode {0}
+ip-172-31-7-174 rank 0 thread 1/2  cpu  1  pode {1}
+
+[gcc 2x1] afinidade
+ip-172-31-7-174 rank 1 thread 0/1  cpu  1  pode {1}
+ip-172-31-7-174 rank 0 thread 0/1  cpu  0  pode {0}
+
+[gcc] $ make -B letters hib-letters onde CC=gcc MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O2'
+gcc -std=c99 -O2 letters.c -o letters
+mpicc -fopenmp -std=c99 -O2 hib-letters.c -o hib-letters
+mpicc -fopenmp -O2 -Wall onde.c -o onde
+
+[gcc -O2] ldd
+	linux-vdso.so.1 (0x0000f4769379c000)
+	libmpi.so.40 => /lib/aarch64-linux-gnu/libmpi.so.40 (0x0000f476935d0000)
+	libgomp.so.1 => /lib/aarch64-linux-gnu/libgomp.so.1 (0x0000f47693550000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000f47693390000)
+	/lib/ld-linux-aarch64.so.1 (0x0000f47693760000)
+	libopen-rte.so.40 => /lib/aarch64-linux-gnu/libopen-rte.so.40 (0x0000f476932b0000)
+	libopen-pal.so.40 => /lib/aarch64-linux-gnu/libopen-pal.so.40 (0x0000f476931e0000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000f47693130000)
+	libhwloc.so.15 => /lib/aarch64-linux-gnu/libhwloc.so.15 (0x0000f476930b0000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000f47693070000)
+	libevent_core-2.1.so.7 => /lib/aarch64-linux-gnu/libevent_core-2.1.so.7 (0x0000f47693010000)
+	libevent_pthreads-2.1.so.7 => /lib/aarch64-linux-gnu/libevent_pthreads-2.1.so.7 (0x0000f47692fe0000)
+	libudev.so.1 => /lib/aarch64-linux-gnu/libudev.so.1 (0x0000f47692f80000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000f47692f50000)
+	linux-vdso.so.1 (0x0000e0c344f26000)
+	libmpi.so.40 => /lib/aarch64-linux-gnu/libmpi.so.40 (0x0000e0c344d50000)
+	libgomp.so.1 => /lib/aarch64-linux-gnu/libgomp.so.1 (0x0000e0c344cd0000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000e0c344b10000)
+	/lib/ld-linux-aarch64.so.1 (0x0000e0c344ee0000)
+	libopen-rte.so.40 => /lib/aarch64-linux-gnu/libopen-rte.so.40 (0x0000e0c344a30000)
+	libopen-pal.so.40 => /lib/aarch64-linux-gnu/libopen-pal.so.40 (0x0000e0c344960000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000e0c3448b0000)
+	libhwloc.so.15 => /lib/aarch64-linux-gnu/libhwloc.so.15 (0x0000e0c344830000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000e0c3447f0000)
+	libevent_core-2.1.so.7 => /lib/aarch64-linux-gnu/libevent_core-2.1.so.7 (0x0000e0c344790000)
+	libevent_pthreads-2.1.so.7 => /lib/aarch64-linux-gnu/libevent_pthreads-2.1.so.7 (0x0000e0c344760000)
+	libudev.so.1 => /lib/aarch64-linux-gnu/libudev.so.1 (0x0000e0c344700000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000e0c3446d0000)
+	linux-vdso.so.1 (0x0000e7ce87aac000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000e7ce87880000)
+	/lib/ld-linux-aarch64.so.1 (0x0000e7ce87a70000)
+
+[gcc] $ make -B letters hib-letters onde CC=gcc MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O3'
+gcc -std=c99 -O3 letters.c -o letters
+mpicc -fopenmp -std=c99 -O3 hib-letters.c -o hib-letters
+mpicc -fopenmp -O2 -Wall onde.c -o onde
+
+[gcc -O3] ldd
+	linux-vdso.so.1 (0x0000f27a9e65a000)
+	libmpi.so.40 => /lib/aarch64-linux-gnu/libmpi.so.40 (0x0000f27a9e480000)
+	libgomp.so.1 => /lib/aarch64-linux-gnu/libgomp.so.1 (0x0000f27a9e400000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000f27a9e240000)
+	/lib/ld-linux-aarch64.so.1 (0x0000f27a9e610000)
+	libopen-rte.so.40 => /lib/aarch64-linux-gnu/libopen-rte.so.40 (0x0000f27a9e160000)
+	libopen-pal.so.40 => /lib/aarch64-linux-gnu/libopen-pal.so.40 (0x0000f27a9e090000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000f27a9dfe0000)
+	libhwloc.so.15 => /lib/aarch64-linux-gnu/libhwloc.so.15 (0x0000f27a9df60000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000f27a9df20000)
+	libevent_core-2.1.so.7 => /lib/aarch64-linux-gnu/libevent_core-2.1.so.7 (0x0000f27a9dec0000)
+	libevent_pthreads-2.1.so.7 => /lib/aarch64-linux-gnu/libevent_pthreads-2.1.so.7 (0x0000f27a9de90000)
+	libudev.so.1 => /lib/aarch64-linux-gnu/libudev.so.1 (0x0000f27a9de30000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000f27a9de00000)
+	linux-vdso.so.1 (0x0000f02a3df8c000)
+	libmpi.so.40 => /lib/aarch64-linux-gnu/libmpi.so.40 (0x0000f02a3ddc0000)
+	libgomp.so.1 => /lib/aarch64-linux-gnu/libgomp.so.1 (0x0000f02a3dd40000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000f02a3db80000)
+	/lib/ld-linux-aarch64.so.1 (0x0000f02a3df50000)
+	libopen-rte.so.40 => /lib/aarch64-linux-gnu/libopen-rte.so.40 (0x0000f02a3daa0000)
+	libopen-pal.so.40 => /lib/aarch64-linux-gnu/libopen-pal.so.40 (0x0000f02a3d9d0000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000f02a3d920000)
+	libhwloc.so.15 => /lib/aarch64-linux-gnu/libhwloc.so.15 (0x0000f02a3d8a0000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000f02a3d860000)
+	libevent_core-2.1.so.7 => /lib/aarch64-linux-gnu/libevent_core-2.1.so.7 (0x0000f02a3d800000)
+	libevent_pthreads-2.1.so.7 => /lib/aarch64-linux-gnu/libevent_pthreads-2.1.so.7 (0x0000f02a3d7d0000)
+	libudev.so.1 => /lib/aarch64-linux-gnu/libudev.so.1 (0x0000f02a3d770000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000f02a3d740000)
+	linux-vdso.so.1 (0x0000f5e0ba15c000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000f5e0b9f30000)
+	/lib/ld-linux-aarch64.so.1 (0x0000f5e0ba120000)
+
+[gcc] $ make -B letters hib-letters onde CC=gcc MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O3 -mcpu=native'
+gcc -std=c99 -O3 -mcpu=native letters.c -o letters
+mpicc -fopenmp -std=c99 -O3 -mcpu=native hib-letters.c -o hib-letters
+mpicc -fopenmp -O2 -Wall onde.c -o onde
+
+[gcc -O3 -mcpu=native] ldd
+	linux-vdso.so.1 (0x0000e3e86cf5e000)
+	libmpi.so.40 => /lib/aarch64-linux-gnu/libmpi.so.40 (0x0000e3e86cd80000)
+	libgomp.so.1 => /lib/aarch64-linux-gnu/libgomp.so.1 (0x0000e3e86cd00000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000e3e86cb40000)
+	/lib/ld-linux-aarch64.so.1 (0x0000e3e86cf10000)
+	libopen-rte.so.40 => /lib/aarch64-linux-gnu/libopen-rte.so.40 (0x0000e3e86ca60000)
+	libopen-pal.so.40 => /lib/aarch64-linux-gnu/libopen-pal.so.40 (0x0000e3e86c990000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000e3e86c8e0000)
+	libhwloc.so.15 => /lib/aarch64-linux-gnu/libhwloc.so.15 (0x0000e3e86c860000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000e3e86c820000)
+	libevent_core-2.1.so.7 => /lib/aarch64-linux-gnu/libevent_core-2.1.so.7 (0x0000e3e86c7c0000)
+	libevent_pthreads-2.1.so.7 => /lib/aarch64-linux-gnu/libevent_pthreads-2.1.so.7 (0x0000e3e86c790000)
+	libudev.so.1 => /lib/aarch64-linux-gnu/libudev.so.1 (0x0000e3e86c730000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000e3e86c700000)
+	linux-vdso.so.1 (0x0000e0c8aa39e000)
+	libmpi.so.40 => /lib/aarch64-linux-gnu/libmpi.so.40 (0x0000e0c8aa1c0000)
+	libgomp.so.1 => /lib/aarch64-linux-gnu/libgomp.so.1 (0x0000e0c8aa140000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000e0c8a9f80000)
+	/lib/ld-linux-aarch64.so.1 (0x0000e0c8aa350000)
+	libopen-rte.so.40 => /lib/aarch64-linux-gnu/libopen-rte.so.40 (0x0000e0c8a9ea0000)
+	libopen-pal.so.40 => /lib/aarch64-linux-gnu/libopen-pal.so.40 (0x0000e0c8a9dd0000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000e0c8a9d20000)
+	libhwloc.so.15 => /lib/aarch64-linux-gnu/libhwloc.so.15 (0x0000e0c8a9ca0000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000e0c8a9c60000)
+	libevent_core-2.1.so.7 => /lib/aarch64-linux-gnu/libevent_core-2.1.so.7 (0x0000e0c8a9c00000)
+	libevent_pthreads-2.1.so.7 => /lib/aarch64-linux-gnu/libevent_pthreads-2.1.so.7 (0x0000e0c8a9bd0000)
+	libudev.so.1 => /lib/aarch64-linux-gnu/libudev.so.1 (0x0000e0c8a9b70000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000e0c8a9b40000)
+	linux-vdso.so.1 (0x0000e168b389c000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000e168b3670000)
+	/lib/ld-linux-aarch64.so.1 (0x0000e168b3860000)
+
+[gcc] $ make -B letters hib-letters onde CC=gcc MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O3 -mcpu=native -ffast-math'
+gcc -std=c99 -O3 -mcpu=native -ffast-math letters.c -o letters
+mpicc -fopenmp -std=c99 -O3 -mcpu=native -ffast-math hib-letters.c -o hib-letters
+mpicc -fopenmp -O2 -Wall onde.c -o onde
+
+[gcc -O3 -mcpu=native -ffast-math] ldd
+	linux-vdso.so.1 (0x0000f49cb531f000)
+	libmpi.so.40 => /lib/aarch64-linux-gnu/libmpi.so.40 (0x0000f49cb5140000)
+	libgomp.so.1 => /lib/aarch64-linux-gnu/libgomp.so.1 (0x0000f49cb50c0000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000f49cb4f00000)
+	/lib/ld-linux-aarch64.so.1 (0x0000f49cb52d0000)
+	libopen-rte.so.40 => /lib/aarch64-linux-gnu/libopen-rte.so.40 (0x0000f49cb4e20000)
+	libopen-pal.so.40 => /lib/aarch64-linux-gnu/libopen-pal.so.40 (0x0000f49cb4d50000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000f49cb4ca0000)
+	libhwloc.so.15 => /lib/aarch64-linux-gnu/libhwloc.so.15 (0x0000f49cb4c20000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000f49cb4be0000)
+	libevent_core-2.1.so.7 => /lib/aarch64-linux-gnu/libevent_core-2.1.so.7 (0x0000f49cb4b80000)
+	libevent_pthreads-2.1.so.7 => /lib/aarch64-linux-gnu/libevent_pthreads-2.1.so.7 (0x0000f49cb4b50000)
+	libudev.so.1 => /lib/aarch64-linux-gnu/libudev.so.1 (0x0000f49cb4af0000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000f49cb4ac0000)
+	linux-vdso.so.1 (0x0000fc1a8f2fc000)
+	libmpi.so.40 => /lib/aarch64-linux-gnu/libmpi.so.40 (0x0000fc1a8f130000)
+	libgomp.so.1 => /lib/aarch64-linux-gnu/libgomp.so.1 (0x0000fc1a8f0b0000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000fc1a8eef0000)
+	/lib/ld-linux-aarch64.so.1 (0x0000fc1a8f2c0000)
+	libopen-rte.so.40 => /lib/aarch64-linux-gnu/libopen-rte.so.40 (0x0000fc1a8ee10000)
+	libopen-pal.so.40 => /lib/aarch64-linux-gnu/libopen-pal.so.40 (0x0000fc1a8ed40000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000fc1a8ec90000)
+	libhwloc.so.15 => /lib/aarch64-linux-gnu/libhwloc.so.15 (0x0000fc1a8ec10000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000fc1a8ebd0000)
+	libevent_core-2.1.so.7 => /lib/aarch64-linux-gnu/libevent_core-2.1.so.7 (0x0000fc1a8eb70000)
+	libevent_pthreads-2.1.so.7 => /lib/aarch64-linux-gnu/libevent_pthreads-2.1.so.7 (0x0000fc1a8eb40000)
+	libudev.so.1 => /lib/aarch64-linux-gnu/libudev.so.1 (0x0000fc1a8eae0000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000fc1a8eab0000)
+	linux-vdso.so.1 (0x0000ebf884e16000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ebf884be0000)
+	/lib/ld-linux-aarch64.so.1 (0x0000ebf884dd0000)
+
+Imagem llvm: llvm.sif, 262721536 bytes
+
+[llvm] versões e wrapper
+Ubuntu clang version 18.1.3 (1ubuntu1)
+Target: aarch64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+HYDRA build details:
+    Version:                                 4.2.0
+    Release Date:                            Fri Feb  9 12:29:21 CST 2024
+    CC:                              gcc      
+    Configure options:                       '--disable-option-checking' '--prefix=/opt/mpich' '--with-device=ch4:ucx' '--with-ucx=/usr' '--with-pm=hydra' '--with-pmi=pmi2' '--disable-fortran' '--disable-cxx' '--cache-file=/dev/null' '--srcdir=.' 'CC=gcc' 'CFLAGS= -O2' 'LDFLAGS= -L/usr/lib' 'LIBS=' 'CPPFLAGS= -I/usr/include -DNETMOD_INLINE=__netmod_inline_ucx__ -I/tmp/mpich-4.2.0/src/mpl/include -I/tmp/mpich-4.2.0/modules/json-c -D_REENTRANT -I/tmp/mpich-4.2.0/src/mpi/romio/include -I/tmp/mpich-4.2.0/src/pmi/include -I/tmp/mpich-4.2.0/modules/yaksa/src/frontend/include'
+    Process Manager:                         pmi
+    Launchers available:                     ssh rsh fork slurm ll lsf sge manual persist
+    Topology libraries available:            hwloc
+    Resource management kernels available:   user slurm ll lsf sge pbs cobalt
+    Demux engines available:                 poll select
+/usr/bin/taskset
+clang -I/opt/mpich/include -L/opt/mpich/lib -Wl,-rpath -Wl,/opt/mpich/lib -Wl,--enable-new-dtags -lmpi
+
+[llvm] $ make -B letters hib-letters onde CC=clang MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O2'
+clang -std=c99 -O2 letters.c -o letters
+mpicc -fopenmp -std=c99 -O2 hib-letters.c -o hib-letters
+mpicc -fopenmp -O2 -Wall onde.c -o onde
+
+[llvm preflight] ldd
+	linux-vdso.so.1 (0x0000f805f8bcc000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x0000f805f67d0000)
+	libomp.so.5 => /lib/aarch64-linux-gnu/libomp.so.5 (0x0000f805f6670000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000f805f64b0000)
+	libhwloc.so.15 => /lib/aarch64-linux-gnu/libhwloc.so.15 (0x0000f805f6430000)
+	libucp.so.0 => /lib/aarch64-linux-gnu/libucp.so.0 (0x0000f805f62c0000)
+	libucs.so.0 => /lib/aarch64-linux-gnu/libucs.so.0 (0x0000f805f6240000)
+	/lib/ld-linux-aarch64.so.1 (0x0000f805f8b90000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000f805f6190000)
+	libudev.so.1 => /lib/aarch64-linux-gnu/libudev.so.1 (0x0000f805f6130000)
+	libuct.so.0 => /lib/aarch64-linux-gnu/libuct.so.0 (0x0000f805f60c0000)
+	libucm.so.0 => /lib/aarch64-linux-gnu/libucm.so.0 (0x0000f805f6080000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000f805f6050000)
+	linux-vdso.so.1 (0x0000f1920b2b6000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x0000f19208eb0000)
+	libomp.so.5 => /lib/aarch64-linux-gnu/libomp.so.5 (0x0000f19208d50000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000f19208b90000)
+	libhwloc.so.15 => /lib/aarch64-linux-gnu/libhwloc.so.15 (0x0000f19208b10000)
+	libucp.so.0 => /lib/aarch64-linux-gnu/libucp.so.0 (0x0000f192089a0000)
+	libucs.so.0 => /lib/aarch64-linux-gnu/libucs.so.0 (0x0000f19208920000)
+	/lib/ld-linux-aarch64.so.1 (0x0000f1920b270000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000f19208870000)
+	libudev.so.1 => /lib/aarch64-linux-gnu/libudev.so.1 (0x0000f19208810000)
+	libuct.so.0 => /lib/aarch64-linux-gnu/libuct.so.0 (0x0000f192087a0000)
+	libucm.so.0 => /lib/aarch64-linux-gnu/libucm.so.0 (0x0000f19208760000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000f19208730000)
+	linux-vdso.so.1 (0x0000e852e24e7000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000e852e22b0000)
+	/lib/ld-linux-aarch64.so.1 (0x0000e852e24a0000)
+
+[llvm 1x1] afinidade
+ip-172-31-7-174 rank 0 thread 0/1  cpu  0  pode {0}
+
+[llvm 1x2] afinidade
+ip-172-31-7-174 rank 0 thread 0/2  cpu  0  pode {0}
+ip-172-31-7-174 rank 0 thread 1/2  cpu  1  pode {1}
+
+[llvm 2x1] afinidade
+ip-172-31-7-174 rank 0 thread 0/1  cpu  0  pode {0}
+ip-172-31-7-174 rank 1 thread 0/1  cpu  1  pode {1}
+
+[llvm] $ make -B letters hib-letters onde CC=clang MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O2'
+clang -std=c99 -O2 letters.c -o letters
+mpicc -fopenmp -std=c99 -O2 hib-letters.c -o hib-letters
+mpicc -fopenmp -O2 -Wall onde.c -o onde
+
+[llvm -O2] ldd
+	linux-vdso.so.1 (0x0000e5bfb45dc000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x0000e5bfb21e0000)
+	libomp.so.5 => /lib/aarch64-linux-gnu/libomp.so.5 (0x0000e5bfb2080000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000e5bfb1ec0000)
+	libhwloc.so.15 => /lib/aarch64-linux-gnu/libhwloc.so.15 (0x0000e5bfb1e40000)
+	libucp.so.0 => /lib/aarch64-linux-gnu/libucp.so.0 (0x0000e5bfb1cd0000)
+	libucs.so.0 => /lib/aarch64-linux-gnu/libucs.so.0 (0x0000e5bfb1c50000)
+	/lib/ld-linux-aarch64.so.1 (0x0000e5bfb45a0000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000e5bfb1ba0000)
+	libudev.so.1 => /lib/aarch64-linux-gnu/libudev.so.1 (0x0000e5bfb1b40000)
+	libuct.so.0 => /lib/aarch64-linux-gnu/libuct.so.0 (0x0000e5bfb1ad0000)
+	libucm.so.0 => /lib/aarch64-linux-gnu/libucm.so.0 (0x0000e5bfb1a90000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000e5bfb1a60000)
+	linux-vdso.so.1 (0x0000f65c566df000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x0000f65c542d0000)
+	libomp.so.5 => /lib/aarch64-linux-gnu/libomp.so.5 (0x0000f65c54170000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000f65c53fb0000)
+	libhwloc.so.15 => /lib/aarch64-linux-gnu/libhwloc.so.15 (0x0000f65c53f30000)
+	libucp.so.0 => /lib/aarch64-linux-gnu/libucp.so.0 (0x0000f65c53dc0000)
+	libucs.so.0 => /lib/aarch64-linux-gnu/libucs.so.0 (0x0000f65c53d40000)
+	/lib/ld-linux-aarch64.so.1 (0x0000f65c56690000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000f65c53c90000)
+	libudev.so.1 => /lib/aarch64-linux-gnu/libudev.so.1 (0x0000f65c53c30000)
+	libuct.so.0 => /lib/aarch64-linux-gnu/libuct.so.0 (0x0000f65c53bc0000)
+	libucm.so.0 => /lib/aarch64-linux-gnu/libucm.so.0 (0x0000f65c53b80000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000f65c53b50000)
+	linux-vdso.so.1 (0x0000e0212069c000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000e02120460000)
+	/lib/ld-linux-aarch64.so.1 (0x0000e02120650000)
+
+[llvm] $ make -B letters hib-letters onde CC=clang MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O3'
+clang -std=c99 -O3 letters.c -o letters
+mpicc -fopenmp -std=c99 -O3 hib-letters.c -o hib-letters
+mpicc -fopenmp -O2 -Wall onde.c -o onde
+
+[llvm -O3] ldd
+	linux-vdso.so.1 (0x0000e1cfb655a000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x0000e1cfb4150000)
+	libomp.so.5 => /lib/aarch64-linux-gnu/libomp.so.5 (0x0000e1cfb3ff0000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000e1cfb3e30000)
+	libhwloc.so.15 => /lib/aarch64-linux-gnu/libhwloc.so.15 (0x0000e1cfb3db0000)
+	libucp.so.0 => /lib/aarch64-linux-gnu/libucp.so.0 (0x0000e1cfb3c40000)
+	libucs.so.0 => /lib/aarch64-linux-gnu/libucs.so.0 (0x0000e1cfb3bc0000)
+	/lib/ld-linux-aarch64.so.1 (0x0000e1cfb6510000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000e1cfb3b10000)
+	libudev.so.1 => /lib/aarch64-linux-gnu/libudev.so.1 (0x0000e1cfb3ab0000)
+	libuct.so.0 => /lib/aarch64-linux-gnu/libuct.so.0 (0x0000e1cfb3a40000)
+	libucm.so.0 => /lib/aarch64-linux-gnu/libucm.so.0 (0x0000e1cfb3a00000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000e1cfb39d0000)
+	linux-vdso.so.1 (0x0000fa026c75c000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x0000fa026a360000)
+	libomp.so.5 => /lib/aarch64-linux-gnu/libomp.so.5 (0x0000fa026a200000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000fa026a040000)
+	libhwloc.so.15 => /lib/aarch64-linux-gnu/libhwloc.so.15 (0x0000fa0269fc0000)
+	libucp.so.0 => /lib/aarch64-linux-gnu/libucp.so.0 (0x0000fa0269e50000)
+	libucs.so.0 => /lib/aarch64-linux-gnu/libucs.so.0 (0x0000fa0269dd0000)
+	/lib/ld-linux-aarch64.so.1 (0x0000fa026c720000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000fa0269d20000)
+	libudev.so.1 => /lib/aarch64-linux-gnu/libudev.so.1 (0x0000fa0269cc0000)
+	libuct.so.0 => /lib/aarch64-linux-gnu/libuct.so.0 (0x0000fa0269c50000)
+	libucm.so.0 => /lib/aarch64-linux-gnu/libucm.so.0 (0x0000fa0269c10000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000fa0269be0000)
+	linux-vdso.so.1 (0x0000e68e9f25f000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000e68e9f020000)
+	/lib/ld-linux-aarch64.so.1 (0x0000e68e9f210000)
+
+[llvm] $ make -B letters hib-letters onde CC=clang MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O3 -mcpu=native'
+clang -std=c99 -O3 -mcpu=native letters.c -o letters
+mpicc -fopenmp -std=c99 -O3 -mcpu=native hib-letters.c -o hib-letters
+mpicc -fopenmp -O2 -Wall onde.c -o onde
+
+[llvm -O3 -mcpu=native] ldd
+	linux-vdso.so.1 (0x0000f8c5b8b3e000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x0000f8c5b6730000)
+	libomp.so.5 => /lib/aarch64-linux-gnu/libomp.so.5 (0x0000f8c5b65d0000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000f8c5b6410000)
+	libhwloc.so.15 => /lib/aarch64-linux-gnu/libhwloc.so.15 (0x0000f8c5b6390000)
+	libucp.so.0 => /lib/aarch64-linux-gnu/libucp.so.0 (0x0000f8c5b6220000)
+	libucs.so.0 => /lib/aarch64-linux-gnu/libucs.so.0 (0x0000f8c5b61a0000)
+	/lib/ld-linux-aarch64.so.1 (0x0000f8c5b8af0000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000f8c5b60f0000)
+	libudev.so.1 => /lib/aarch64-linux-gnu/libudev.so.1 (0x0000f8c5b6090000)
+	libuct.so.0 => /lib/aarch64-linux-gnu/libuct.so.0 (0x0000f8c5b6020000)
+	libucm.so.0 => /lib/aarch64-linux-gnu/libucm.so.0 (0x0000f8c5b5fe0000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000f8c5b5fb0000)
+	linux-vdso.so.1 (0x0000f2fc4cefb000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x0000f2fc4aaf0000)
+	libomp.so.5 => /lib/aarch64-linux-gnu/libomp.so.5 (0x0000f2fc4a990000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000f2fc4a7d0000)
+	libhwloc.so.15 => /lib/aarch64-linux-gnu/libhwloc.so.15 (0x0000f2fc4a750000)
+	libucp.so.0 => /lib/aarch64-linux-gnu/libucp.so.0 (0x0000f2fc4a5e0000)
+	libucs.so.0 => /lib/aarch64-linux-gnu/libucs.so.0 (0x0000f2fc4a560000)
+	/lib/ld-linux-aarch64.so.1 (0x0000f2fc4ceb0000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000f2fc4a4b0000)
+	libudev.so.1 => /lib/aarch64-linux-gnu/libudev.so.1 (0x0000f2fc4a450000)
+	libuct.so.0 => /lib/aarch64-linux-gnu/libuct.so.0 (0x0000f2fc4a3e0000)
+	libucm.so.0 => /lib/aarch64-linux-gnu/libucm.so.0 (0x0000f2fc4a3a0000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000f2fc4a370000)
+	linux-vdso.so.1 (0x0000fddd6136c000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000fddd61140000)
+	/lib/ld-linux-aarch64.so.1 (0x0000fddd61330000)
+
+[llvm] $ make -B letters hib-letters onde CC=clang MPICC=mpicc OMPFLAGS=-fopenmp 'CFLAGS=-std=c99 -O3 -mcpu=native -ffast-math'
+clang -std=c99 -O3 -mcpu=native -ffast-math letters.c -o letters
+mpicc -fopenmp -std=c99 -O3 -mcpu=native -ffast-math hib-letters.c -o hib-letters
+mpicc -fopenmp -O2 -Wall onde.c -o onde
+
+[llvm -O3 -mcpu=native -ffast-math] ldd
+	linux-vdso.so.1 (0x0000f5900d89b000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x0000f5900b490000)
+	libomp.so.5 => /lib/aarch64-linux-gnu/libomp.so.5 (0x0000f5900b330000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000f5900b170000)
+	libhwloc.so.15 => /lib/aarch64-linux-gnu/libhwloc.so.15 (0x0000f5900b0f0000)
+	libucp.so.0 => /lib/aarch64-linux-gnu/libucp.so.0 (0x0000f5900af80000)
+	libucs.so.0 => /lib/aarch64-linux-gnu/libucs.so.0 (0x0000f5900af00000)
+	/lib/ld-linux-aarch64.so.1 (0x0000f5900d850000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000f5900ae50000)
+	libudev.so.1 => /lib/aarch64-linux-gnu/libudev.so.1 (0x0000f5900adf0000)
+	libuct.so.0 => /lib/aarch64-linux-gnu/libuct.so.0 (0x0000f5900ad80000)
+	libucm.so.0 => /lib/aarch64-linux-gnu/libucm.so.0 (0x0000f5900ad40000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000f5900ad10000)
+	linux-vdso.so.1 (0x0000f8421730c000)
+	libmpi.so.12 => /opt/mpich/lib/libmpi.so.12 (0x0000f84214f10000)
+	libomp.so.5 => /lib/aarch64-linux-gnu/libomp.so.5 (0x0000f84214db0000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000f84214bf0000)
+	libhwloc.so.15 => /lib/aarch64-linux-gnu/libhwloc.so.15 (0x0000f84214b70000)
+	libucp.so.0 => /lib/aarch64-linux-gnu/libucp.so.0 (0x0000f84214a00000)
+	libucs.so.0 => /lib/aarch64-linux-gnu/libucs.so.0 (0x0000f84214980000)
+	/lib/ld-linux-aarch64.so.1 (0x0000f842172d0000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000f842148d0000)
+	libudev.so.1 => /lib/aarch64-linux-gnu/libudev.so.1 (0x0000f84214870000)
+	libuct.so.0 => /lib/aarch64-linux-gnu/libuct.so.0 (0x0000f84214800000)
+	libucm.so.0 => /lib/aarch64-linux-gnu/libucm.so.0 (0x0000f842147c0000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000f84214790000)
+	linux-vdso.so.1 (0x0000f64f814b8000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000f64f81280000)
+	/lib/ld-linux-aarch64.so.1 (0x0000f64f81470000)
+
+Imagem nvidia: nvidia.sif, 7538663424 bytes
+
+[nvidia] versões e wrapper
+
+nvc 26.11-0 linuxarm64 target on aarch64 Linux -tp neoverse-n1 
+NVIDIA Compilers and Tools
+Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+mpirun (Open MPI) 5.0.10rc2
+
+Report bugs to https://www.open-mpi.org/community/help/
+
+/usr/bin/taskset
+nvc -I/opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/include -I/opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/include/openmpi -pthread -L/opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib -Wl,-rpath -Wl,/opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib -Wl,--enable-new-dtags -lmpi
+
+[nvidia] $ make -B letters hib-letters onde CC=nvc MPICC=mpicc OMPFLAGS=-mp 'CFLAGS=-c99 -O2'
+nvc -c99 -O2 letters.c -o letters
+mpicc -mp -c99 -O2 hib-letters.c -o hib-letters
+mpicc -mp -O2 -Wall onde.c -o onde
+
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+[nvidia preflight] ldd
+	linux-vdso.so.1 (0x0000ec2911348000)
+	libnvmalloc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvmalloc.so (0x0000ec2911190000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x0000ec2910e80000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvomp.so (0x0000ec2910c30000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvcpumath.so (0x0000ec2910a80000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvc.so (0x0000ec2910a10000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ec2910850000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ec29107a0000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000ec2910770000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000ec2910730000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000ec2910700000)
+	/lib/ld-linux-aarch64.so.1 (0x0000ec2911300000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x0000ec29105e0000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x0000ec29104e0000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x0000ec2910490000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x0000ec2910460000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x0000ec29102d0000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000ec2910290000)
+	librt.so.1 => /lib/aarch64-linux-gnu/librt.so.1 (0x0000ec2910260000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x0000ec2910010000)
+	libutil.so.1 => /lib/aarch64-linux-gnu/libutil.so.1 (0x0000ec290ffe0000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x0000ec290ff70000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x0000ec290ff30000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x0000ec290fea0000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000ec290fc10000)
+	linux-vdso.so.1 (0x0000f9556aa3c000)
+	libnvmalloc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvmalloc.so (0x0000f9556a890000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x0000f9556a580000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvomp.so (0x0000f9556a330000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvcpumath.so (0x0000f9556a180000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvc.so (0x0000f9556a110000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000f95569f50000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000f95569ea0000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000f95569e70000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000f95569e30000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000f95569e00000)
+	/lib/ld-linux-aarch64.so.1 (0x0000f9556aa00000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x0000f95569ce0000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x0000f95569be0000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x0000f95569b90000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x0000f95569b60000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x0000f955699d0000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000f95569990000)
+	librt.so.1 => /lib/aarch64-linux-gnu/librt.so.1 (0x0000f95569960000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x0000f95569710000)
+	libutil.so.1 => /lib/aarch64-linux-gnu/libutil.so.1 (0x0000f955696e0000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x0000f95569670000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x0000f95569630000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x0000f955695a0000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000f95569310000)
+	linux-vdso.so.1 (0x0000fa2bc1bbf000)
+	libnvmalloc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvmalloc.so (0x0000fa2bc1a00000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvomp.so (0x0000fa2bc17b0000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvcpumath.so (0x0000fa2bc1600000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvc.so (0x0000fa2bc1590000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000fa2bc13d0000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000fa2bc1320000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000fa2bc12f0000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000fa2bc12b0000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000fa2bc1280000)
+	/lib/ld-linux-aarch64.so.1 (0x0000fa2bc1b70000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000fa2bc0ff0000)
+
+[nvidia 1x1] afinidade
+[1796905471.228685] [ip-172-31-7-174:181018:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1796905471.228685] [ip-172-31-7-174:181018:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+ip-172-31-7-174 rank 0 thread 0/1  cpu  0  pode {0}
+
+[nvidia 1x2] afinidade
+[1796905472.116697] [ip-172-31-7-174:181088:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1796905472.116697] [ip-172-31-7-174:181088:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+ip-172-31-7-174 rank 0 thread 0/2  cpu  0  pode {0}
+ip-172-31-7-174 rank 0 thread 1/2  cpu  1  pode {1}
+
+[nvidia 2x1] afinidade
+[1796905472.997522] [ip-172-31-7-174:181156:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1796905472.997522] [ip-172-31-7-174:181156:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+[1796905472.997522] [ip-172-31-7-174:181157:0]          parser.c:2359 UCX  WARN  unused environment variable: UCX_CUDA_IPC_ENABLE_MNNVL
+[1796905472.997522] [ip-172-31-7-174:181157:0]          parser.c:2359 UCX  WARN  (set UCX_WARN_UNUSED_ENV_VARS=n to suppress this warning)
+ip-172-31-7-174 rank 1 thread 0/1  cpu  1  pode {1}
+ip-172-31-7-174 rank 0 thread 0/1  cpu  0  pode {0}
+
+[nvidia] $ make -B letters hib-letters onde CC=nvc MPICC=mpicc OMPFLAGS=-mp 'CFLAGS=-c99 -O2'
+nvc -c99 -O2 letters.c -o letters
+mpicc -mp -c99 -O2 hib-letters.c -o hib-letters
+mpicc -mp -O2 -Wall onde.c -o onde
+
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+[nvidia -O2] ldd
+	linux-vdso.so.1 (0x0000e0ae51b6a000)
+	libnvmalloc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvmalloc.so (0x0000e0ae519b0000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x0000e0ae516a0000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvomp.so (0x0000e0ae51450000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvcpumath.so (0x0000e0ae512a0000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvc.so (0x0000e0ae51230000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000e0ae51070000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000e0ae50fc0000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000e0ae50f90000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000e0ae50f50000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000e0ae50f20000)
+	/lib/ld-linux-aarch64.so.1 (0x0000e0ae51b20000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x0000e0ae50e00000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x0000e0ae50d00000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x0000e0ae50cb0000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x0000e0ae50c80000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x0000e0ae50af0000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000e0ae50ab0000)
+	librt.so.1 => /lib/aarch64-linux-gnu/librt.so.1 (0x0000e0ae50a80000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x0000e0ae50830000)
+	libutil.so.1 => /lib/aarch64-linux-gnu/libutil.so.1 (0x0000e0ae50800000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x0000e0ae50790000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x0000e0ae50750000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x0000e0ae506c0000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000e0ae50430000)
+	linux-vdso.so.1 (0x0000e7edb66fa000)
+	libnvmalloc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvmalloc.so (0x0000e7edb6540000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x0000e7edb6230000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvomp.so (0x0000e7edb5fe0000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvcpumath.so (0x0000e7edb5e30000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvc.so (0x0000e7edb5dc0000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000e7edb5c00000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000e7edb5b50000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000e7edb5b20000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000e7edb5ae0000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000e7edb5ab0000)
+	/lib/ld-linux-aarch64.so.1 (0x0000e7edb66b0000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x0000e7edb5990000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x0000e7edb5890000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x0000e7edb5840000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x0000e7edb5810000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x0000e7edb5680000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000e7edb5640000)
+	librt.so.1 => /lib/aarch64-linux-gnu/librt.so.1 (0x0000e7edb5610000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x0000e7edb53c0000)
+	libutil.so.1 => /lib/aarch64-linux-gnu/libutil.so.1 (0x0000e7edb5390000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x0000e7edb5320000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x0000e7edb52e0000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x0000e7edb5250000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000e7edb4fc0000)
+	linux-vdso.so.1 (0x0000fa10d9ecd000)
+	libnvmalloc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvmalloc.so (0x0000fa10d9d10000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvomp.so (0x0000fa10d9ac0000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvcpumath.so (0x0000fa10d9910000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvc.so (0x0000fa10d98a0000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000fa10d96e0000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000fa10d9630000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000fa10d9600000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000fa10d95c0000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000fa10d9590000)
+	/lib/ld-linux-aarch64.so.1 (0x0000fa10d9e80000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000fa10d9300000)
+
+[nvidia] $ make -B letters hib-letters onde CC=nvc MPICC=mpicc OMPFLAGS=-mp 'CFLAGS=-c99 -O3'
+nvc -c99 -O3 letters.c -o letters
+mpicc -mp -c99 -O3 hib-letters.c -o hib-letters
+mpicc -mp -O2 -Wall onde.c -o onde
+
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+[nvidia -O3] ldd
+	linux-vdso.so.1 (0x0000f6b3a0a88000)
+	libnvmalloc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvmalloc.so (0x0000f6b3a08d0000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x0000f6b3a05c0000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvomp.so (0x0000f6b3a0370000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvcpumath.so (0x0000f6b3a01c0000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvc.so (0x0000f6b3a0150000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000f6b39ff90000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000f6b39fee0000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000f6b39feb0000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000f6b39fe70000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000f6b39fe40000)
+	/lib/ld-linux-aarch64.so.1 (0x0000f6b3a0a40000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x0000f6b39fd20000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x0000f6b39fc20000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x0000f6b39fbd0000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x0000f6b39fba0000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x0000f6b39fa10000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000f6b39f9d0000)
+	librt.so.1 => /lib/aarch64-linux-gnu/librt.so.1 (0x0000f6b39f9a0000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x0000f6b39f750000)
+	libutil.so.1 => /lib/aarch64-linux-gnu/libutil.so.1 (0x0000f6b39f720000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x0000f6b39f6b0000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x0000f6b39f670000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x0000f6b39f5e0000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000f6b39f350000)
+	linux-vdso.so.1 (0x0000ed5ca98ed000)
+	libnvmalloc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvmalloc.so (0x0000ed5ca9730000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x0000ed5ca9420000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvomp.so (0x0000ed5ca91d0000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvcpumath.so (0x0000ed5ca9020000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvc.so (0x0000ed5ca8fb0000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ed5ca8df0000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ed5ca8d40000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000ed5ca8d10000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000ed5ca8cd0000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000ed5ca8ca0000)
+	/lib/ld-linux-aarch64.so.1 (0x0000ed5ca98a0000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x0000ed5ca8b80000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x0000ed5ca8a80000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x0000ed5ca8a30000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x0000ed5ca8a00000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x0000ed5ca8870000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000ed5ca8830000)
+	librt.so.1 => /lib/aarch64-linux-gnu/librt.so.1 (0x0000ed5ca8800000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x0000ed5ca85b0000)
+	libutil.so.1 => /lib/aarch64-linux-gnu/libutil.so.1 (0x0000ed5ca8580000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x0000ed5ca8510000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x0000ed5ca84d0000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x0000ed5ca8440000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000ed5ca81b0000)
+	linux-vdso.so.1 (0x0000e48546e6c000)
+	libnvmalloc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvmalloc.so (0x0000e48546cc0000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvomp.so (0x0000e48546a70000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvcpumath.so (0x0000e485468c0000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvc.so (0x0000e48546850000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000e48546690000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000e485465e0000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000e485465b0000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000e48546570000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000e48546540000)
+	/lib/ld-linux-aarch64.so.1 (0x0000e48546e30000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000e485462b0000)
+
+[nvidia] $ make -B letters hib-letters onde CC=nvc MPICC=mpicc OMPFLAGS=-mp 'CFLAGS=-c99 -O3 -tp=native'
+nvc -c99 -O3 -tp=native letters.c -o letters
+mpicc -mp -c99 -O3 -tp=native hib-letters.c -o hib-letters
+mpicc -mp -O2 -Wall onde.c -o onde
+
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+[nvidia -O3 -tp=native] ldd
+	linux-vdso.so.1 (0x0000e39558caf000)
+	libnvmalloc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvmalloc.so (0x0000e39558af0000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x0000e395587e0000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvomp.so (0x0000e39558590000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvcpumath.so (0x0000e395583e0000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvc.so (0x0000e39558370000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000e395581b0000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000e39558100000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000e395580d0000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000e39558090000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000e39558060000)
+	/lib/ld-linux-aarch64.so.1 (0x0000e39558c60000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x0000e39557f40000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x0000e39557e40000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x0000e39557df0000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x0000e39557dc0000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x0000e39557c30000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000e39557bf0000)
+	librt.so.1 => /lib/aarch64-linux-gnu/librt.so.1 (0x0000e39557bc0000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x0000e39557970000)
+	libutil.so.1 => /lib/aarch64-linux-gnu/libutil.so.1 (0x0000e39557940000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x0000e395578d0000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x0000e39557890000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x0000e39557800000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000e39557570000)
+	linux-vdso.so.1 (0x0000fb5569aec000)
+	libnvmalloc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvmalloc.so (0x0000fb5569940000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x0000fb5569630000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvomp.so (0x0000fb55693e0000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvcpumath.so (0x0000fb5569230000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvc.so (0x0000fb55691c0000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000fb5569000000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000fb5568f50000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000fb5568f20000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000fb5568ee0000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000fb5568eb0000)
+	/lib/ld-linux-aarch64.so.1 (0x0000fb5569ab0000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x0000fb5568d90000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x0000fb5568c90000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x0000fb5568c40000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x0000fb5568c10000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x0000fb5568a80000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000fb5568a40000)
+	librt.so.1 => /lib/aarch64-linux-gnu/librt.so.1 (0x0000fb5568a10000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x0000fb55687c0000)
+	libutil.so.1 => /lib/aarch64-linux-gnu/libutil.so.1 (0x0000fb5568790000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x0000fb5568720000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x0000fb55686e0000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x0000fb5568650000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000fb55683c0000)
+	linux-vdso.so.1 (0x0000f0971282c000)
+	libnvmalloc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvmalloc.so (0x0000f09712680000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvomp.so (0x0000f09712430000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvcpumath.so (0x0000f09712280000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvc.so (0x0000f09712210000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000f09712050000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000f09711fa0000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000f09711f70000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000f09711f30000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000f09711f00000)
+	/lib/ld-linux-aarch64.so.1 (0x0000f097127f0000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000f09711c70000)
+
+[nvidia] $ make -B letters hib-letters onde CC=nvc MPICC=mpicc OMPFLAGS=-mp 'CFLAGS=-c99 -fast -tp=native'
+nvc -c99 -fast -tp=native letters.c -o letters
+mpicc -mp -c99 -fast -tp=native hib-letters.c -o hib-letters
+mpicc -mp -O2 -Wall onde.c -o onde
+
+"hib-letters.c", line 172: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+[nvidia -fast -tp=native] ldd
+	linux-vdso.so.1 (0x0000fffe41b3c000)
+	libnvmalloc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvmalloc.so (0x0000fffe41990000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x0000fffe41680000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvomp.so (0x0000fffe41430000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvcpumath.so (0x0000fffe41280000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvc.so (0x0000fffe41210000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000fffe41050000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000fffe40fa0000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000fffe40f70000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000fffe40f30000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000fffe40f00000)
+	/lib/ld-linux-aarch64.so.1 (0x0000fffe41b00000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x0000fffe40de0000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x0000fffe40ce0000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x0000fffe40c90000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x0000fffe40c60000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x0000fffe40ad0000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000fffe40a90000)
+	librt.so.1 => /lib/aarch64-linux-gnu/librt.so.1 (0x0000fffe40a60000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x0000fffe40810000)
+	libutil.so.1 => /lib/aarch64-linux-gnu/libutil.so.1 (0x0000fffe407e0000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x0000fffe40770000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x0000fffe40730000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x0000fffe406a0000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000fffe40410000)
+	linux-vdso.so.1 (0x0000e708b868c000)
+	libnvmalloc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvmalloc.so (0x0000e708b84d0000)
+	libmpi.so.40 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libmpi.so.40 (0x0000e708b81c0000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvomp.so (0x0000e708b7f70000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvcpumath.so (0x0000e708b7dc0000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvc.so (0x0000e708b7d50000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000e708b7b90000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000e708b7ae0000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000e708b7ab0000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000e708b7a70000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000e708b7a40000)
+	/lib/ld-linux-aarch64.so.1 (0x0000e708b8640000)
+	libopen-pal.so.80 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libopen-pal.so.80 (0x0000e708b7920000)
+	libucp.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucp.so.0 (0x0000e708b7820000)
+	libuct.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libuct.so.0 (0x0000e708b77d0000)
+	libucm.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucm.so.0 (0x0000e708b77a0000)
+	libucs.so.0 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/../../ucx/mt/lib/libucs.so.0 (0x0000e708b7610000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000e708b75d0000)
+	librt.so.1 => /lib/aarch64-linux-gnu/librt.so.1 (0x0000e708b75a0000)
+	libpmix.so.2 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libpmix.so.2 (0x0000e708b7350000)
+	libutil.so.1 => /lib/aarch64-linux-gnu/libutil.so.1 (0x0000e708b7320000)
+	libevent_core-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_core-2.1.so.7 (0x0000e708b72b0000)
+	libevent_pthreads-2.1.so.7 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libevent_pthreads-2.1.so.7 (0x0000e708b7270000)
+	libhwloc.so.15 => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/comm_libs/13.4/hpcx/hpcx-2.50/ompi5/lib/libhwloc.so.15 (0x0000e708b71e0000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000e708b6f50000)
+	linux-vdso.so.1 (0x0000ff1700506000)
+	libnvmalloc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvmalloc.so (0x0000ff1700350000)
+	libnvomp.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvomp.so (0x0000ff1700100000)
+	libnvcpumath.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvcpumath.so (0x0000ff16fff50000)
+	libnvc.so => /opt/nvidia/hpc_sdk/Linux_aarch64/26.11/compilers/lib/libnvc.so (0x0000ff16ffee0000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ff16ffd20000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ff16ffc70000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000ff16ffc40000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000ff16ffc00000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000ff16ffbd0000)
+	/lib/ld-linux-aarch64.so.1 (0x0000ff17004c0000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000ff16ff940000)
+

@@ -1,0 +1,23 @@
+"../../hib-letters-nvidia.c", line 175: warning: function "agora" was declared but never referenced [declared_but_not_referenced]
+  static double agora( void )
+                ^
+
+Remark: individual warnings can be suppressed with "--diag_suppress <warning-name>"
+
+make_hist:
+     85, Loop not vectorized: recurrence
+     99, Loop not vectorized/parallelized: not countable
+         Loop not vectorized: data dependency
+    109, Loop not vectorized/parallelized: not countable
+bar:
+    132, Loop not vectorized/parallelized: contains call
+print_hist:
+    143, Generated vector simd code for the loop containing reductions
+         132, Loop not vectorized/parallelized: contains call
+read_all:
+    162, Loop not vectorized/parallelized: contains call
+main:
+         161, Loop not vectorized/parallelized: contains call
+         143, Generated vector simd code for the loop containing reductions
+         149, Loop not vectorized/parallelized: contains call
+    213, Generated vector simd code for the loop containing reductions

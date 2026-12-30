@@ -1,0 +1,42 @@
+Bootstrap: docker
+From: ubuntu:24.04
+
+%post
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        build-essential \
+        clang \
+        libomp-dev \
+        libucx-dev \
+        libhwloc-dev \
+        wget \
+        ca-certificates
+
+    cd /tmp
+    wget https://www.mpich.org/static/downloads/4.2.0/mpich-4.2.0.tar.gz
+    tar -xzf mpich-4.2.0.tar.gz
+    cd mpich-4.2.0
+
+    ./configure \
+        --prefix=/opt/mpich \
+        --with-device=ch4:ucx \
+        --with-ucx=/usr \
+        --with-pm=hydra \
+        --with-pmi=pmi2 \
+        --disable-fortran \
+        --disable-cxx
+
+    make -j2
+    make install
+
+    cd /
+    rm -rf /tmp/mpich-4.2.0*
+    rm -rf /var/lib/apt/lists/*
+
+%environment
+    export PATH=/opt/mpich/bin:$PATH
+    export LD_LIBRARY_PATH=/opt/mpich/lib:$LD_LIBRARY_PATH
+    export MPICH_CC=clang
+
+%runscript
+    make -B all hib-letters CC=clang

@@ -1,0 +1,125 @@
+../../hib-letters.c:98:39: optimized: loop vectorized using 8 byte vectors
+../../hib-letters.c:100:37: missed: couldn't vectorize loop
+../../hib-letters.c:100:37: missed: not vectorized: control flow in loop.
+../../hib-letters.c:98:13: note: vectorized 1 loops in function.
+../../hib-letters.c:98:13: missed: statement clobbers memory: __builtin_memset (&aux_hist.19, 0, 104);
+../../hib-letters.c:98:13: missed: statement clobbers memory: __builtin_GOMP_atomic_start ();
+../../hib-letters.c:98:13: missed: statement clobbers memory: __builtin_GOMP_atomic_end ();
+../../hib-letters.c:98:13: note: ***** Analysis failed with vector mode V2DI
+../../hib-letters.c:98:13: note: ***** The result for vector mode V16QI would be the same
+../../hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V8QI
+../../hib-letters.c:98:13: note: ***** Analysis failed with vector mode V8QI
+../../hib-letters.c:98:13: note: ***** Re-trying analysis with vector mode V4QI
+../../hib-letters.c:98:13: note: ***** Analysis failed with vector mode V4QI
+../../hib-letters.c:85:20: missed: couldn't vectorize loop
+../../hib-letters.c:87:19: missed: not vectorized: unsupported use in stmt.
+../../hib-letters.c:62:5: note: vectorized 0 loops in function.
+../../hib-letters.c:63:1: missed: statement clobbers memory: saved_stack.17_30 = __builtin_stack_save ();
+../../hib-letters.c:70:17: missed: statement clobbers memory: __builtin_memset (hist_64(D), 0, 104);
+../../hib-letters.c:72:5: missed: statement clobbers memory: MPI_Barrier (&ompi_mpi_comm_world);
+../../hib-letters.c:73:17: missed: statement clobbers memory: t0_35 = MPI_Wtime ();
+../../hib-letters.c:75:5: missed: statement clobbers memory: MPI_Comm_rank (&ompi_mpi_comm_world, &rank);
+../../hib-letters.c:76:5: missed: statement clobbers memory: MPI_Comm_size (&ompi_mpi_comm_world, &size);
+../../hib-letters.c:78:5: missed: statement clobbers memory: MPI_Bcast (&n, 1, &ompi_mpi_unsigned_long, 0, &ompi_mpi_comm_world);
+../../hib-letters.c:82:9: missed: statement clobbers memory: tamanho.3_41 = __builtin_alloca_with_align (_8, 32);
+../../hib-letters.c:82:24: missed: statement clobbers memory: passos.5_43 = __builtin_alloca_with_align (_8, 32);
+../../hib-letters.c:91:24: missed: statement clobbers memory: char_local_45 = malloc (_17);
+../../hib-letters.c:94:5: missed: statement clobbers memory: MPI_Scatterv (text_46(D), tamanho.3_41, passos.5_43, &ompi_mpi_char, char_local_45, _15, &ompi_mpi_char, 0, &ompi_mpi_comm_world);
+../../hib-letters.c:95:17: missed: statement clobbers memory: t1_49 = MPI_Wtime ();
+../../hib-letters.c:62:5: missed: statement clobbers memory: __builtin_GOMP_parallel (make_hist._omp_fn.0, &.omp_data_o.22, 0, 0);
+../../hib-letters.c:107:17: missed: statement clobbers memory: t2_61 = MPI_Wtime ();
+../../hib-letters.c:111:5: missed: statement clobbers memory: MPI_Reduce (&inteiro_local, &nlet, 1, &ompi_mpi_int, &ompi_mpi_op_sum, 0, &ompi_mpi_comm_world);
+../../hib-letters.c:112:5: missed: statement clobbers memory: MPI_Reduce (&aux_hist, hist_64(D), 26, &ompi_mpi_int, &ompi_mpi_op_sum, 0, &ompi_mpi_comm_world);
+../../hib-letters.c:114:17: missed: statement clobbers memory: t3_67 = MPI_Wtime ();
+../../hib-letters.c:117:5: missed: statement clobbers memory: MPI_Reduce (&meu, tempos_72(D), 4, &ompi_mpi_double, &ompi_mpi_op_max, 0, &ompi_mpi_comm_world);
+../../hib-letters.c:119:5: missed: statement clobbers memory: free (char_local_45);
+../../hib-letters.c:62:5: missed: statement clobbers memory: __builtin_stack_restore (saved_stack.17_30);
+../../hib-letters.c:92:5: missed: statement clobbers memory: __assert_fail ("char_local != NULL", "../../hib-letters.c", 92, &__PRETTY_FUNCTION__);
+../../hib-letters.c:116:12: note: ***** Analysis succeeded with vector mode V4SI
+../../hib-letters.c:116:12: note: SLPing BB part
+../../hib-letters.c:116:12: note: Costing subgraph: 
+../../hib-letters.c:116:12: note: node 0xb9e4028 (max_nunits=2, refcnt=1) vector(2) double
+../../hib-letters.c:116:12: note: op template: meu[0] = _19;
+../../hib-letters.c:116:12: note: 	stmt 0 meu[0] = _19;
+../../hib-letters.c:116:12: note: 	stmt 1 meu[1] = _20;
+../../hib-letters.c:116:12: note: 	stmt 2 meu[2] = _21;
+../../hib-letters.c:116:12: note: 	stmt 3 meu[3] = _22;
+../../hib-letters.c:116:12: note: 	children 0xb9e42a8
+../../hib-letters.c:116:12: note: node (external) 0xb9e42a8 (max_nunits=1, refcnt=1) vector(2) double
+../../hib-letters.c:116:12: note: 	{ _19, _20, _21, _22 }
+../../hib-letters.c:116:12: note: Cost model analysis: 
+../../hib-letters.c:116:12: note: Cost model analysis for part in loop 0:
+  Vector cost: 32
+  Scalar cost: 48
+../../hib-letters.c:116:12: note: Basic block will be vectorized using SLP
+../../hib-letters.c:116:12: note: Vectorizing SLP tree:
+../../hib-letters.c:116:12: note: node 0xb9e4028 (max_nunits=2, refcnt=1) vector(2) double
+../../hib-letters.c:116:12: note: op template: meu[0] = _19;
+../../hib-letters.c:116:12: note: 	stmt 0 meu[0] = _19;
+../../hib-letters.c:116:12: note: 	stmt 1 meu[1] = _20;
+../../hib-letters.c:116:12: note: 	stmt 2 meu[2] = _21;
+../../hib-letters.c:116:12: note: 	stmt 3 meu[3] = _22;
+../../hib-letters.c:116:12: note: 	children 0xb9e42a8
+../../hib-letters.c:116:12: note: node (external) 0xb9e42a8 (max_nunits=1, refcnt=1) vector(2) double
+../../hib-letters.c:116:12: note: 	{ _19, _20, _21, _22 }
+../../hib-letters.c:116:12: note: ------>vectorizing SLP node starting from: meu[0] = _19;
+../../hib-letters.c:116:12: note: vect_is_simple_use: operand t2_61 - t1_49, type of def: internal
+../../hib-letters.c:116:12: note: vect_is_simple_use: operand t3_67 - t2_61, type of def: internal
+../../hib-letters.c:116:12: note: vect_is_simple_use: operand t3_67 - t0_35, type of def: internal
+../../hib-letters.c:116:12: note: transform store. ncopies = 1
+../../hib-letters.c:116:12: note: create vector_type-pointer variable to type: vector(2) double  vectorizing a pointer ref: meu[0]
+../../hib-letters.c:116:12: note: created &meu[0]
+../../hib-letters.c:116:12: note: add new stmt: MEM <vector(2) double> [(double *)&meu] = _95;
+../../hib-letters.c:116:12: note: add new stmt: MEM <vector(2) double> [(double *)&meu + 16B] = _98;
+../../hib-letters.c:116:12: note: vectorizing stmts using SLP.
+../../hib-letters.c:116:12: optimized: basic block part vectorized using 16 byte vectors
+../../hib-letters.c:116:12: note: ***** The result for vector mode V16QI would be the same
+../../hib-letters.c:129:20: missed: couldn't vectorize loop
+../../hib-letters.c:129:20: missed: not vectorized: number of iterations cannot be computed.
+../../hib-letters.c:127:6: note: vectorized 0 loops in function.
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "#");
+../../hib-letters.c:132:1: note: ***** Analysis failed with vector mode VOID
+../../hib-letters.c:143:20: missed: couldn't vectorize loop
+../../hib-letters.c:143:20: missed: not vectorized: control flow in loop.
+../../hib-letters.c:129:20: missed: couldn't vectorize loop
+../../hib-letters.c:129:20: missed: not vectorized: number of iterations cannot be computed.
+../../hib-letters.c:140:20: missed: couldn't vectorize loop
+../../hib-letters.c:140:20: missed: not vectorized: unsupported data-type
+../../hib-letters.c:137:6: note: vectorized 0 loops in function.
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "%c : %8d (%6.2f%%) ", _54, pretmp_58, 0.0);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "%c : %8d (%6.2f%%) ", _54, pretmp_58, _13);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "#");
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "\n");
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: missed: statement clobbers memory: __printf_chk (2, "    %8d total\n", nlet_50);
+../../hib-letters.c:150:1: note: ***** Analysis failed with vector mode V4SI
+../../hib-letters.c:150:1: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V4SI
+../../hib-letters.c:159:17: missed: couldn't vectorize loop
+../../hib-letters.c:159:17: missed: not vectorized: control flow in loop.
+../../hib-letters.c:155:7: note: vectorized 0 loops in function.
+../../hib-letters.c:158:24: missed: statement clobbers memory: buf_15 = malloc (1048576);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:215:10: missed: statement clobbers memory: _35 = __fread_chk (_5, _43, 1, _4, stdin.28_2);
+../../hib-letters.c:163:26: missed: statement clobbers memory: buf_24 = realloc (buf_9, cap_22);
+../../hib-letters.c:163:45: missed: statement clobbers memory: __assert_fail ("buf != NULL", "../../hib-letters.c", 163, &__PRETTY_FUNCTION__);
+../../hib-letters.c:158:37: missed: statement clobbers memory: __assert_fail ("buf != NULL", "../../hib-letters.c", 158, &__PRETTY_FUNCTION__);
+../../hib-letters.c:155:7: note: ***** Analysis failed with vector mode V2DI
+../../hib-letters.c:155:7: note: ***** The result for vector mode V16QI would be the same
+../../hib-letters.c:155:7: note: ***** Re-trying analysis with vector mode V8QI
+../../hib-letters.c:160:11: note: ***** Analysis failed with vector mode V8QI
+../../hib-letters.c:160:11: note: ***** Re-trying analysis with vector mode V4QI
+../../hib-letters.c:160:11: note: ***** Analysis failed with vector mode V4QI
+../../hib-letters.c:210:24: missed: couldn't vectorize loop
+../../hib-letters.c:210:24: missed: not vectorized: unsupported data-type
+../../hib-letters.c:179:5: note: vectorized 0 loops in function.
+../../hib-letters.c:183:5: missed: statement clobbers memory: MPI_Init_thread (0B, 0B, 1, &previsao);
+../../hib-letters.c:186:9: missed: statement clobbers memory: MPI_Abort (&ompi_mpi_comm_world, 1);
+../../hib-letters.c:192:5: missed: statement clobbers memory: MPI_Comm_rank (&ompi_mpi_comm_world, &rank);
+../../hib-letters.c:197:25: missed: statement clobbers memory: text_27 = read_all (&len);
+../../hib-letters.c:200:22: missed: statement clobbers memory: nlet_29 = make_hist (text_13, prephitmp_31, &hist, &tempos);
+../../hib-letters.c:202:5: missed: statement clobbers memory: MPI_Finalize ();
+../../hib-letters.c:205:9: missed: statement clobbers memory: print_hist (&hist);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.33_6, 2, "Execution time %.6f s\n", _5);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.34_10, 2, "Phases %.6f %.6f %.6f s\n", _9, _8, _7);
+../../hib-letters.c:213:9: missed: statement clobbers memory: free (text_13);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:79:10: missed: statement clobbers memory: __fprintf_chk (stderr.35_12, 2, "ERRO: make_hist() devolveu %d letras, mas o histograma soma %d\n", nlet_29, soma_45);
+../../hib-letters.c:179:5: note: ***** Analysis failed with vector mode V4SI
+../../hib-letters.c:179:5: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V4SI
